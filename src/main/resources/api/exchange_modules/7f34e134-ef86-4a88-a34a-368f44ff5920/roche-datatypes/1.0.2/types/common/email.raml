@@ -1,0 +1,14 @@
+#%RAML 1.0 DataType
+
+description: |
+  **includes validation applicable to email**
+  ***
+  - Maximum length 255
+  
+type: string
+displayName: Email
+maxLength: 255
+pattern: ^[-0-9a-zA-Z.+_]+@[-0-9a-zA-Z.+_]+\.[a-zA-Z]+$
+examples:
+  email1: "jane.doe@gmail.com"
+  email2: "a@b.io"

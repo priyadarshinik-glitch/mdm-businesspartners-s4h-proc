@@ -1,0 +1,13 @@
+#%RAML 1.0 DataType
+
+description: |
+  **RCorrelationId is an Unique ID set by the consumer source system initiating the API call. Incase if the System is not able to send this, the API will autogenerate it. To generate the unique Id , <a href="https://en.wikipedia.org/wiki/Universally_unique_identifier">UUID standard</a> will be used.**
+  ***
+  - Maximum length 72
+
+displayName: RCorrelationId
+type: string
+minLength: 1
+maxLength: 72
+example: "310cb257-055a-11d1-8536-b5ce6287b24d"
+  

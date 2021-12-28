@@ -1,0 +1,51 @@
+#%RAML 1.0
+baseUri: https://to-be-done
+title: mdm-businesspartners-s4h-proc
+version: "1.0"
+protocols: [ HTTPS ]
+mediaType: application/json
+documentation: 
+  - !include docs/api_doc.raml
+  
+uses:
+  Health: exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/health-check/1.0.2/health-check.raml
+  SecuritySchemes: exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/standard-security-schemes-library/1.0.2/standard-security-library.raml
+  localDataTypes: data-types/local/local_dataType_def.raml
+  globalDataTypes: exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-datatypes/1.0.2/roche-datatypes.raml
+  resourceMethods: exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-resourcetypes/1.0.16/roche-resourcetypes.raml
+  
+traits:
+# HTTP Success codes
+  success_list_paged_200: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_list_paged_200.raml
+  success_list_200: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_list_200.raml
+  success_200: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_200.raml 
+  success_200_for_delete: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_200_for_delete.raml
+  success_201: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_201.raml
+  success_202: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/success_202.raml      
+  nullvalue_204: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/nullvalue_204.raml
+  success_204: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-responsemessages/1.0.4/responseMessages/updated_204.raml
+
+# HTTP Error codes
+  err_400: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_400.raml 
+  err_401: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_401.raml
+  err_403: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_403.raml
+  err_404: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_404.raml
+  err_405: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_405.raml
+  err_406: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_406.raml
+  err_407: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_407.raml
+  err_415: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_415.raml
+  err_500: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_500.raml
+  err_503: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_503.raml
+  err_504: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-faultmessages/1.0.0/faults/roche-fault_504.raml  
+
+# Custom Headers
+  rocheCustomHeaders: !include data-types/local/customHeaders.raml
+
+# Pagination
+  paginated: !include exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche_api-traits/1.0.0/traits/pagination.raml
+
+securedBy: [ SecuritySchemes.clientIdEnforcement ]
+
+/:
+  displayName: Healthcheck
+  type: resourceMethods.healthcheck

@@ -1,0 +1,49 @@
+errors:
+  # set propagate to true to enable error propagation 
+  propagate: "false"
+  # set sendAlert to true to send notification 
+  sendAlert: "false"
+  # Override error handler for a particular error identified by error namespace.To override for error where error namespace is file set file: "true" and create and implement logic in flow custom-file-error-handler ('custom-'{errorNamespace}'-error-handler' )
+  #override:
+    #file: "false"
+    #Override error response To override final response set response: "true" and create flow with  name: 'custom-error-handler-response' and add logic in the flow.
+    #response: "false"
+    # Extend error handler for a particular error identified by error namespace  To extend for error where error namespace is file set file: "true" and create and implement logic in flow extend-file-error-handler ('Extend'{errorNamespace}'ErrorHandler' )
+  #extend:
+    #file: "false"
+   #To add to error custom error defination add  in below format Allowed Namespaces are 'TECHNICAL,BUSINESS,HTTP,FILE,JMS,WSC,APIKIT,REST-VALIDATOR,DB,SALESFORCE,OS,MULE,ANYPOINT-MQ' to add more contact support team.
+  #response:
+    #business: #add namespace here.  
+      #error Identifier : "{\"statusMessage\": {your message here},\"httpStatus\" : {add code},\"statusType\" : {add status type},\"statusDetails\" : {add your details} or errorDescription}"
+      #IDNOTPRESENT: "{\"statusMessage\": \"ID was not found.\",\"httpStatus\" : \"500\",\"statusType\" : \"INTERNAL_SERVER_ERROR\",\"statusDetails\" : \"ID is not present in system\"}"
+  notifications:
+    #send notification will not be sent for any group business/operation/generic if enabled="false" and to: ''
+    business:
+      enabled: 'false'
+      to: ''
+      #for specific status codes mention separated by comma eg "500,401" for all mention "all"
+      statusCode: ""
+      bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
+      bodySuffix:  "\n\n Regards,\nMule Error Handler"
+      # abc@abc.com for GIS Global Ops reach out to GIS operations and get their consent.
+    operation:
+      enabled: 'false'
+      to: ''
+      #for specific status codes mention separated by comma eg "500,401" for all mention "all"
+      statusCode: ""
+      bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
+      bodySuffix:  "\n\n Regards,\nMule Error Handler"
+    generic:
+      enabled: 'false'
+      to: ''
+      #for specific status codes mention separated by comma eg "500,401" for all mention "all"
+      statusCode: ""
+      bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
+      bodySuffix:  "\n\n Regards,\nMule Error Handler"
+    emailSubject: "Mule common error handler alert mail"
+    severity: "Critical"
+    source: "Mule common error handler"
+    retryCount: "3"
+    retryGap: "30000"
+    bodyType: "text/plain"
+    

@@ -1,0 +1,20 @@
+#%RAML 1.0 Library
+
+# Common Data Types
+types:
+  email: !include types/common/email.raml
+  telephone_no: !include types/common/telephone_no.raml
+
+  correlation_id: !include types/custom/headers/r_correlation_id.raml
+  api_version: !include types/custom/headers/r_api_version.raml
+  event_datetime: !include types/custom/headers/r_event_date_time.raml
+  dc_type: !include types/custom/headers/r_data_classification.raml
+  business_keys: !include types/custom/headers/r_business_keys.raml
+  reply_to: !include types/custom/headers/r_reply_to.raml
+  reply_to_correlation_id: !include types/custom/headers/r_reply_to_correlation_id.raml
+  reply_to_component: !include types/custom/headers/r_reply_to_component.raml
+  source_system: !include types/custom/headers/r_source_system.raml
+  source_system_env: !include types/custom/headers/r_source_system_env.raml
+  
+  
+  

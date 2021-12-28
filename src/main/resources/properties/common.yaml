@@ -1,0 +1,12 @@
+# JSON Logger Configurations [DO NOT DELETE - Also referenced by dia-core-resources-lib]
+current.app:          # [DO NOT EDIT] To be replaced by maven build
+  name:               "${project.artifactId}"
+  version:            "${project.version}"
+
+json:
+  logger:
+    disabledFields:   "content" # Indicate which fields should not be logged, can be comma seperated
+    category.general: "${project.artifactId}"
+
+
+# Include environment independent properties below

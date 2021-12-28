@@ -1,0 +1,7 @@
+{
+  "statusCode": 404,
+  "statusType": "Resource does not exist",
+  "statusMessage": "The server has not found anything matching the Request-URI",
+  "statusDetails": "Help URL-",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

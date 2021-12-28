@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mule xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"	
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+		http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd
+		http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+		http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+	<!-- Leave these configs here so that the generate api function knows where to put content -->
+	<apikit:config
+		name="api-config"
+		raml="api.raml"
+		outboundHeadersMapName="outboundHeaders"
+		httpStatusVarName="httpStatus" />
+
+	<http:listener-config
+		name="httpListenerConfig">
+		<http:listener-connection
+			host="${http.host}"
+			port="${http.private.port}" />
+	</http:listener-config>
+		
+	<flow name="api-main">
+		<http:listener config-ref="httpListenerConfig"
+			path="${http.basePath}">
+			<http:response statusCode="#[vars.httpStatus default 200]">
+			</http:response>
+			<http:error-response statusCode="#[vars.httpStatus default 500]">
+				<http:body><![CDATA[#[payload]]]></http:body>
+			</http:error-response>
+		</http:listener>
+		<flow-ref doc:name="Prepare headers" doc:id="b088d9b3-a73c-4eb3-93c7-c9b85ebec452" name="capture-headers"/>
+		<apikit:router config-ref="api-config" />
+		<error-handler ref="common-error-handler" />
+	</flow>
+	
+	<flow name="get:\:api-config">
+		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="Starting flow"/>
+		<flow-ref doc:name="health-check" name="health-check" />
+		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="End flow"/>
+	</flow>
+
+	<sub-flow name="set-notification-parameters-subflow" doc:id="05e1d5ea-4717-44ad-ab9b-aba5fb286bcf" >
+		<ee:transform doc:name="set notification variables" doc:id="2ebf6f67-9aef-4466-a8e5-1450b988f1a9" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="notificationEmailSubject" ><![CDATA[%dw 2.0
+output application/java
+---
+Mule::p('errors.notifications.emailSubject') ++ ":" ++ Mule::p('app.name')]]></ee:set-variable>
+				<ee:set-variable variableName="notificationBodyType" ><![CDATA[%dw 2.0
+output application/java
+---
+Mule::p('errors.notifications.bodyType')]]></ee:set-variable>
+				<ee:set-variable variableName="notificationId" ><![CDATA[%dw 2.0
+output application/java
+---
+correlationId]]></ee:set-variable>
+				<ee:set-variable variableName="notificationSource" ><![CDATA[%dw 2.0
+output application/java
+---
+Mule::p('errors.notifications.source')]]></ee:set-variable>
+				<ee:set-variable variableName="notificationSeverity" ><![CDATA[%dw 2.0
+output application/java
+---
+Mule::p('errors.notifications.severity')]]></ee:set-variable>
+				<ee:set-variable variableName="notificationTimestamp" ><![CDATA[%dw 2.0
+output application/java
+---
+vars.errorTimestamp default now()]]></ee:set-variable>
+				<ee:set-variable variableName="notificationToBusinessEmail" ><![CDATA[%dw 2.0
+output application/json
+---
+Mule::p('errors.notifications.business.to') splitBy(",") map $]]></ee:set-variable>
+				<ee:set-variable variableName="notificationBusinessCondition" ><![CDATA[%dw 2.0
+output application/java
+var sendNotificationFlag= Mule::p('errors.sendAlert')
+var statusCodes=Mule::p('errors.notifications.business.statusCode') splitBy(",") map $
+var checkStatusCode= if(Mule::p('errors.notifications.business.statusCode') == 'all') true else statusCodes contains(vars.httpStatus)
+---
+if( sendNotificationFlag == 'true' and checkStatusCode) true else false]]></ee:set-variable>
+				<ee:set-variable variableName="notificationOperationCondition" ><![CDATA[%dw 2.0
+output application/java
+var sendNotificationFlag= Mule::p('errors.sendAlert')
+var statusCodes=Mule::p('errors.notifications.operation.statusCode') splitBy(",") map $
+var checkStatusCode= if(Mule::p('errors.notifications.operation.statusCode') == 'all') true else statusCodes contains(vars.httpStatus)
+---
+if( sendNotificationFlag == 'true' and checkStatusCode) true else false]]></ee:set-variable>
+				<ee:set-variable variableName="notificationToOperationEmail" ><![CDATA[%dw 2.0
+output application/json
+---
+Mule::p('errors.notifications.operation.to') splitBy(",") map $]]></ee:set-variable>
+				<ee:set-variable variableName="notificationGenericCondition" ><![CDATA[%dw 2.0
+output application/java
+var sendNotificationFlag= Mule::p('errors.sendAlert')
+var statusCodes=Mule::p('errors.notifications.generic.statusCode') splitBy(",") map $
+var checkStatusCode= if(Mule::p('errors.notifications.generic.statusCode') == 'all') true else statusCodes contains(vars.httpStatus)
+---
+if( sendNotificationFlag == 'true' and checkStatusCode) true else false]]></ee:set-variable>
+				<ee:set-variable variableName="notificationToGenericEmail" ><![CDATA[%dw 2.0
+output application/json
+---
+Mule::p('errors.notifications.generic.to') splitBy(",") map $]]></ee:set-variable>
+				<ee:set-variable variableName="notificationGenericBody" ><![CDATA[%dw 2.0
+output application/json
+import toBase64 from dw::core::Binaries
+var errorBody= write(vars.errorDetails,'application/json') default error
+//var body= "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " ++ errorBody as String ++ "\n\n Regards,\nMule Error Handler"
+//var body= Mule::p('errors.notifications.body')
+var body= Mule::p('errors.notifications.generic.bodyPrefix') ++ errorBody as String ++ Mule::p('errors.notifications.generic.bodySuffix')
+---
+toBase64(body)]]></ee:set-variable>
+				<ee:set-variable variableName="notificationOperationBody" ><![CDATA[%dw 2.0
+output application/json
+import toBase64 from dw::core::Binaries
+var errorBody= write(vars.errorDetails,'application/json') default error
+//var body= "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " ++ errorBody as String ++ "\n\n Regards,\nMule Error Handler"
+//var body= Mule::p('errors.notifications.body')
+var body= Mule::p('errors.notifications.operation.bodyPrefix') ++ errorBody as String ++ Mule::p('errors.notifications.operation.bodySuffix')
+---
+toBase64(body)]]></ee:set-variable>
+				<ee:set-variable variableName="notificationBusinessBody" ><![CDATA[%dw 2.0
+output application/json
+import toBase64 from dw::core::Binaries
+var errorBody= write(vars.errorDetails,'application/json') default error
+var body= Mule::p('errors.notifications.business.bodyPrefix') ++ errorBody as String ++ Mule::p('errors.notifications.business.bodySuffix')
+---
+toBase64(body)]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+	</sub-flow>
+	
+</mule>

@@ -1,0 +1,7 @@
+{
+  "statusCode": 500,
+  "statusType": "Internal Server Error",
+  "statusMessage": "The server encountered an unexpected condition which prevented it from fulfilling the request. Refer to the error details response to identify exception details.",
+  "statusDetails": "Help URL -",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

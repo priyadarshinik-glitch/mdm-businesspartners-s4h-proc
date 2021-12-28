@@ -1,0 +1,30 @@
+#%RAML 1.0 ResourceType
+
+    get?:
+      description: <<recordDescription>>
+      is: [ success_list_paged_200: {responseType: <<responseType>>, recordListType: <<recordListType>>, recordListPagedExample: <<recordListPagedExample>>},err_400,err_401,err_403,err_404,err_405,err_406,err_407,err_415,err_500,err_503,err_504  ]
+
+    post?:      
+      description: <<recordDescription>>
+      body:
+        type: <<recordType>>
+        example: <<recordExample>>      
+      is: [ success_list_paged_200: {responseType: <<responseType>>, recordListType: <<recordListType>>, recordListPagedExample: <<recordListPagedExample>>},err_400,err_401,err_403,err_404,err_405,err_406,err_407,err_415,err_500,err_503,err_504  ]
+
+    put?:      
+      description: <<recordDescription>>
+      body:
+        type: <<recordType>>
+        example: <<recordExample>>      
+      is: [ success_list_paged_200: {responseType: <<responseType>>, recordListType: <<recordListType>>, recordListPagedExample: <<recordListPagedExample>>},err_400,err_401,err_403,err_404,err_405,err_406,err_407,err_415,err_500,err_503,err_504  ]
+    
+    patch?:      
+      description: <<recordDescription>>
+      body:
+        type: <<recordType>>
+        example: <<recordExample>>      
+      is: [ success_list_paged_200: {responseType: <<responseType>>, recordListType: <<recordListType>>, recordListPagedExample: <<recordListPagedExample>>},err_400,err_401,err_403,err_404,err_405,err_406,err_407,err_415,err_500,err_503,err_504  ]
+
+    delete?:
+      description: <<recordDescription>>
+      is: [ success_200_for_delete: {responseType: <<responseType>>, responseExample: <<responseExample>>}, err_404,err_405  ]

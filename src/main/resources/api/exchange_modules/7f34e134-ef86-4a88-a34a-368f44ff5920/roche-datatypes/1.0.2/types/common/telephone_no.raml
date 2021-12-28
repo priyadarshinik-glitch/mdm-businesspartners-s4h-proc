@@ -1,0 +1,16 @@
+#%RAML 1.0 DataType
+
+description: |
+  **includes validation applicable to a telephone number**
+  ***
+  - Minimum length 9
+  - Maximum length 15
+
+type: string
+displayName: Telephone Number
+minLength: 9
+maxLength: 15
+pattern: ^[\d ]+$
+examples:
+  telephoneNumber1: "01344000000"
+  telephoneNumber2: "01344 000000"

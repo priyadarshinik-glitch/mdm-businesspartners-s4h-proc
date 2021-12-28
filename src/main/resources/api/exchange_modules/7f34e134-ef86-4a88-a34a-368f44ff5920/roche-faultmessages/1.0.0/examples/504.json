@@ -1,0 +1,7 @@
+{
+  "statusCode": 504,
+  "statusType": "Gateway Timeout",
+  "statusMessage": "Gateway Timeout: proxy timed out waiting for response from service implementation.",
+  "statusDetails": "Help URL -",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

@@ -1,0 +1,7 @@
+{
+  "statusCode": 400,
+  "statusType": "Bad request",
+  "statusMessage": "The request could not be understood by the server due to malformed syntax.",
+  "statusDetails": "The client SHOULD NOT repeat the request without modifications.",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

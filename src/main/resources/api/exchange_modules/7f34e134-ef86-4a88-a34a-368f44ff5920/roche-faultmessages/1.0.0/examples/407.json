@@ -1,0 +1,7 @@
+{
+  "statusCode": 407,
+  "statusType": "Proxy Authentication Required",
+  "statusMessage": "HTTP request from the client was correct, but access to the URL resource requires the prior use of a proxy server that needs some authentication which has not been provided.",
+  "statusDetails": "Help URL - ",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

@@ -1,0 +1,15 @@
+clientSsl:
+  keystorePassword: "![CeU9opSCqH2ImcL737BJj+hv5hXyXM7RUKNXfTJGlbhYs2ZitukSdMiEPm89zpS4]"
+  privateKeyPassword: "![CeU9opSCqH2ImcL737BJj+hv5hXyXM7RUKNXfTJGlbhYs2ZitukSdMiEPm89zpS4]"
+
+
+# Check README.md for more details
+clientApp:
+  clientId: "![JT2pWLDGSIVa34rhe/L6n9ExEtUj/nFo6/7U2AWxtw8Vj4/DuMt3lwo2QNx7b2w9]"
+  clientSecret: "![Q7SlItsmZMBVJwxLtCWCqzLZjsF3W5ag+Ng2qYwsKej7/Ul8TRZnWNALQ16Qfh7u]"
+  
+pgp:
+  privateKeyPassword: "![kzRpvJRbrV/Tn1HXkjhAYnjD0l8VK5mHn/fjwknChy0=]"
+  
+ssh:
+  privateKeyPassword: "![/PDRdaeabgCnEuL7ec8uiiqlfZ9HfdL2aw26pk0gW6c=]"

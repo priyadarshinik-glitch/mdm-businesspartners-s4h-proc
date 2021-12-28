@@ -1,0 +1,32 @@
+#%RAML 1.0 Trait
+
+uses:
+  rocheDataTypes: exchange_modules/7f34e134-ef86-4a88-a34a-368f44ff5920/roche-datatypes/1.0.2/roche-datatypes.raml
+
+headers:
+  RCorrelationId:
+    type: rocheDataTypes.correlation_id
+  RVersion:
+    type: rocheDataTypes.api_version
+    required: false
+  REventDateTime:
+    type: rocheDataTypes.event_datetime
+  RDataClassificationType:
+    type: rocheDataTypes.dc_type
+  RBusinessKeys:
+    type: rocheDataTypes.correlation_id
+    required: false
+  RReplyTo:
+    type: rocheDataTypes.reply_to
+    required: false
+  RReplyToCorrelation:
+    type: rocheDataTypes.reply_to_component
+    required: false
+  RReplyToComponentId:
+    type: rocheDataTypes.reply_to_correlation_id
+    required: false
+  RSourceSystem:
+    type: rocheDataTypes.source_system
+  RSourceSystemEnv:
+    type: rocheDataTypes.source_system_env
+

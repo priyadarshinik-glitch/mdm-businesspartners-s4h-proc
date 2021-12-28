@@ -1,0 +1,31 @@
+api:
+  id: "123456" # replace with real id once added to api manager
+
+http:
+  host: "0.0.0.0"
+  basePath: "/v1/*"
+  private:
+    port: "8091"
+  timeouts:
+    connection: "30000"
+    response: "30000"
+
+reconnection:
+  frequency: "500"
+  attempts: "3"
+
+notifications:
+  host: "stage-us-e1.apis.roche.com"
+  port: "443"
+  path: "/notifications"
+  basePath: "/notification-svc-stage/v1"
+  emailSubject: "Example Email Subject"
+  
+pgp:
+  fingerprint: "17EFBEB5B2EE96C6"
+  keyId: "B2EE96C6"
+  
+headers:
+  allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
+  allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"
+  

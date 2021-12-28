@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd">
+		<flow name="capture-headers" doc:id="3dc81b80-e2e2-4f4e-88ce-3a66dc3868f0" >
+		<json-logger:logger doc:name="Logger before mapping" doc:id="73088210-1667-4603-bb19-6e288a6d492f" config-ref="JsonLoggerConfig" message="#['Message before mapping rocheCustomHeaders']" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
+		<ee:transform doc:name="Transform Message" doc:id="e6b0762d-36d2-46e6-8607-33a668d70cc8" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="rocheCustomHeaders" ><![CDATA[%dw 2.0
+
+import * from dw::core::Strings
+output application/java
+ 
+var headers = attributes.headers
+var userProperties = attributes.properties.userProperties
+var splitAllowedDefaultHeaders = p('headers.allowedDefaultHeadersList') splitBy ","
+var splitAllowedExtendedHeaders = p('headers.allowedExtendedHeadersList') splitBy ","
+var RochePrefix = 'R'
+var SolacePrefix = 'solace-user-property-'
+
+fun getKey(key, list, prefix) = (((list map {
+    outputKey : if(lower(key) == lower($)) outputKey($, prefix) else ""
+}).outputKey) filter $ != "")[0] default "null"
+
+fun outputKey(key, prefix) =
+	if(prefix != "") ((substringAfter((key),prefix))) replace /^[A-Z][a-z]/ with lower($[0])
+	else ((substringAfter((key),prefix)))
+
+---
+
+{
+	//HTTP headers (Roche)
+	((headers mapObject ((value, key, index) -> {
+	    '$(getKey('$(key)', splitAllowedDefaultHeaders, RochePrefix))' : value
+	} )) filterObject ((value, key) -> !(key startsWith  "null"))),
+	
+	//HTTP headers (Custom)
+	((headers mapObject ((value, key, index) -> {
+	    '$(getKey('$(key)', splitAllowedExtendedHeaders, ""))' : value
+	} )) filterObject ((value, key) -> !(key startsWith  "null"))),
+	
+	//RDP (Solace) HTTP headers
+	((headers mapObject ((value, key, index) -> {
+	    '$(getKey('$(substringAfter(key, SolacePrefix))', splitAllowedDefaultHeaders, RochePrefix))' : value
+	} )) filterObject ((value, key) -> !(key startsWith  "null"))),
+	
+	//Solace User Properties (Roche)
+	((userProperties mapObject ((value, key, index) -> {
+	    '$(getKey('$(key)', splitAllowedDefaultHeaders, RochePrefix))' : value
+	} )) filterObject ((value, key) -> !(key startsWith  "null"))),
+	
+	//Solace User Properties (Custom)
+	((userProperties mapObject ((value, key, index) -> {
+	    '$(getKey('$(key)', splitAllowedExtendedHeaders, ""))' : value
+	} )) filterObject ((value, key) -> !(key startsWith  "null")))
+}]]></ee:set-variable>
+			
+</ee:variables>
+		</ee:transform>
+		<json-logger:logger doc:name="Logger after mapping" doc:id="c15dded2-f00e-411b-88e3-c8bd8c9aac89" config-ref="JsonLoggerConfig" message="#['Message after mapping rocheCustomHeaders']" tracePoint="AFTER_TRANSFORM" priority="DEBUG"/>
+	</flow>
+	</mule>

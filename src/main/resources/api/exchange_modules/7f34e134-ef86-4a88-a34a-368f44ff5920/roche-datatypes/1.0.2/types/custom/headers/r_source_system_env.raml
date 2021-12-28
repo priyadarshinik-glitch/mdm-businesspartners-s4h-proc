@@ -1,0 +1,16 @@
+#%RAML 1.0 DataType
+
+description: |
+  **The environment name of the source system. This can be the environment of the consumer of the API or the system where the event is generated. In some cases the source system from test environment is consuming the APIs deployed in stage environment hence this will be a valuable paramter to capture for identification as well as tracking purpose.**
+  ***
+
+displayName: RSourceSystemEnv
+type: string
+maxLength: 10
+examples: 
+  example_1: "dev"
+  example_2: "test"
+  example_3: "stage"
+  example_4: "prod"
+  
+  

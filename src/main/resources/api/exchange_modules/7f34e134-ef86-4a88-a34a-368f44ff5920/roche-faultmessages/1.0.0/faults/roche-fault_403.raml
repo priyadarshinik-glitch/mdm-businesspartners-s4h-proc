@@ -1,0 +1,8 @@
+#%RAML 1.0 Trait
+    responses:
+      403:
+        description: This status code and error message will be returned to indicate that  access to the requested URL by the client is forbidden for some reason.
+        body:
+          application/json:
+            type: !include ../definitions/roche-api_fault.raml
+            example: !include ../examples/403.json

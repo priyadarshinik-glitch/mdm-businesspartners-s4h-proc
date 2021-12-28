@@ -1,0 +1,7 @@
+{
+  "statusCode": 415,
+  "statusType": "Unsupported Request Content Type",
+  "statusMessage": "The server is refusing to service the request because the entity of the request is in a format not supported by the requested resource for the requested method. Verify that your request's Content-Type matches the requested endpoint accepted content.",
+  "statusDetails": "Help URL -",
+  "correlationId" : "c4e71d80-83c8-11ea-b5fe-0050569e75c3"
+}

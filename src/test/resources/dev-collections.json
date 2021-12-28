@@ -1,0 +1,260 @@
+{
+	"info": {
+		"_postman_id": "9a2203a9-f2f0-4970-8975-d204388b4c0d",
+		"name": "Customer-UCI-Cloud",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Dev",
+			"item": [
+				{
+					"name": "Generate UCI",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "9810b08fC2F14EFdB6B7440208eb5E55",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "d617a0ae9e1647ceb599d195fdc979f1",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n\t\"countryCode\":\"IN\",\r\n\t\"localSystemId\":\"BJ_TEST_MDM\",\r\n\t\"localCustomerId\":\"MDM123456897874658\",\r\n\t\"localCustomerType\":\"P\"\r\n}"
+						},
+						"url": {
+							"raw": "https://dev-us-e1.apis.roche.com/pharma-cmg-customer-uci-exp-dev/v1/uci/generate",
+							"protocol": "https",
+							"host": [
+								"dev-us-e1",
+								"apis",
+								"roche",
+								"com"
+							],
+							"path": [
+								"pharma-cmg-customer-uci-exp-dev",
+								"v1",
+								"uci",
+								"generate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Merge UCI",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "9810b08fC2F14EFdB6B7440208eb5E55",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "d617a0ae9e1647ceb599d195fdc979f1",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"uciA\":\"000000000002658426\",\n\t\"uciB\":\"000000000002658625\"\n}"
+						},
+						"url": {
+							"raw": "https://dev-us-e1.apis.roche.com/pharma-cmg-customer-uci-exp-dev/v1/uci/merge",
+							"protocol": "https",
+							"host": [
+								"dev-us-e1",
+								"apis",
+								"roche",
+								"com"
+							],
+							"path": [
+								"pharma-cmg-customer-uci-exp-dev",
+								"v1",
+								"uci",
+								"merge"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UnMerge UCI",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "9810b08fC2F14EFdB6B7440208eb5E55",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "d617a0ae9e1647ceb599d195fdc979f1",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"uciA\":\"000000000002658426\",\n\t\"uciB\":\"000000000002658452\"\n}"
+						},
+						"url": {
+							"raw": "https://dev-us-e1.apis.roche.com/pharma-cmg-customer-uci-exp-dev/v1/uci/unmerge",
+							"protocol": "https",
+							"host": [
+								"dev-us-e1",
+								"apis",
+								"roche",
+								"com"
+							],
+							"path": [
+								"pharma-cmg-customer-uci-exp-dev",
+								"v1",
+								"uci",
+								"unmerge"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"strictSSL": true
+					},
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "9810b08fC2F14EFdB6B7440208eb5E55",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "d617a0ae9e1647ceb599d195fdc979f1",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/v1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"v1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Merge Reltio UCI",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "9810b08fC2F14EFdB6B7440208eb5E55",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "d617a0ae9e1647ceb599d195fdc979f1",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"UciA\": \"000000000002924398\",\r\n  \"LciA\": \"ABC\",\r\n  \"LciB\": \"123\",\r\n  \"LocalSystemId\": \"MERG_DEV\",\r\n  \"CountryCode\": \"YG\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://dev-us-e1.apis.roche.com/pharma-cmg-customer-uci-exp-dev/v1/uci/mergeReltio",
+							"protocol": "https",
+							"host": [
+								"dev-us-e1",
+								"apis",
+								"roche",
+								"com"
+							],
+							"path": [
+								"pharma-cmg-customer-uci-exp-dev",
+								"v1",
+								"uci",
+								"mergeReltio"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

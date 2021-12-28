@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns:tls="http://www.mulesoft.org/schema/mule/tls"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd 
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd
+		http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd
+		http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+		http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd
+		http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd">
+
+    <!-- Common Error Handling -->
+	<import doc:name="Import" doc:id="7d48abbd-4c46-475f-ac9d-4e0d3e333aca" file="mule-common-error-handler.xml" />
+
+	<!-- Mule Common Error Handler properties-->
+	<configuration-properties
+		doc:name="Common Mule Error Handler configuration properties"
+		doc:id="9c3e235c-6f49-4316-bb70-0707659372c6"
+		file="properties/error-handler-properties.yaml" />
+
+	<!-- Non-secure properties -->
+	<configuration-properties
+		doc:name="Properties Config"
+		file="properties/${mule.env}.yaml" />
+		
+	<!-- Secure properties -->
+	<secure-properties:config 
+		name="Secure_Properties_Config"
+		doc:name="Secure Properties Config"
+		file="properties/${mule.env}-secure.yaml"
+		key="${mule.vault.key}" />
+	
+	<!-- Common Secure properties -->	
+	<secure-properties:config 
+		name="secure-common-properties" 
+		doc:name="Secure Common Properties"
+		doc:id="b115b29d-a3d2-4617-96a9-e5286db6d6cd" 
+		file="properties/common-secure.yaml" 
+		key="${mule.vault.key}"
+		doc:description="Secure Common Properties - Environment independent"/>
+	
+	<!-- Common Regular properties -->	
+	<configuration-properties 
+		doc:name="regular-common-properties" 
+		doc:description="Regular Common Properties - Environment independent"
+		doc:id="225214d2-c7c2-495c-a364-f179e1cfee41" 
+		file="properties/common.yaml"/>		
+	
+	<!-- API gateway and listener configs -->
+	<api-gateway:autodiscovery
+		apiId="${api.id}"
+		doc:name="API Autodiscovery"
+		flowRef="api-main" />
+		
+	<!-- Notification Service Requester -->
+	<http:request-config
+		name="notification-http-request-config"
+		doc:name="HTTP Request configuration"
+		responseTimeout="${http.timeouts.response}"
+		basePath="${notifications.basePath}">
+		<http:request-connection
+			host="${notifications.host}"
+			port="${notifications.port}"
+			connectionIdleTimeout="${http.timeouts.connection}"
+			tlsContext="tls-client-ssl-config"
+			protocol="HTTPS">
+			<http:authentication >
+				<http:basic-authentication
+					username="${secure::clientApp.clientId}"
+					password="${secure::clientApp.clientSecret}" />
+			</http:authentication>
+		</http:request-connection>
+	</http:request-config>
+	
+	<!-- Client SSL Certificate config -->
+	<tls:context doc:name="TLS Client SSL Cert" name="tls-client-ssl-config">
+		<tls:key-store
+			type="pkcs12"
+			path="keystores/gismule-client-cert-${mule.env}.pfx"
+			password="${secure::clientSsl.keystorePassword}"
+			keyPassword="${secure::clientSsl.privateKeyPassword}" />
+	</tls:context>
+	
+
+	<json-logger:config name="JsonLoggerConfig" doc:name="Json Logger Config" disabledFields="${json.logger.disabledFields}" applicationName="${current.app.name}" applicationVersion="${current.app.version}" />
+	
+	<global-property doc:name="Global Property" name="munit.env" value="local" />
+	<global-property doc:name="Global Property" name="munit.vault.key" value="Rpj)8w2H?NC2UCEEUZAL=hThj]}!b[z=" />
+	<global-property doc:name="Global Property" name="project.version" value="1.0.0-SNAPSHOT" />
+	<global-property doc:name="Global Property" name="project.artifactId" value="appName" />
+
+</mule>
