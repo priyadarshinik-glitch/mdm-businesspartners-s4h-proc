@@ -1,0 +1,235 @@
+{
+	"MessageHeader": {
+		"ID": "005066BD7E331EEBBD9D7CCDD4BD2BCD",
+		"SenderBusinessSystemID": "MULE_BPC_4PL",
+		"RecipientBusinessSystemID": "C1SCLNT010"
+	},
+	"BusinessPartnerSUITEReplicateRequestMessage": [
+		{
+			"MessageHeader": {
+				"ID": "005066BD7E331EEBBD9D7CCDD4BD4BCD",
+				"SenderBusinessSystemID": "MULE_BPC_4PL",
+				"RecipientBusinessSystemID": "C1SCLNT010"
+			},
+			"BusinessPartner": {
+				"InternalID": "31002008",
+				"CategoryCode": "2",
+				"NumberRangeIntervalBusinessPartnerGroupCode": "YB01",
+				"IndustrySector": [
+					{
+						"IndustryClassificationSystemCode": "0001",
+						"IndustrialSectorCode": "12"
+					}
+				],
+				"Customer": {
+					"InternalID": "31002008",
+					"MaintenanceProfileCode": "YB01",
+					"AccountingInformation": [
+						{
+							"CompanyID": "YY01",
+							"SortCode": "004",
+							"GeneralLedgerAccountReference": {
+								"ID": "2403010100"
+							},
+							"PaymentMethodsCode": "A",
+							"CashDiscountTermsCode": "Y007",
+							"RecordPaymentHistoryIndicator": "true",
+							"PreviousCustomerInternalID": "3654125874",
+							"CreditMemosPaymentTermsCode": "Y007"
+						}
+					],
+					"SalesArrangement": [
+						{
+							"SalesOrganisationID": "0001",
+							"DistributionChannelCode": "01",
+							"DivisionCode": "01",
+							"StatisticsGroupCode": "1",
+							"PricingProcedureDeterminationCode": "2",
+							"GroupCode": "AB",
+							"SalesDistrictCode": "CENTRE",
+							"PriceGroupCode": "YA",
+							"PriceListTypeCode": "32",
+							"TransportServiceLevelCode": "Y2",
+							"CurrencyCode": "EUR",
+							"AccountAssignmentGroupCode": "10",
+							"CashDiscountTermsCode": "Y006",
+							"DeliveringPlantID": "YY70",
+							"DeliveryTerms": {
+								"DeliveryPriorityCode": "02",
+								"PartialDeliveryMaximumNumberValue": "9",
+								"OrderCombinationAllowedIndicator": true,
+								"Incoterms": {
+									"ClassificationCode": "EXW",
+									"TransferLocationName": "Basel",
+									"Version": "2020"
+								}
+							},
+							"PartnerFunctions": [
+								{
+									"PartyRoleCode": "AG",
+									"PartyInternalID": "31006499",
+									"DefaultIndicator": "false"
+								},
+								{
+									"PartyRoleCode": "RE",
+									"PartyInternalID": "31006499",
+									"DefaultIndicator": "false"
+								},
+								{
+									"PartyRoleCode": "RG",
+									"PartyInternalID": "31006499",
+									"DefaultIndicator": "false"
+								},
+								{
+									"PartyRoleCode": "WE",
+									"PartyInternalID": "31006499",
+									"DefaultIndicator": "false"
+								}
+							]
+						}
+					],
+					"TaxClassification": [
+						{
+							"TaxCountryCode": "CH",
+							"TaxTypeCode": "YTI0",
+							"TaxGroupCode": "C"
+						},
+						{
+							"TaxCountryCode": "DE",
+							"TaxTypeCode": "YTI0",
+							"TaxGroupCode": "C"
+						}
+					]
+				},
+				"AddressInformation": [
+					{
+						"AddressUsage": [
+							{
+								"AddressUsageCode": "XXDEFAULT",
+								"ValidityPeriod": {
+									"StartDate": "2021-08-04",
+									"EndDate": "9999-12-31"
+								},
+								"DefaultIndicator": false
+							}
+						],
+						"Address": {
+							"CommunicationPreference": {
+								"CorrespondenceLanguageCode": "EN"
+							},
+							"Email": [
+								{
+									"URI": "testing@roche.com"
+								}
+							],
+							"Facsimile": [
+								{
+									"Number": {
+										"SubscriberID": "3853752574",
+										"ExtensionID": "041",
+										"CountryCode": "CH"
+									},
+									"FacsimileUsage": [
+										{
+											"Usage": {
+												"Code": "AD_DEFAULT"
+											},
+											"DefaultIndicator": "true"
+										}
+									]
+								}
+							],
+							"OrganisationName": [
+								{
+									"AddressRepresentationCode": "A",
+									"Name": {
+										"FirstLineName": "Mulesoft",
+										"SecondLineName": "testing"
+									}
+								}
+							],
+							"PostalAddress": [
+								{
+									"HouseID": "1",
+									"CountryCode": "CH",
+									"RegionCode": "BL",
+									"CityName": "Basel",
+									"StreetPostalCode": "4008",
+									"StreetName": "bahn street",
+									"TransportationZoneID": "CH_SPYY11"
+								},
+								{
+									"AddressRepresentationCode": "A",
+									"HouseID": "2",
+									"CityName": "Riadh",
+									"StreetName": "Ø­ÙÙŠØ±Ø© Ù†Ø³Ø§Ø­"
+								}
+							],
+							"Telephone": [
+								{
+									"Number": {
+										"SubscriberID": "0617427425",
+										"CountryCode": "CH"
+									},
+									"TelephoneUsage": [
+										{
+											"Usage": {
+												"Code": "AD_MBDEFAU"
+											},
+											"DefaultIndicator": "true"
+										}
+									],
+									"MobilePhoneNumberIndicator": "true"
+								},
+								{
+									"Number": {
+										"SubscriberID": "07552264",
+										"ExtensionID": "041",
+										"CountryCode": "CH"
+									},
+									"TelephoneUsage": [
+										{
+											"Usage": {
+												"Code": "AD_DEFAULT"
+											},
+											"DefaultIndicator": "true"
+										}
+									],
+									"MobilePhoneNumberIndicator": "false"
+								}
+							]
+						}
+					}
+				],
+				"Common": [
+					{
+						"Person": {
+							"NonVerbalCommunicationLanguageCode": "EN"
+						},
+						"KeyWordsText": "CONSOLIDATION",
+						"Organisation": {
+							"Name": {
+								"FirstLineName": "test mulesoft",
+								"SecondLineName": "McTesting"
+							}
+						}
+					}
+				],
+				"Role": [
+					{
+						"RoleCode": "FLCU00"
+					},
+					{
+						"RoleCode": "FLCU01"
+					}
+				],
+				"Identification": [
+					{
+						"PartyIdentifierTypeCode": "YBPGEP",
+						"BusinessPartnerID": "3654712896"
+					}
+				]
+			}
+		}
+	]
+}

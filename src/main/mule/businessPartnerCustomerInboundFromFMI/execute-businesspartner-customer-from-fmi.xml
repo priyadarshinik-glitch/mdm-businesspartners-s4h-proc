@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<flow name="execute-businesspartner-customer-from-fmi-flow" doc:id="0b656ba8-9f98-4671-99c4-be431e52a88b" doc:description="This flow routes the payload to transformation and sytem call flow">
+		<set-variable value='#[payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.Customer.InternalID[0] default ""]' doc:name="set internalID" doc:id="291e3edb-0296-4fe7-8335-44a52b9d50dd" variableName="internalID"/>
+		<set-variable value='#[%dw 2.0&#10;output application/json&#10;---&#10;payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.AddressInformation[0].Address.PostalAddress[0].CountryCode[0] default ""]' doc:name="set countrycode" doc:id="550bd043-c075-45fc-80c1-2a4a2d3c4745" variableName="countrycode"/>
+		<set-variable value="#[payload]" doc:name="set original payload" doc:id="b138be1d-151b-4c0f-9961-620a22f31ff0" variableName="originalPayload"/>
+		<try doc:name="Try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
+			<flow-ref doc:name="call-property-placeholder-subflow" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow" />
+			<set-payload value="#[vars.originalPayload]" doc:name="set original payload" doc:id="e61c7d7c-f12e-4bf3-a858-939ffbb2ad5a" />
+			<flow-ref doc:name="transform-request-to-s4-format" doc:id="c867e8ad-0b3a-4f77-ab1d-71b4817e1069" name="transform-request-to-s4-format" />
+			<flow-ref doc:name="call-businesspartners-system-api" doc:id="39bd1bb2-d955-4e20-b54b-6d2a8abf922e" name="call-businesspartners-system-api" />
+			<error-handler >
+				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="9da8d2f0-52a9-44bc-86f3-7a707036d1ad" >
+					<json-logger:logger doc:name="log error " doc:id="3734b7bb-99d8-4b47-9c22-7a438bb13fce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.execution.error') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="EXCEPTION" priority="ERROR" />
+					<ee:transform doc:name="error response" doc:id="0c4f14a6-0e4d-4c88-938a-dc71aa7e0527">
+					<ee:message>
+						<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"error" : error.exception.cause.cause.errorMessage.typedValue default "Error occured in Mulesoft"
+}]]></ee:set-payload>
+					</ee:message>
+				</ee:transform>
+					<async doc:name="async call" doc:id="97199ea6-e9c3-4e25-b65b-e26bfaa53e18" >
+						<flow-ref doc:name="send-email-notification" doc:id="bc73dc55-da9b-4dfc-8247-ba6c7230d419" name="set-parameters-send-notification" />
+					</async>
+				</on-error-continue>
+			</error-handler>
+		</try>
+	</flow>
+	<sub-flow name="transform-request-to-s4-format" doc:id="2be7adb4-d61e-4cd5-851b-13db311cae5c" doc:description="This flow transforms the input payload to required format">
+		<json-logger:logger doc:name="before mapping info" doc:id="623edddf-4643-4bc4-9199-e9afbaf0551c" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.before.transform') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="BEFORE_TRANSFORM"/>
+		<json-logger:logger doc:name="before mapping debug" doc:id="c2ca66e9-81b4-40f7-9d39-972a89177045" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.before.transform') ++ &quot;-&quot;  ++ vars.internalID ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
+		<ee:transform doc:name="transform to s4 format" doc:id="415c4a72-124b-48bb-972c-cf64d704778c" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+import * from dw::core::Strings
+output application/json skipNullOn="everywhere"
+---
+using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
+{
+	"BusinessPartnerSUITEReplicateRequestMessage": data map (item,index) -> {
+			"MessageHeader": {
+			"ID": item.MessageHeader.ID,
+			"SenderBusinessSystemID": item.MessageHeader.SenderBusinessSystemID
+	   },
+	   "BusinessPartner": {
+        "InternalID": item.BusinessPartner.InternalID,
+        "ReceiverInternalID": item.BusinessPartner.ReceiverInternalID,
+        "CategoryCode": item.BusinessPartner.CategoryCode,
+        "NumberRangeIntervalBusinessPartnerGroupCode": item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode,
+        "Customer": {
+	          "InternalID": item.BusinessPartner.Customer.InternalID,
+	          "ReceiverInternalID": item.BusinessPartner.Customer.ReceiverInternalID,
+	          
+	         
+	          "AccountingInformation": item.BusinessPartner.Customer.AccountingInformation map (i,j) -> {
+	              
+	              "CashDiscountTermsCode": i.CashDiscountTermsCode,
+	              
+	              "CreditMemosPaymentTermsCode": i.CreditMemosPaymentTermsCode,
+	              
+	            },
+	            "SalesArrangement": item.BusinessPartner.Customer.SalesArrangement map (q,r) -> {
+		              
+		              "DistributionChannelCode": q.DistributionChannelCode,
+		              "DivisionCode": q.DivisionCode,
+		              
+		              "PricingProcedureDeterminationCode": q.PricingProcedureDeterminationCode,
+		              "GroupCode": q.GroupCode,
+		              
+		              "TransportServiceLevelCode": q.TransportServiceLevelCode,
+		              
+		              "CurrencyCode": q.CurrencyCode,
+		             
+		              "AccountAssignmentGroupCode": q.AccountAssignmentGroupCode,
+		              "CashDiscountTermsCode": q.CashDiscountTermsCode,
+		              "DeliveringPlantID": q.DeliveringPlantID,
+		              
+		              "DeliveryTerms": {
+			               
+			                "Incoterms": {
+				                  "ClassificationCode": q.DeliveryTerms.Incoterms.ClassificationCode,
+				                 
+				                  "TransferLocationNameLong": q.DeliveryTerms.Incoterms.TransferLocationNameLong,
+				                  
+				                  "Version": q.DeliveryTerms.Incoterms.Version 
+				             },
+			               
+		              },
+		              "PartnerFunctions": 
+                        [{
+		                  "PartyRoleCode": "WE",
+		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
+		                  "ReceiverPartyInternalID": q.*PartnerFunctions[0].ReceiverPartyInternalID,
+		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
+		                }]
+                       
+		              
+		            }
+		           
+			         
+					    
+            },
+            "AddressInformation": item.BusinessPartner.AddressInformation map (a1,b1) -> {
+            	  
+					"Address": {
+				            "CommunicationPreference": {
+				                "CorrespondenceLanguageCode": a1.Address.CommunicationPreference.CorrespondenceLanguageCode,
+				             },
+				             "Email": a1.Address.Email map (e1,f1) -> {				                 
+				                  "URI": e1.URI,
+				                  "EmailUsage": e1.*EmailUsage map (e5,f5) -> {				                      
+				                     
+                                        "DefaultIndicator" : e5.DefaultIndicator
+				                    }				                   
+				               },				               
+				              
+				             
+				             				              
+				              "PostalAddress": a1.Address.PostalAddress map (o1,p1) -> {
+					                 
+					                  "CountryCode": o1.CountryCode,
+					                  "RegionCode": o1.RegionCode,
+					                  "CityName": o1.CityName,					               
+					                  "DistrictName": o1.DistrictName,
+					                  "StreetPostalCode": o1.StreetPostalCode,
+					                  "POBoxPostalCode": o1.POBoxPostalCode,
+					                  
+					                  "StreetName": o1.StreetName,
+					                  "StreetPrefixName" : o1.StreetPrefixName,
+					                  "StreetSuffixName" : o1.StreetSuffixName,					              
+					                  "HouseID": o1.HouseID,					                 
+					                 		                 			                 
+				               },				              
+				              "Telephone": a1.Address.Telephone map (q1,r1) -> {				          
+					                  "Number": {						                    
+						                    "SubscriberID": q1.Number.SubscriberID,
+						                    "ExtensionID": q1.Number.ExtensionID,
+						                    "CountryCode": q1.Number.CountryCode						                  
+					                   },					                 
+					                  "MobilePhoneNumberIndicator": q1.MobilePhoneNumberIndicator ,					                					                  
+					                  "TelephoneUsage": q1.TelephoneUsage map (s1,t1) -> {					                    
+						                     
+						                      "DefaultIndicator": s1.DefaultIndicator 
+					                    },					                  
+					             },					              
+				               				              
+				            }
+                  },
+                  
+                   "Common": item.BusinessPartner.Common map (a2,b2) -> {				           
+				            
+				            "NaturalPersonIndicator": a2.NaturalPersonIndicator,
+				            
+				            "Person": {
+					              "Name": {						                
+						                "GivenName": a2.Person.Name.GivenName,						               
+						                "FamilyName": a2.Person.Name.FamilyName,						               
+						                
+					              },
+					             
+					              "BirthDate": a2.Person.BirthDate,					              
+					              "OccupationCode": a2.Person.OccupationCode				
+				            },
+				           				            
+				      },
+				     
+                       "Identification": item.BusinessPartner.Identification map (g2,h2) -> {					           
+					            "PartyIdentifierTypeCode": g2.PartyIdentifierTypeCode,
+					            "BusinessPartnerID": g2.BusinessPartnerID,
+					            
+                       },
+                    
+					   "TaxNumber": item.BusinessPartner.TaxNumber map (k2,l2) -> {					           
+					            "CountryCode": k2.CountryCode,
+					            "TaxIdentificationNumberTypeCode": k2.TaxIdentificationNumberTypeCode,
+					            "PartyTaxID": k2.PartyTaxID,
+					            "LONG_PartyTaxID": k2.LONG_PartyTaxID
+                       }  
+	     }
+	}
+}
+]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<json-logger:logger doc:name="after mapping info" doc:id="28ab5847-a3f4-4645-9859-d670c11ae80a" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.transform') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="AFTER_TRANSFORM"/>
+		<json-logger:logger doc:name="after mapping debug" doc:id="9602aacb-af68-48ea-adbc-7c53026741e0" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.transform') ++ &quot;-&quot; ++ vars.internalID ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="AFTER_TRANSFORM" priority="DEBUG"/>
+	</sub-flow>
+	<sub-flow name="call-businesspartners-system-api" doc:id="17e259fd-9245-4d4c-9453-c22c2c1c8b31" doc:description="This flow sneds the request to system api">
+		<json-logger:logger doc:name="before request info" doc:id="39386089-4b87-4dda-80f7-466144480bba" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.before.request') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="BEFORE_REQUEST"/>
+		<json-logger:logger doc:name="before request debug" doc:id="fc402ed7-227d-4f28-9538-737a68f1edce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.before.request') ++ &quot;-&quot; ++ vars.internalID ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
+		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="1367ed83-6008-4c44-bb88-02616e2180d8" millisBetweenRetries="${mdgbp.retryFrequency}">
+				<http:request method="POST" doc:name="call businesspartners system api" doc:id="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" config-ref="HTTP_MDGBP_Request_configuration" path="${mdgbp.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
+				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
+		
+</http:request>
+			</until-successful>
+		<json-logger:logger doc:name="after request info" doc:id="115b0fc6-571a-4e9c-a0c1-4485a1b2474e" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.request') ++ &quot;-&quot; ++ vars.internalID ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after request debug" doc:id="00cb551d-d6a0-442c-8eb3-5c0d67b08a74" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.request') ++ &quot;-&quot; ++ vars.internalID ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+	</sub-flow>
+</mule>

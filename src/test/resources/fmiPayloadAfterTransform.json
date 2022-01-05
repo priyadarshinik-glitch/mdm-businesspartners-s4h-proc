@@ -1,0 +1,121 @@
+{
+  "BusinessPartnerSUITEReplicateRequestMessage": [
+    {
+      "MessageHeader": {
+        "ID": "005066BD7E331EEBBD9D7CCDD4BD4BCD",
+        "SenderBusinessSystemID": "MULE_BPC_4PL"
+      },
+      "BusinessPartner": {
+        "InternalID": "31002008",
+        "CategoryCode": "2",
+        "NumberRangeIntervalBusinessPartnerGroupCode": "YB01",
+        "Customer": {
+          "InternalID": "31002008",
+          "AccountingInformation": [
+            {
+              "CashDiscountTermsCode": "Y007",
+              "CreditMemosPaymentTermsCode": "Y007"
+            }
+          ],
+          "SalesArrangement": [
+            {
+              "DistributionChannelCode": "01",
+              "DivisionCode": "01",
+              "PricingProcedureDeterminationCode": "2",
+              "GroupCode": "AB",
+              "TransportServiceLevelCode": "Y2",
+              "CurrencyCode": "EUR",
+              "AccountAssignmentGroupCode": "10",
+              "CashDiscountTermsCode": "Y006",
+              "DeliveringPlantID": "YY70",
+              "DeliveryTerms": {
+                "Incoterms": {
+                  "ClassificationCode": "EXW",
+                  "Version": "2020"
+                }
+              },
+              "PartnerFunctions": [
+                {
+                  "PartyRoleCode": "WE",
+                  "PartyInternalID": "31006499",
+                  "DefaultIndicator": "false"
+                }
+              ]
+            }
+          ]
+        },
+        "AddressInformation": [
+          {
+            "Address": {
+              "CommunicationPreference": {
+                "CorrespondenceLanguageCode": "EN"
+              },
+              "Email": [
+                {
+                  "URI": "testing@roche.com"
+                }
+              ],
+              "PostalAddress": [
+                {
+                  "CountryCode": "YY01",
+                  "RegionCode": "BL",
+                  "CityName": "Basel",
+                  "StreetPostalCode": "4008",
+                  "StreetName": "bahn street",
+                  "HouseID": "1"
+                },
+                {
+                  "CityName": "Riadh",
+                  "StreetName": "Ø\u00adÙ\u0081ÙŠØ±Ø© Ù†Ø³Ø§Ø\u00ad",
+                  "HouseID": "2"
+                }
+              ],
+              "Telephone": [
+                {
+                  "Number": {
+                    "SubscriberID": "0617427425",
+                    "CountryCode": "CH"
+                  },
+                  "MobilePhoneNumberIndicator": "true",
+                  "TelephoneUsage": [
+                    {
+                      "DefaultIndicator": "true"
+                    }
+                  ]
+                },
+                {
+                  "Number": {
+                    "SubscriberID": "07552264",
+                    "ExtensionID": "041",
+                    "CountryCode": "CH"
+                  },
+                  "MobilePhoneNumberIndicator": "false",
+                  "TelephoneUsage": [
+                    {
+                      "DefaultIndicator": "true"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Common": [
+          {
+            "Person": {
+              "Name": {
+                
+              }
+            }
+          }
+        ],
+        "Identification": [
+          {
+            "PartyIdentifierTypeCode": "YBPGEP",
+            "BusinessPartnerID": "3654712896"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2104 @@
+#%RAML 1.0 DataType
+
+uses:
+  CommonType: /data-types/common/commonLibrary.raml
+
+type: object
+properties:
+  MessageHeader?: CommonType.MessageHeader
+  BusinessPartnerSUITEReplicateRequestMessage:
+    type: array
+    items:
+      type: object
+      properties:
+        MessageHeader?: CommonType.MessageHeader
+        BusinessPartner:
+          type: object
+          properties:
+            actionCode?:
+              type: string
+            UUID?:
+              type: string
+            InternalID?: CommonType.InternalID
+            ReceiverUUID?:
+              type: string
+            ReceiverInternalID?: CommonType.InternalID
+            CategoryCode?:
+              type: string
+            ExternalID?:
+              type: string
+            NumberRangeIntervalBusinessPartnerGroupCode?:
+              type: string
+            Customer?:
+              type: object
+              properties:
+                InternalID?: CommonType.InternalID
+                ReceiverInternalID?: CommonType.InternalID
+                MaintenanceProfileCode?:
+                  type: string
+                AuthorisationGroupCode?:
+                  type: string
+                ExpressTrainStationLocationName?: CommonType.LANGUAGEINDEPENDENT_MEDIUM_Name
+                TrainStationLocationName?: CommonType.LANGUAGEINDEPENDENT_MEDIUM_Name
+                CustomerPartyWithFiscalAddressInternalID?:
+                  type: string
+                ReceiverCustomerPartyWithFiscalAddressInternalID?:
+                  type: string
+                AlternativePayeePartyInternalID?:
+                  type: string
+                ReceiverAlternativePayeePartyInternalID?:
+                  type: string
+                AlternativePayeeAllowedIndicator?: CommonType.OPTIONAL_Indicator
+                CorporateGroupName?: CommonType.LANGUAGEINDEPENDENT_SHORT_Name
+                StandardPointLocationCode?: CommonType.LANGUAGEINDEPENDENT_SHORT_Name
+                DeletionBlockedIndicator?: CommonType.OPTIONAL_Indicator
+                DeletedIndicator?: CommonType.OPTIONAL_Indicator
+                CountyCode?:
+                  type: string
+                CityCode?: CommonType.Code
+                PostingBlockedIndicator?: CommonType.OPTIONAL_Indicator
+                EqualizationTaxRelevanceIndicator?: CommonType.OPTIONAL_Indicator
+                ValueAddedTaxRelevanceIndicator?: CommonType.OPTIONAL_Indicator
+                TradingPartnerCompanyID?:
+                  type: string
+                TaxGroupCode?: CommonType.Code
+                ICMSExemptionIndicator?: CommonType.OPTIONAL_Indicator
+                IPIExemptionIndicator?: CommonType.OPTIONAL_Indicator
+                TaxSubstitutionGroupCode?: CommonType.Code
+                CFOPCategoryCode?: CommonType.Code
+                SaleSalesAndDistributionBlocks?:
+                  type: object
+                  properties:
+                    OrderBlockingReasonCode?:
+                      type: CommonType.BlockingReasonCode
+                    BillingBlockingReasonCode?: CommonType.BlockingReasonCode
+                    DeliveryBlockingReasonCode?: CommonType.BlockingReasonCode
+                    SalesSupportBlockedIndicator?: CommonType.OPTIONAL_Indicator
+                IndustrySector?:
+                  type: object
+                  properties:
+                    IndustrialSectorCode?:
+                      type: string
+                    FirstAdditionalIndustrialSectorCode?:
+                      type: string
+                    SecondAdditionalIndustrialSectorCode?:
+                      type: string
+                    ThirdAdditionalIndustrialSectorCode?:
+                      type: string
+                    FourthAdditionalIndustrialSectorCode?:
+                      type: string
+                MarketingAttributes?:
+                  type: object
+                  properties:
+                    CustomerGroupCode?:
+                      type: string
+                    CustomerNielsenRegionCode?:
+                      type: string
+                    FiscalYearVariantCode?:
+                      type: string
+                    AnnualSalesVolumeAmount?:
+                      type: string
+                    AnnualSalesVolumeAmountReportedYear?:
+                      type: string
+                    EmployeeNumberValue?:
+                      type: string
+                    EmployeeNumberValueReportedYear?:
+                      type: string
+                CustomerExtensionCode?:
+                  type: CommonType.Code
+                FirstAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                SecondAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                ThirdAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                FourthAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                FifthAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                SixthAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                SeventhAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                EighthAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                NinthAdditionalCustomerExtensionCode?:
+                  type: CommonType.Code
+                DataMediumExchangeReportCode?:
+                  type: CommonType.Code
+                DataMediumExchangeInstructionCode?:
+                  type: CommonType.Code
+                CivilUseIndicator?:
+                  type: CommonType.OPTIONAL_Indicator
+                MilitaryUseIndicator?:
+                  type: CommonType.OPTIONAL_Indicator
+                LegalControlIndicators?:
+                  type: object
+                  properties:
+                    BiochemicalWarfareIndicator?:
+                      type: CommonType.OPTIONAL_Indicator
+                    NuclearNonproliferationIndicator?:
+                      type: CommonType.OPTIONAL_Indicator
+                    NationalSecurityIndicator?:
+                      type: CommonType.OPTIONAL_Indicator
+                    MissileTechnologyIndicator?:
+                      type: CommonType.OPTIONAL_Indicator
+                PriceSpecifications?:
+                  type: object
+                  properties:
+                    CustomerConditionGroupCode?:
+                      type: string
+                    FirstAdditionalCustomerConditionGroupCode?:
+                      type: string
+                    SecondAdditionalCustomerConditionGroupCode?:
+                      type: string
+                    ThirdAdditionalCustomerConditionGroupCode?:
+                      type: string
+                    FourthAdditionalCustomerConditionGroupCode?:
+                      type: string
+                RepresentativeName?:
+                  type: CommonType.LANGUAGEINDEPENDENT_SHORT_Name
+                BusinessTypeName?:
+                  type: CommonType.LANGUAGEINDEPENDENT_MEDIUM_Name
+                IndustryTypeName?:
+                  type: CommonType.LANGUAGEINDEPENDENT_MEDIUM_Name
+                RelatedSupplierInternalID?:
+                  type: string
+                ReceiverRelatedSupplierInternalID?:
+                  type: string
+                AccountingInformation?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      CompanyID?:
+                        type: string
+                      EmployeeID?:
+                        type: string
+                      BlockedIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      DeletedIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      SortCode?:
+                        type: CommonType.Code
+                      AccountingClerkInitialsCode?:
+                        type: CommonType.Code
+                      GeneralLedgerAccountReference?:
+                        type: object
+                        properties:
+                          ID?:
+                            type: string
+                          ChartOfAccountsID?:
+                            type: string
+                      AuthorisationGroupCode?:
+                        type: string
+                      HeadOfficeAccountInternalID?:
+                        type: CommonType.PartyInternalID
+                      ReceiverHeadOfficeAccountInternalID?:
+                        type: CommonType.PartyInternalID
+                      AlternativePayeePartyInternalID?:
+                        type: CommonType.PartyInternalID
+                      ReceiverAlternativePayeePartyInternalID?:
+                        type: CommonType.PartyInternalID
+                      PaymentNoticeCustomerClearedItemsIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentNoticeSalesDepartmentIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentNoticeLegalDepartmentIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentNoticeAccountingIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentNoticeCustomerWithoutClearedItemsIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentMethodsCode?:
+                        type: CommonType.Code
+                      CustomerSupplierClearingIndicator?:
+                        type: CommonType.OPTIONAL_Indicator
+                      PaymentBlockCode?:
+                        type: CommonType.Code
+                      CashDiscountTermsCode?:
+                        type: string
+                      BillOfExchangeChargesCashDiscountTermsCode?:
+                        type: string
+                      InterestCalculationInclusionCode?:
+                        type: CommonType.Code
+                      LastInterestCalculationKeyDate?:
+                        type: CommonType.Date
+                      InterestCalculationFrequencyCode?:
+                        type: CommonType.Code
+                      DebtorPartyCreditorID?:
+                        type: string
+                      EmployeeResponsiblePartyName?:
+                        type: string
+                      Note?:
+                        type: string
+                      PlanningGroupCode?:
+                        type: CommonType.Code
+                      ExportCreditInsuranceInstitutionID?:
+                        type: string
+                      InsuredAmount?:
+                        type: string
+                      InsuranceLeadDuration?:
+                        type: string
+                      DeductiblePercent?:
+                        type: string
+                      InsuranceID?:
+                        type: string
+                      InsuranceValidityDate?:
+                        type: string
+                      CollectiveInvoiceVariantID?:
+                        type: string
+                      LocalProcessingIndicator?:
+                        type: string
+                      PeriodicAccountStatementsCode?:
+                        type: string
+                      BillOfExchangeLimitAmount?:
+                        type: string
+                      NextPayeeInternalID?: CommonType.InternalID
+                      ReceiverNextPayeeInternalID?: CommonType.InternalID
+                      LastInterestCalculationRunDate?:
+                        type: string
+                      RecordPaymentHistoryIndicator?:
+                        type: string
+                      BusinessPartnerToleranceGroupCode?:
+                        type: string
+                      ProbableCheckPaidDuration?:
+                        type: string
+                      HouseBankInternalID?:
+                        type: string
+                      PayItemsSeparatelyIndicator?:
+                        type: boolean
+                      ReductionRatesDeterminationCode?:
+                        type: string
+                      PreviousCustomerInternalID?: CommonType.InternalID
+                      PaymentGroupingCode?:
+                        type: string
+                      LeaveReasonCode?:
+                        type: string
+                      DunningNoticeGroupingCode?:
+                        type: string
+                      LockboxCode?:
+                        type: string
+                      PaymentMethodSupplementCode?:
+                        type: string
+                      BuyingGroupInternalID?: CommonType.InternalID
+                      ReceiverBuyingGroupInternalID?: CommonType.InternalID
+                      PaymentAdvicesSelectionRuleCode?:
+                        type: string
+                      PaymentAdvicesByEDIIndicator?:
+                        type: boolean
+                      ReleaseApprovalGroupCode?:
+                        type: string
+                      ConversionVersionReasonCode?:
+                        type: string
+                      EmployeeResponsiblePartyTelephoneFormattedNumberDescription?:
+                        type: string
+                      EmployeeResponsiblePartyFaxFormattedNumberDescription?:
+                        type: string
+                      EmployeeResponsiblePartyWebAddress?:
+                        type: string
+                      CreditMemosPaymentTermsCode?:
+                        type: string
+                      ValueAdjustmentCode?:
+                        type: string
+                      DeletionBlockedIndicator?:
+                        type: boolean
+                      AccountsReceivablePledgingCode?:
+                        type: string
+                      DunningInformation?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            DunningAreaID?:
+                              type: string
+                            DunningProcedureCode?:
+                              type: string
+                            DunningBlockCode?:
+                              type: string
+                            LastDunningNoticeDate?:
+                              type: string
+                            DunningLevelCode?:
+                              type: string
+                            DunningRecipientID?:
+                              type: string
+                            ReceiverDunningRecipientID?:
+                              type: string
+                            LegalDunningProceedingsDate?:
+                              type: string
+                            DunningClerkInitialsCode?:
+                              type: string
+                      WithholdingTax?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            WithholdingTaxTypeCode?:
+                              type: string
+                            WithholdingTaxIdentificationNumber?:
+                              type: string
+                            WithholdingTaxCode?:
+                              type: string
+                            WithholdingTaxAgentIndicator?:
+                              type: string
+                            WithholdingTaxObligationPeriod?:
+                              type: object
+                              properties:
+                                StartDate?:
+                                  type: string
+                                EndDate?:
+                                  type: string
+                            WithholdingTaxExemptionCertificateID?:
+                              type: string
+                            WithholdingTaxExemptionRate?:
+                              type: string
+                            WithholdingTaxExemptionValidityPeriod?:
+                              type: object
+                              properties:
+                                StartDate?:
+                                  type: string
+                                EndDate?:
+                                  type: string
+                            WithholdingTaxExemptionReasonCode?:
+                              type: string
+                      AccountingText?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            TextTypeCode?:
+                              type: string
+                            LanguageCode?:
+                              type: string
+                            TextSAPScriptLine?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  OrdinalNumberValue?:
+                                    type: string
+                                  SAPScriptLineFormatCode?:
+                                    type: string
+                                  SAPScriptLineText?:
+                                    type: string
+                SalesArrangement?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      SalesOrganisationID?:
+                        type: string
+                      ReceiverSalesOrganisationID?:
+                        type: string
+                      OrganisationalCentreID?:
+                        type: string
+                      ReceiverOrganisationalCentreID?:
+                        type: string
+                      DistributionChannelCode?:
+                        type: string
+                      DivisionCode?:
+                        type: string
+                      AuthorisationGroupCode?:
+                        type: string
+                      DeletedIndicator?:
+                        type: string
+                      StatisticsGroupCode?:
+                        type: string
+                      OrderBlockingReasonCode?:
+                        type: string
+                      PricingProcedureDeterminationCode?:
+                        type: string
+                      PricingProcedureDeterminationCodeLong?:
+                        type: string
+                      GroupCode?:
+                        type: string
+                      SalesDistrictCode?:
+                        type: string
+                      PriceGroupCode?:
+                        type: string
+                      PriceListTypeCode?:
+                        type: string
+                      ItemOrderProbabilityNumberValue?:
+                        type: string
+                      DeliveryBlockingReasonCode?:
+                        type: string
+                      BatchSplitAllowedIndicator?:
+                        type: string
+                      SellerPartyBuyerID?:
+                        type: string
+                      TransportServiceLevelCode?:
+                        type: string
+                      BillingBlockingReasonCode?:
+                        type: string
+                      ManualInvoiceMaintenanceIndicator?:
+                        type: string
+                      InvoiceDatesCalendarCode?:
+                        type: string
+                      IncoiceListScheduleCalendarCode?:
+                        type: string
+                      CurrencyCode?:
+                        type: string
+                      ABCClassificationCode?:
+                        type: string
+                      AccountAssignmentGroupCode?:
+                        type: string
+                      CashDiscountTermsCode?:
+                        type: string
+                      DeliveringPlantID?:
+                        type: string
+                      SalesGroupCode?:
+                        type: string
+                      SalesOfficeCode?:
+                        type: string
+                      ProductProposalID?:
+                        type: string
+                      CustomerDefinedGroupCode?:
+                        type: string
+                      FirstAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      SecondAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      ThirdAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      FourthAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      RebateRelevantIndicator?:
+                        type: string
+                      ExchangeRateTypeCode?:
+                        type: string
+                      PricingRelevanceIndicator?:
+                        type: string
+                      PaymentGuaranteeProcedureCode?:
+                        type: string
+                      CreditControlAreaCode?:
+                        type: string
+                      SalesSupportBlockedIndicator?:
+                        type: string
+                      RoundingSwitchOffIndicator?:
+                        type: string
+                      AgencyBusinessRelevanceIndicator?:
+                        type: string
+                      MeasureUnitGroupCode?:
+                        type: string
+                      ProductProposalCustomerProcedureCode?:
+                        type: string
+                      PODRelevanceIndicator?:
+                        type: string
+                      PODConfirmationTimeframeDuration?:
+                        type: string
+                      DocumentIndexAllowedIndicator?:
+                        type: string
+                      FifthAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      SixthAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      SeventhAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      EighthAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      NinthAdditionalCustomerDefinedGroupCode?:
+                        type: string
+                      ValueAddedServiceDeterminationModeCode?:
+                        type: string
+                      ValueAddedServiceCustomerGroupCode?:
+                        type: string
+                      CharacteristicValueConversionCode?:
+                        type: string
+                      OrderSchedulingStrategyCode?:
+                        type: string
+                      OrderSchedulingStrategyFillRatePercent?:
+                        type: string
+                      OrderSchedulingStratgeyAggregationLevelCode?:
+                        type: string
+                      MultiShiptoOrderCustomerDistributionCenterID?:
+                        type: string
+                      MultiShiptoOrderCustomerName?:
+                        type: string
+                      PSSTGroupingRuleCode?:
+                        type: string
+                      PSSTGroupingRuleExcludeIndicator?:
+                        type: string
+                      DeliveryTerms?:
+                        type: object
+                        properties:
+                          DeliveryPriorityCode?:
+                            type: string
+                          Incoterms?:
+                            type: object
+                            properties:
+                              ClassificationCode?:
+                                type: string
+                              TransferLocationName?:
+                                type: string
+                              TransferLocationNameLong?:
+                                type: string
+                              DestinationLocationName?:
+                                type: string
+                              Version?:
+                                type: string
+                          SalesOrderCompleteDeliveryIndicator?:
+                            type: string
+                          OrderCombinationAllowedIndicator?:
+                            type: boolean
+                          PartialDeliveryControlCode?:
+                            type: string
+                          PartialDeliveryMaximumNumberValue?:
+                            type: string
+                          QuantityTolerance?:
+                            type: object
+                            properties:
+                              OverPercent?:
+                                type: string
+                              OverPercentUnlimitedIndicator?:
+                                type: string
+                              UnderPercent?:
+                                type: string
+                      PartnerFunctions?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            PartyRoleCode?:
+                              type: string
+                            PartyInternalID?:
+                              type: string
+                            ReceiverPartyInternalID?:
+                              type: string
+                            DefaultIndicator?:
+                              type: string
+                            PartnerDescription?:
+                              type: string
+                      SalesArrangementText?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            TextTypeCode?:
+                              type: string
+                            LanguageCode?:
+                              type: string
+                            TextSAPScriptLine?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  OrdinalNumberValue?:
+                                    type: string
+                                  SAPScriptLineFormatCode?:
+                                    type: string
+                                  SAPScriptLineText?:
+                                    type: string
+                UnloadingPoints?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      UnloadingPointName?:
+                        type: string
+                      GoodsReceivingHoursID?:
+                        type: string
+                      DefaultIndicator?:
+                        type: string
+                      BusinessHours?:
+                        type: object
+                        properties:
+                          FactoryCalenderCode?:
+                            type: string
+                          TimeZoneCode?:
+                            type: string
+                          MondayAMStartTime?:
+                            type: string
+                          MondayAMEndTime?:
+                            type: string
+                          MondayPMStartTime?:
+                            type: string
+                          MondayPMEndTime?:
+                            type: string
+                          TuesdayAMStartTime?:
+                            type: string
+                          TuesdayAMEndTime?:
+                            type: string
+                          TuesdayPMStartTime?:
+                            type: string
+                          TuesdayPMEndTime?:
+                            type: string
+                          WednesdayAMStartTime?:
+                            type: string
+                          WednesdayAMEndTime?:
+                            type: string
+                          WednesdayPMStartTime?:
+                            type: string
+                          WednesdayPMEndTime?:
+                            type: string
+                          ThursdayAMStartTime?:
+                            type: string
+                          ThursdayAMEndTime?:
+                            type: string
+                          ThursdayPMStartTime?:
+                            type: string
+                          ThursdayPMEndTime?:
+                            type: string
+                          FridayAMStartTime?:
+                            type: string
+                          FridayAMEndTime?:
+                            type: string
+                          FridayPMStartTime?:
+                            type: string
+                          FridayPMEndTime?:
+                            type: string
+                          SaturdayAMStartTime?:
+                            type: string
+                          SaturdayAMEndTime?:
+                            type: string
+                          SaturdayPMStartTime?:
+                            type: string
+                          SaturdayPMEndTime?:
+                            type: string
+                          SundayAMStartTime?:
+                            type: string
+                          SundayAMEndTime?:
+                            type: string
+                          SundayPMStartTime?:
+                            type: string
+                          SundayPMEndTime?:
+                            type: string
+                TaxClassification?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      TaxCountryCode?:
+                        type: string
+                      TaxTypeCode?:
+                        type: string
+                      TaxGroupCode?:
+                        type: string
+                TaxGrouping?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      TaxCodeCategoryIndicator?:
+                        type: string
+                      ValidityPeriod?:
+                        type: object
+                        properties:
+                          StartDate?:
+                            type: string
+                          EndDate?:
+                            type: string
+                      TaxExemption?:
+                        type: object
+                        properties:
+                          CertificateID?:
+                            type: string
+                          Percent?:
+                            type: string
+                          ValidityPeriod?:
+                            type: object
+                            properties:
+                              StartDate?:
+                                type: string
+                              EndDate?:
+                                type: string
+                CustomerText?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      TextTypeCode?:
+                        type: string
+                      LanguageCode?:
+                        type: string
+                      TextSAPScriptLine?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            OrdinalNumberValue?:
+                              type: string
+                            SAPScriptLineFormatCode?:
+                              type: string
+                            SAPScriptLineText?:
+                              type: string
+                CustomerDocument?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      DocumentTypeCode?:
+                        type: string
+                      DocumentID?:
+                        type: string
+                      AlternativeDocumentID?:
+                        type: string
+                      DocumentVersionID?:
+                        type: string
+                PropertyList?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      ID?:
+                        type: string
+                      TypeCode?:
+                        type: string
+                      DefaultIndicator?:
+                        type: string
+                      AssignmentStatusCode?:
+                        type: string
+                PropertyValuation?:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      PropertyID?:
+                        type: string
+                      PropertyListTypeCode?:
+                        type: string
+                      PropertyValue?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            IntervalBoundaryTypeCode?:
+                              type: string
+                            LowerBoundaryObjectPropertyValue?:
+                              type: object
+                              properties:
+                                Amount?:
+                                  type: string
+                                Quantity?:
+                                  type: string
+                                DecimalValue?:
+                                  type: string
+                                FloatValue?:
+                                  type: string
+                                IntegerValue?:
+                                  type: string
+                                Date?:
+                                  type: string
+                                Time?:
+                                  type: string
+                                DateTime?:
+                                  type: string
+                                Name?:
+                                  type: string
+                                Indicator?:
+                                  type: string
+                                Measure?:
+                                  type: string
+                                Code?:
+                                  type: string
+                                Identifier?:
+                                  type: string
+                                URI?:
+                                  type: string
+                                BinaryObject?:
+                                  type: string
+                                Duration?:
+                                  type: string
+                                Percent?:
+                                  type: string
+                                Ratio?:
+                                  type: string
+                                Text?:
+                                  type: string
+                            UpperBoundaryObjectPropertyValue?:
+                              type: object
+                              properties:
+                                Amount?:
+                                  type: string
+                                Quantity?:
+                                  type: string
+                                DecimalValue?:
+                                  type: string
+                                FloatValue?:
+                                  type: string
+                                IntegerValue?:
+                                  type: string
+                                Date?:
+                                  type: string
+                                Time?:
+                                  type: string
+                                DateTime?:
+                                  type: string
+                                Measure?:
+                                  type: string
+                                Duration?:
+                                  type: string
+                                Percent?:
+                                  type: string
+                                Ratio?:
+                                  type: string
+            AddressInformation?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ReceiverUUID?:
+                    type: string
+                  UUID?:
+                    type: string
+                  MoveDestinationAddressReceiverUUID?:
+                    type: string
+                  MoveDestinationAddressUUID?:
+                    type: string
+                  MoveDate?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  AddressUsage?:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        actionCode?:
+                          type: string
+                        AddressUsageCode?:
+                          type: string
+                        ValidityPeriod?:
+                          type: object
+                          properties:
+                            StartDate?:
+                              type: string
+                            EndDate?:
+                              type: string
+                        DefaultIndicator?:
+                          type: boolean
+                  Address?:
+                    type: object
+                    properties:
+                      actionCode?:
+                        type: string
+                      AddressNote?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            Note?:
+                              type: string
+                      CommunicationPreference?:
+                        type: object
+                        properties:
+                          actionCode?:
+                            type: string
+                          CorrespondenceLanguageCode?:
+                            type: string
+                          PreferredCommunicationMediumTypeCode?:
+                            type: string
+                      Email?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            URI?:
+                              type: string
+                            UsageDeniedIndicator?:
+                              type: string
+                            ValidityPeriod?:
+                              type: object
+                              properties:
+                                StartDate?:
+                                  type: string
+                                EndDate?:
+                                  type: string
+                            TransportNeutralEncapsulationFormatEnabledIndicator?:
+                              type: string
+                            EmailNote?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Note?:
+                                    type: string
+                            EmailUsage?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Usage?:
+                                    type: object
+                                    properties:
+                                      Code?:
+                                        type: string
+                                      Name?:
+                                        type: string
+                                      ValidityPeriod?:
+                                        type: object
+                                        properties:
+                                          StartDate?:
+                                            type: string
+                                          EndDate?:
+                                            type: string
+                                  DefaultIndicator?:
+                                    type: string
+                      Facsimile?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            Number?:
+                              type: object
+                              properties:
+                                AreaID?:
+                                  type: string
+                                SubscriberID?:
+                                  type: string
+                                ExtensionID?:
+                                  type: string
+                                CountryCode?:
+                                  type: string
+                                CountryDiallingCode?:
+                                  type: string
+                                CountryName?:
+                                  type: string
+                            FormattedNumberDescription?:
+                              type: string
+                            UsageDeniedIndicator?:
+                              type: string
+                            ValidityPeriod?:
+                              type: object
+                              properties:
+                                StartDate?:
+                                  type: string
+                                EndDate?:
+                                  type: string
+                            FacsimileNote?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Note?:
+                                    type: string
+                            FacsimileUsage?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Usage?:
+                                    type: object
+                                    properties:
+                                      Code?:
+                                        type: string
+                                      Name?:
+                                        type: string
+                                      ValidityPeriod?:
+                                        type: object
+                                        properties:
+                                          StartDate?:
+                                            type: string
+                                          EndDate?:
+                                            type: string
+                                  DefaultIndicator?:
+                                    type: string
+                      OrganisationName?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            AddressRepresentationCode?:
+                              type: string
+                            Name?:
+                              type: object
+                              properties:
+                                FormOfAddressCode?:
+                                  type: string
+                                FirstLineName?:
+                                  type: string
+                                SecondLineName?:
+                                  type: string
+                                ThirdLineName?:
+                                  type: string
+                                FourthLineName?:
+                                  type: string
+                            KeyWordsText?:
+                              type: string
+                            AdditionalKeyWordsText?:
+                              type: string
+                      PersonName?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            AddressRepresentationCode?:
+                              type: string
+                            Name?:
+                              type: object
+                              properties:
+                                FormOfAddressCode?:
+                                  type: string
+                                FormOfAddressName?:
+                                  type: string
+                                GivenName?:
+                                  type: string
+                                MiddleName?:
+                                  type: string
+                                FamilyName?:
+                                  type: string
+                                AdditionalFamilyName?:
+                                  type: string
+                                BirthName?:
+                                  type: string
+                                NickName?:
+                                  type: string
+                                InitialsName?:
+                                  type: string
+                                AcademicTitleCode?:
+                                  type: string
+                                AcademicTitleName?:
+                                  type: string
+                                AdditionalAcademicTitleCode?:
+                                  type: string
+                                AdditionalAcademicTitleName?:
+                                  type: string
+                                NamePrefixCode?:
+                                  type: string
+                                NamePrefixName?:
+                                  type: string
+                                AdditionalNamePrefixCode?:
+                                  type: string
+                                AdditionalNamePrefixName?:
+                                  type: string
+                                NameSupplementCode?:
+                                  type: string
+                                NameSupplementName?:
+                                  type: string
+                                DeviatingFullName?:
+                                  type: string
+                                NameFormatCountryCode?:
+                                  type: string
+                                NameFormatCode?:
+                                  type: string
+                            KeyWordsText?:
+                              type: string
+                            AdditionalKeyWordsText?:
+                              type: string
+                            FormattedName?:
+                              type: string
+                      PostalAddress?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            AddressRepresentationCode?:
+                              type: string
+                            CountryCode?:
+                              type: string
+                            RegionCode?:
+                              type: string
+                            CityName?:
+                              type: string
+                            AdditionalCityName?:
+                              type: string
+                            DistrictName?:
+                              type: string
+                            StreetPostalCode?:
+                              type: string
+                            POBoxPostalCode?:
+                              type: string
+                            CompanyPostalCode?:
+                              type: string
+                            StreetPrefixName?:
+                              type: string
+                            AdditionalStreetPrefixName?:
+                              type: string
+                            StreetName?:
+                              type: string
+                            StreetSuffixName?:
+                              type: string
+                            AdditionalStreetSuffixName?:
+                              type: string
+                            HouseID?:
+                              type: string
+                            AdditionalHouseID?:
+                              type: string
+                            BuildingID?:
+                              type: string
+                            RoomID?:
+                              type: string
+                            FloorID?:
+                              type: string
+                            CareOfName?:
+                              type: string
+                            StreetAddressMailNonDeliveryReasonCode?:
+                              type: string
+                            POBoxDeviatingCountryCode?:
+                              type: string
+                            POBoxDeviatingRegionCode?:
+                              type: string
+                            POBoxDeviatingCityName?:
+                              type: string
+                            POBoxLobbyName?:
+                              type: string
+                            POBoxID?:
+                              type: string
+                            POBoxAddressMailNonDeliveryReasonCode?:
+                              type: string
+                            POBoxIDVisibleIndicator?:
+                              type: string
+                            POBoxDeliveryServiceID?:
+                              type: string
+                            POBoxDeliveryServiceTypeCode?:
+                              type: string
+                            TaxJurisdictionCode?:
+                              type: string
+                            TimeZoneCode?:
+                              type: string
+                            TransportationZoneID?:
+                              type: string
+                            RegionalStructureElementGroupCode?:
+                              type: string
+                            RegionalStructureAddressConsistencyStatusCode?:
+                              type: string
+                            RegionalStructureCityCode?:
+                              type: string
+                            AdditionalRegionalStructureCityCode?:
+                              type: string
+                            POBoxDeviatingRegionalStructureCityCode?:
+                              type: string
+                            RegionalStructureDistrictCode?:
+                              type: string
+                            RegionalStructureStreetCode?:
+                              type: string
+                            ExtendedBuildingID?:
+                              type: string
+                            LegacyAddressID?:
+                              type: string
+                      Telephone?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            Number?:
+                              type: object
+                              properties:
+                                AreaID?:
+                                  type: string
+                                SubscriberID?:
+                                  type: string
+                                ExtensionID?:
+                                  type: string
+                                CountryCode?:
+                                  type: string
+                                CountryDiallingCode?:
+                                  type: string
+                                CountryName?:
+                                  type: string
+                            FormattedNumberDescription?:
+                              type: string
+                            UsageDeniedIndicator?:
+                              type: string
+                            ValidityPeriod?:
+                              type: object
+                              properties:
+                                StartDate?:
+                                  type: string
+                                EndDate?:
+                                  type: string
+                            MobilePhoneNumberIndicator?:
+                              type: string
+                            SMSEnabledIndicator?:
+                              type: string
+                            TelephoneNote?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Note?:
+                                    type: string
+                            TelephoneUsage?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Usage?:
+                                    type: object
+                                    properties:
+                                      Code?:
+                                        type: string
+                                      Name?:
+                                        type: string
+                                      ValidityPeriod?:
+                                        type: object
+                                        properties:
+                                          StartDate?:
+                                            type: string
+                                          EndDate?:
+                                            type: string
+                                  DefaultIndicator?:
+                                    type: string
+                      Web?:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            actionCode?:
+                              type: string
+                            URI?:
+                              type: string
+                            URITypeCode?:
+                              type: string
+                            UsageDeniedIndicator?:
+                              type: string
+                            WebNote?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Note?:
+                                    type: string
+                            WebUsage?:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  actionCode?:
+                                    type: string
+                                  Usage?:
+                                    type: object
+                                    properties:
+                                      Code?:
+                                        type: string
+                                      Name?:
+                                        type: string
+                                      ValidityPeriod?:
+                                        type: object
+                                        properties:
+                                          StartDate?:
+                                            type: string
+                                          EndDate?:
+                                            type: string
+                                  DefaultIndicator?:
+                                    type: string
+            BankDetails?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ID?:
+                    type: string
+                  BankDirectoryReference?:
+                    type: object
+                    properties:
+                      BankStandardID?:
+                        type: string
+                      BankCountryCode?:
+                        type: string
+                      BankInternalID?:
+                        type: string
+                  BankAccountHolderName?:
+                    type: string
+                  Name?:
+                    type: string
+                  BankAccountID?:
+                    type: string
+                  BankAccountStandardID?:
+                    type: string
+                  SubstituteBusinessPartnerBankDetailsID?:
+                    type: string
+                  SubstituteDate?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  CollectionAuthorisationIndicator?:
+                    type: string
+                  BankControlKey?:
+                    type: string
+                  SpecificationsDescription?:
+                    type: string
+                  BankAccountExternalID?:
+                    type: string
+            PaymentCardDetails?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ID?:
+                    type: string
+                  DefaultIndicator?:
+                    type: string
+                  PaymentCard?:
+                    type: object
+                    properties:
+                      ID?:
+                        type: string
+                      CategoryCode?:
+                        type: string
+                      TypeCode?:
+                        type: string
+                      ReferenceID?:
+                        type: string
+                      SequenceID?:
+                        type: string
+                      HolderName?:
+                        type: string
+                      ValidFromDate?:
+                        type: string
+                      ExpirationDate?:
+                        type: string
+                      Description?:
+                        type: string
+                      NickName?:
+                        type: string
+                      IssuerName?:
+                        type: string
+                      IssueDateTime?:
+                        type: string
+                  Block?:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        actionCode?:
+                          type: string
+                        BlockingReasonCode?:
+                          type: string
+                        ValidityPeriod?:
+                          type: object
+                          properties:
+                            StartDate?:
+                              type: string
+                            EndDate?:
+                              type: string
+            Common?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  LocationStandardID?:
+                    type: string
+                  BusinessPartnerGroupCode?:
+                    type: string
+                  DeletedIndicator?:
+                    type: string
+                  ReleasedIndicator?:
+                    type: string
+                  BlockedIndicator?:
+                    type: string
+                  BusinessPartnerAuthorisationGroupCode?:
+                    type: string
+                  KeyWordsText?:
+                    type: string
+                  AdditionalKeyWordsText?:
+                    type: string
+                  VerbalCommunicationLanguageCode?:
+                    type: string
+                  SalutationText?:
+                    type: string
+                  CorrespondenceBrailleRequiredIndicator?:
+                    type: string
+                  CorrespondenceLargePrintRequiredIndicator?:
+                    type: string
+                  NaturalPersonIndicator?:
+                    type: string
+                  ContactAllowedCode?:
+                    type: string
+                  LegacyBusinessPartnerID?:
+                    type: string
+                  DataOriginTypeCode?:
+                    type: string
+                  Person?:
+                    type: object
+                    properties:
+                      Name?:
+                        type: object
+                        properties:
+                          FormOfAddressCode?:
+                            type: string
+                          FormOfAddressName?:
+                            type: string
+                          GivenName?:
+                            type: string
+                          MiddleName?:
+                            type: string
+                          FamilyName?:
+                            type: string
+                          AdditionalFamilyName?:
+                            type: string
+                          BirthName?:
+                            type: string
+                          NickName?:
+                            type: string
+                          InitialsName?:
+                            type: string
+                          AcademicTitleCode?:
+                            type: string
+                          AcademicTitleName?:
+                            type: string
+                          AdditionalAcademicTitleCode?:
+                            type: string
+                          AdditionalAcademicTitleName?:
+                            type: string
+                          NamePrefixCode?:
+                            type: string
+                          NamePrefixName?:
+                            type: string
+                          AdditionalNamePrefixCode?:
+                            type: string
+                          AdditionalNamePrefixName?:
+                            type: string
+                          NameSupplementCode?:
+                            type: string
+                          NameSupplementName?:
+                            type: string
+                          DeviatingFullName?:
+                            type: string
+                          NameFormatCountryCode?:
+                            type: string
+                          NameFormatCode?:
+                            type: string
+                      GenderCode?:
+                        type: string
+                      BirthPlaceName?:
+                        type: string
+                      BirthDate?:
+                        type: string
+                      DeathDate?:
+                        type: string
+                      MaritalStatusCode?:
+                        type: string
+                      NonVerbalCommunicationLanguageCode?:
+                        type: string
+                      OccupationCode?:
+                        type: string
+                      Employer?:
+                        type: string
+                      NationalityCountryCode?:
+                        type: string
+                      OriginCountryCode?:
+                        type: string
+                  Organisation?:
+                    type: object
+                    properties:
+                      Name?:
+                        type: object
+                        properties:
+                          FormOfAddressCode?:
+                            type: string
+                          FirstLineName?:
+                            type: string
+                          SecondLineName?:
+                            type: string
+                          ThirdLineName?:
+                            type: string
+                          FourthLineName?:
+                            type: string
+                      CompanyLegalFormCode?:
+                        type: string
+                      LegalEntityTypeCode?:
+                        type: string
+                      FoundationDate?:
+                        type: string
+                      LiquidationDate?:
+                        type: string
+                  Group?:
+                    type: object
+                    properties:
+                      FormOfAddressCode?:
+                        type: string
+                      Name?:
+                        type: string
+                      AdditionalName?:
+                        type: string
+                      PartnerGroupTypeCode?:
+                        type: string
+            Role?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  RoleCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+            Identification?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  PartyIdentifierTypeCode?:
+                    type: string
+                  BusinessPartnerID?:
+                    type: string
+                  IdentifierIssuingAgencyName?:
+                    type: string
+                  EntryDate?:
+                    type: string
+                  AreaOfValidityCountryCode?:
+                    type: string
+                  AreaOfValidityRegionCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+            IndustrySector?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  IndustryClassificationSystemCode?:
+                    type: string
+                  IndustrialSectorCode?:
+                    type: string
+                  DefaultIndicator?:
+                    type: string
+            TaxNumber?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  CountryCode?:
+                    type: string
+                  TaxIdentificationNumberTypeCode?:
+                    type: string
+                  PartyTaxID?:
+                    type: string
+                  LONG_PartyTaxID?:
+                    type: string
+            FinancialServicesCommon?:
+              type: object
+              properties:
+                SalutationCode?:
+                  type: string
+                VIPIndicator?:
+                  type: string
+                CustomerUndesirableIndicator?:
+                  type: string
+                CustomerUndesirableReasonCode?:
+                  type: string
+                CustomerUndesirableReasonNote?:
+                  type: string
+                LastContactDate?:
+                  type: string
+                BusinessRelationshipEndDate?:
+                  type: string
+                TargetMarketGroupCode?:
+                  type: string
+                AffiliatedCompanyID?:
+                  type: string
+                AffiliatedCompanyGroupID?:
+                  type: string
+                ReportingCountryCode?:
+                  type: string
+                Person?:
+                  type: object
+                  properties:
+                    PrimaryCitizenshipCountryCode?:
+                      type: string
+                    MaritalPropertyRegimeCode?:
+                      type: string
+                    ChildrenNumberValue?:
+                      type: string
+                    HouseholdMembersNumberValue?:
+                      type: string
+                    AnnualNetIncomeAmount?:
+                      type: string
+                    AnnualNetIncomeYear?:
+                      type: string
+                    MonthlyNetIncomeAmount?:
+                      type: string
+                    MonthlyNetIncomeMonth?:
+                      type: string
+                    MonthlyNetIncomeYear?:
+                      type: string
+                    NetIncomeCurrencyCode?:
+                      type: string
+                    DeathPlaceName?:
+                      type: string
+                    EmployeeIndicator?:
+                      type: string
+                    EmployeeID?:
+                      type: string
+                    EmployeeCustomGroupCode?:
+                      type: string
+                    EmployeeIDExistenceCheckIndicator?:
+                      type: string
+                    UserAccountID?:
+                      type: string
+                Organisation?:
+                  type: object
+                  properties:
+                    CompanyWorkingDayCalendarCode?:
+                      type: string
+                    RegisteredOfficeCountryCode?:
+                      type: string
+                    RegisteredOfficeRegionCode?:
+                      type: string
+                    RegisteredOfficeCityName?:
+                      type: string
+                    BalanceSheetDisclosureFormCode?:
+                      type: string
+                    EquityCapitalIncreaseAmount?:
+                      type: string
+                    EquityCapitalIncreaseFiscalYearID?:
+                      type: string
+                    MaxSizeOfOrderingFile?:
+                      type: string
+            Employment?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  Period?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  Code?:
+                    type: string
+                  StatusCode?:
+                    type: string
+                  IndustrialSectorCode?:
+                    type: string
+                  EmployerName?:
+                    type: string
+            Rating?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  ProcedureCode?:
+                    type: string
+                  Code?:
+                    type: string
+                  DeterminationDate?:
+                    type: string
+                  AllowedIndicator?:
+                    type: string
+                  TrendCode?:
+                    type: string
+                  Note?:
+                    type: string
+            Creditworthiness?:
+              type: object
+              properties:
+                Code?:
+                  type: string
+                RequestLifeCycleStatusCode?:
+                  type: string
+                AffidavitSubmittedIndicator?:
+                  type: string
+                AffidavitDate?:
+                  type: string
+                InsolvencyProceedingsStartedIndicator?:
+                  type: string
+                InsolvencyProceedingsDate?:
+                  type: string
+                ForeclosureStartedIndicator?:
+                  type: string
+                ForeclosureDate?:
+                  type: string
+                LegalProceedingsStatusCode?:
+                  type: string
+                LegalProceedingsDate?:
+                  type: string
+            FiscalYear?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  FiscalYearID?:
+                    type: string
+                  FiscalYearPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  BalanceSheet?:
+                    type: object
+                    properties:
+                      CurrencyCode?:
+                        type: string
+                      AnnualFinancialStatementsPreparedIndicator?:
+                        type: string
+                      AnnualFinancialStatementsPreparedDate?:
+                        type: string
+                      AnnualConsolidatedFinancialStatementsPreparedDate?:
+                        type: string
+                      AnnualStockholderMeetingDate?:
+                        type: string
+                      OutstandingParticipationCertificatesAmount?:
+                        type: string
+                      EquityCapitalAmount?:
+                        type: string
+                      IssuedShareCapitalAmount?:
+                        type: string
+                      AuthorisedShareCapitalAmount?:
+                        type: string
+                      GrossContributionAmount?:
+                        type: string
+                      NetContributionAmount?:
+                        type: string
+                      RevenueAmount?:
+                        type: string
+                      AnnualNetProfitAmount?:
+                        type: string
+                      ProfitDistributionAmount?:
+                        type: string
+                      DebtCashFlowRatio?:
+                        type: string
+                      AnnualProfitAmount?:
+                        type: string
+                      TotalAmount?:
+                        type: string
+                      CapitalReserveAmount?:
+                        type: string
+                      LegalRevenueReserveAmount?:
+                        type: string
+                      OwnStockRevenueReserveAmount?:
+                        type: string
+                      StatutoryRevenueReserveAmount?:
+                        type: string
+                      OtherRevenueReserveAmount?:
+                        type: string
+                      ProfitLossCarriedForwardAmount?:
+                        type: string
+                      SubordinatedLiabilitiesAmount?:
+                        type: string
+                      ReturnOnTotalCapitalEmployedPercent?:
+                        type: string
+                      DebtClearancePeriodDecimalValue?:
+                        type: string
+                      EmployeeNumberValue?:
+                        type: string
+                      FinancingCoefficientPercent?:
+                        type: string
+                      EquityRatioPercent?:
+                        type: string
+            FinancialServicesReporting?:
+              type: object
+              properties:
+                Austria?:
+                  type: object
+                  properties:
+                    OENBIdentNumber?:
+                      type: string
+                    OENBTargetGroupCode?:
+                      type: string
+                    OENBankIdentNumberAssigned?:
+                      type: string
+                    OENBBankIdentNumber?:
+                      type: string
+                    RegulatoryReportingIndicator?:
+                      type: string
+                    GroupID?:
+                      type: string
+                    GroupAssignmentCategoryCode?:
+                      type: string
+                    GroupName?:
+                      type: string
+                BankingGermany?:
+                  type: object
+                  properties:
+                    AWGNonResidentIndicator?:
+                      type: string
+                    AWGNonResidencyStartDate?:
+                      type: string
+                    KWGMillionBorrowerIndicator?:
+                      type: string
+                    KWGBorrowerID?:
+                      type: string
+                    KWGBorrowerEntityID?:
+                      type: string
+                    KWGCreditStandingReviewCode?:
+                      type: string
+                    KWGCreditStandingReviewDate?:
+                      type: string
+                    KWGLoanToManagerCode?:
+                      type: string
+                    CompanyRelationshipCode?:
+                      type: string
+                    RiskGroupCode?:
+                      type: string
+                    ClassificationDate?:
+                      type: string
+                    GroupAffiliationIndicator?:
+                      type: string
+                    MonetaryFinancialInstitutionIndicator?:
+                      type: string
+                    KWGCreditStandingReviewObligationIndicator?:
+                      type: string
+                    KWGLargeScaleLoanMonitoringIndicator?:
+                      type: string
+                    KWGCreditingReliefIndicator?:
+                      type: string
+                    LZBCountryCode?:
+                      type: string
+                InsuranceGermany?:
+                  type: object
+                  properties:
+                    LegalEntityCode?:
+                      type: string
+                    AnLVRestrictedAssetQuotaBusinessPartnerCode?:
+                      type: string
+                    BerVersVDebtorGroupCode?:
+                      type: string
+                    BusinessPurposeCode?:
+                      type: string
+                    AnLVRestrictedAssetInvestmentAuthorizedIndicator?:
+                      type: string
+            TaxCompliance?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  ID?:
+                    type: string
+                  UUID?:
+                    type: string
+                  RelevanceStatusCode?:
+                    type: string
+                  RelevanceReasonCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  DeterminationDate?:
+                    type: string
+                  AgreementCode?:
+                    type: string
+                  AgreementDate?:
+                    type: string
+                  Regulation?:
+                    type: object
+                    properties:
+                      Code?:
+                        type: string
+                      CountryCode?:
+                        type: string
+                      RegionCode?:
+                        type: string
+            PartnerIsBank?:
+              type: object
+              properties:
+                CountryCode?:
+                  type: string
+                BankInternalID?:
+                  type: string
+                MinimumReserveRequirementCode?:
+                  type: string
+            Alias?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  Name?:
+                    type: string
+            CreditManagementCustomInformation?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  CategoryCode?:
+                    type: string
+                  TypeCode?:
+                    type: string
+                  CounterValue?:
+                    type: string
+                  SubTypeCode?:
+                    type: string
+                  Indicator?:
+                    type: string
+                  Text?:
+                    type: string
+                  Amount?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  Date?:
+                    type: string
+            CreditManagementProfile?:
+              type: object
+              properties:
+                CreditLimitAndScoreCalculatingRuleCode?:
+                  type: string
+                Score?:
+                  type: string
+                CalculatedScore?:
+                  type: string
+                ScoreValidityEndDate?:
+                  type: string
+                ScoreChangeDate?:
+                  type: string
+                CreditRiskClassCode?:
+                  type: string
+                CalculatedCreditRiskClassCode?:
+                  type: string
+                CreditRiskClassChangeDate?:
+                  type: string
+                CreditLimitCheckRuleCode?:
+                  type: string
+                CreditGroupCode?:
+                  type: string
+            CreditManagementExternalCreditInformation?:
+              type: array
+              items:
+                type: object
+                properties:
+                  actionCode?:
+                    type: string
+                  CreditRatingProcedureCode?:
+                    type: string
+                  ValidityPeriod?:
+                    type: object
+                    properties:
+                      StartDate?:
+                        type: string
+                      EndDate?:
+                        type: string
+                  CreditRatingAllowedIndicator?:
+                    type: string
+                  CreditRatingCode?:
+                    type: string
+                  CreditRatingTrendCode?:
+                    type: string
+                  CreditRatingEntryDate?:
+                    type: string
+                  StandardCreditRatingProcedureIndicator?:
+                    type: string
+                  Text?:
+                    type: string
+            CreditManagementCreditWorthiness?:
+              type: object
+              properties:
+                AffidavitForAssetsMadeIndicator?:
+                  type: string
+                AffidavitForAssetsMadeDate?:
+                  type: string
+                BankruptcyProceedingsInitiatedIndicator?:
+                  type: string
+                BankruptcyProceedingsInitiatedDate?:
+                  type: string
+                ForeclosureProceedingsInitiatedIndicator?:
+                  type: string
+                ForeclosureProceedingsInitiatedDate?:
+                  type: string

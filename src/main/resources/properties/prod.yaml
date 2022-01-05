@@ -28,3 +28,25 @@ pgp:
 headers:
   allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
   allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"
+  
+mdgbp:
+  host: "prod-eur-rcn5.apis.roche.com"
+  path: "/v1/businessPartners/customer"
+  port: "37537"
+  retryAttempts: "3"
+  retryFrequency: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"
+  
+propertyPlaceHolder:
+  host: "prod-de-c1.apis.roche.com"
+  path: "prc-propertyplaceholder-svc-prod/v1/purchaseOrg"
+  maxretry: "3"
+  retryinterval: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"
+  
+cache:
+  maxEntries: "100"
+  ttl: "1"
+  interval: "10"

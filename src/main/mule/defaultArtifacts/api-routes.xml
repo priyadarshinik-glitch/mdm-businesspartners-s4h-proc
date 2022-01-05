@@ -17,7 +17,7 @@
 		name="api-config"
 		raml="api.raml"
 		outboundHeadersMapName="outboundHeaders"
-		httpStatusVarName="httpStatus" />
+		httpStatusVarName="httpStatus" api="mdm-customers-proc.raml"/>
 
 	<http:listener-config
 		name="httpListenerConfig">
@@ -26,7 +26,7 @@
 			port="${http.private.port}" />
 	</http:listener-config>
 		
-	<flow name="api-main">
+	<flow name="api-main" doc:description="This flow received the request and routes the message">
 		<http:listener config-ref="httpListenerConfig"
 			path="${http.basePath}">
 			<http:response statusCode="#[vars.httpStatus default 200]">
@@ -40,13 +40,13 @@
 		<error-handler ref="common-error-handler" />
 	</flow>
 	
-	<flow name="get:\:api-config">
+	<flow name="get:\:api-config" doc:description="This flow checks the health check of the api.">
 		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="Starting flow"/>
 		<flow-ref doc:name="health-check" name="health-check" />
 		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="End flow"/>
 	</flow>
 
-	<sub-flow name="set-notification-parameters-subflow" doc:id="05e1d5ea-4717-44ad-ab9b-aba5fb286bcf" >
+	<sub-flow name="set-notification-parameters-subflow" doc:id="05e1d5ea-4717-44ad-ab9b-aba5fb286bcf" doc:description="This flow sets the notification parameters">
 		<ee:transform doc:name="set notification variables" doc:id="2ebf6f67-9aef-4466-a8e5-1450b988f1a9" >
 			<ee:message >
 			</ee:message>
@@ -136,5 +136,11 @@ toBase64(body)]]></ee:set-variable>
 			</ee:variables>
 		</ee:transform>
 	</sub-flow>
-	
+	<flow name="post:\businessPartners\customer:application\json:api-config" doc:description="This flow received the request from FMI and routes to execution flow">
+        <json-logger:logger doc:name="start info" doc:id="01696c12-b547-4b1b-9032-3300c56caa83" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start')]" tracePoint="START"/>
+		<json-logger:logger doc:name="start debug" doc:id="6556d0d2-6c34-4b53-b940-476d4056b570" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="START" priority="DEBUG"/>
+		<flow-ref doc:name="execute-businesspartner-customer-from-fmi-flow" doc:id="7a8d1ada-da4f-43a3-a6a4-c9d903f7a239" name="execute-businesspartner-customer-from-fmi-flow"/>
+		<json-logger:logger doc:name="end info" doc:id="7e2be30d-32cf-4508-af19-a4cdd28326c5" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.end')]" tracePoint="END"/>
+		<json-logger:logger doc:name="end debug" doc:id="0730dd31-5e69-4778-b39d-efc5882354af" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.end') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="END" priority="DEBUG"/>
+    </flow>
 </mule>
