@@ -151,7 +151,7 @@
 							"PostalAddress": [
 								{
 									"HouseID": "1",
-									"CountryCode": "YY01",
+									"CountryCode": "CH",
 									"RegionCode": "BL",
 									"CityName": "Basel",
 									"StreetPostalCode": "4008",

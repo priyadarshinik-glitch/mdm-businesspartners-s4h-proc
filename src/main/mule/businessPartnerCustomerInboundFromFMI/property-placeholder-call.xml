@@ -39,7 +39,11 @@ payload]]></ee:set-payload>
 import * from dw::core::Strings
 output application/json
 ---
-if (substringBefore(((payload[vars.countrycode]) splitBy ("|"))[3]," ") != "") substringBefore(((payload[vars.countrycode]) splitBy ("|"))[3]," ") else ((payload[vars.countrycode]) splitBy ("|"))[3]]]></ee:set-variable>
+if (substringBefore(((payload[vars.CountryCode]) splitBy ("|"))[3]," ") != "") substringBefore(((payload[vars.CountryCode]) splitBy ("|"))[3]," ") else ((payload[vars.CountryCode]) splitBy ("|"))[3]]]></ee:set-variable>
+					<ee:set-variable variableName="propertyresponse" ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-variable>
 				</ee:variables>
 			</ee:transform>
 			<validation:is-not-blank-string doc:name="is SAP Instance available" doc:id="18b8013d-3b91-4c13-9a76-32fe53d20ac1" config-ref="Validation_Config" message='#["SAP instance for the company code -&gt; " ++ vars.countrycode ++ " is not found."]' value="#[vars.companyname]"/>
