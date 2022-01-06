@@ -6,8 +6,23 @@
 	},
 	"item": [
 		{
-			"name": "https://dev-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc/businessPartners/customer",
+			"name": "https://dev-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc-dev/v1/businessPartners/customer",
 			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "f35500E5Ef0B41CA8576a658536ABdCe",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "aadcbe3e77bd49c7aaa80b3d3b605d27",
+							"type": "string"
+						}
+					]
+				},
 				"method": "POST",
 				"header": [],
 				"body": {
@@ -20,13 +35,16 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:8091/v1/businessPartners/customer",
-					"protocol": "http",
+					"raw": "https://dev-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc-dev/v1/businessPartners/customer",
+					"protocol": "https",
 					"host": [
-						"localhost"
+						"dev-de-c1",
+						"apis",
+						"roche",
+						"com"
 					],
-					"port": "8091",
 					"path": [
+						"mdm-businesspartners-s4h-proc-dev",
 						"v1",
 						"businessPartners",
 						"customer"
