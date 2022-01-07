@@ -32,7 +32,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 	              
 	              "CreditMemosPaymentTermsCode": i.CreditMemosPaymentTermsCode,
 	              "RecordPaymentHistoryIndicator": "true",
-                  "PaymentMethodsCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]
+                  "PaymentMethodsCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[9]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[9]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[9]
 	            },
 	            "SalesArrangement": item.BusinessPartner.Customer.SalesArrangement map (q,r) -> {
 		              "SalesOrganisationID": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[1]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[1]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[1],

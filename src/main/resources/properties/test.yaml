@@ -1,5 +1,5 @@
 api:
-  id: "123456" # replace with real id once added to api manager
+  id: "17554286" # replace with real id once added to api manager
 
 http:
   host: "0.0.0.0"
