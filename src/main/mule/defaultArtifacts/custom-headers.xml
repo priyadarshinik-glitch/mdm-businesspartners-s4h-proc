@@ -8,7 +8,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd">
 		<flow name="capture-headers" doc:id="3dc81b80-e2e2-4f4e-88ce-3a66dc3868f0" >
 		<json-logger:logger doc:name="Logger before mapping" doc:id="73088210-1667-4603-bb19-6e288a6d492f" config-ref="JsonLoggerConfig" message="#['Message before mapping rocheCustomHeaders']" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
-		<ee:transform doc:name="Transform Message" doc:id="e6b0762d-36d2-46e6-8607-33a668d70cc8" >
+		<ee:transform doc:name="Transform payload" doc:id="e6b0762d-36d2-46e6-8607-33a668d70cc8" >
 			<ee:message >
 			</ee:message>
 			<ee:variables >

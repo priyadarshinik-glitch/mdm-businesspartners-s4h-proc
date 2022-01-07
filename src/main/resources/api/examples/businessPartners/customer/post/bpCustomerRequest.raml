@@ -1,0 +1,965 @@
+#%RAML 1.0 NamedExample
+
+---
+MessageHeader:
+  ID: string
+  CreationDateTime: string
+  SenderBusinessSystemID: string
+  RecipientBusinessSystemID: string
+BusinessPartnerSUITEReplicateRequestMessage:
+- MessageHeader:
+    ID: string
+    CreationDateTime: string
+    SenderBusinessSystemID: string
+    RecipientBusinessSystemID: string
+  BusinessPartner:
+    "@actionCode": string
+    UUID: string
+    InternalID: string
+    ReceiverUUID: string
+    ReceiverInternalID: string
+    CategoryCode: string
+    ExternalID: string
+    NumberRangeIntervalBusinessPartnerGroupCode: test
+    Customer:
+      InternalID: string
+      ReceiverInternalID: string
+      MaintenanceProfileCode: string
+      AuthorisationGroupCode: string
+      ExpressTrainStationLocationName: string
+      TrainStationLocationName: string
+      CustomerPartyWithFiscalAddressInternalID: string
+      ReceiverCustomerPartyWithFiscalAddressInternalID: string
+      AlternativePayeePartyInternalID: string
+      ReceiverAlternativePayeePartyInternalID: string
+      AlternativePayeeAllowedIndicator: false
+      CorporateGroupName: string
+      StandardPointLocationCode: string
+      DeletionBlockedIndicator: false
+      DeletedIndicator: false
+      CountyCode: string
+      CityCode: string
+      PostingBlockedIndicator: false
+      EqualizationTaxRelevanceIndicator: false
+      ValueAddedTaxRelevanceIndicator: false
+      TradingPartnerCompanyID: string
+      TaxGroupCode: string
+      ICMSExemptionIndicator: false
+      IPIExemptionIndicator: false
+      TaxSubstitutionGroupCode: string
+      CFOPCategoryCode: string
+      SaleSalesAndDistributionBlocks:
+        OrderBlockingReasonCode: ab
+        BillingBlockingReasonCode: ab
+        DeliveryBlockingReasonCode: ab
+        SalesSupportBlockedIndicator: false
+      IndustrySector:
+        IndustrialSectorCode: string
+        FirstAdditionalIndustrialSectorCode: string
+        SecondAdditionalIndustrialSectorCode: string
+        ThirdAdditionalIndustrialSectorCode: string
+        FourthAdditionalIndustrialSectorCode: string
+      MarketingAttributes:
+        CustomerGroupCode: ab
+        CustomerNielsenRegionCode: string
+        FiscalYearVariantCode: ab
+        AnnualSalesVolumeAmount: string
+        AnnualSalesVolumeAmountReportedYear: string
+        EmployeeNumberValue: string
+        EmployeeNumberValueReportedYear: string
+      CustomerExtensionCode: string
+      FirstAdditionalCustomerExtensionCode: string
+      SecondAdditionalCustomerExtensionCode: string
+      ThirdAdditionalCustomerExtensionCode: string
+      FourthAdditionalCustomerExtensionCode: string
+      FifthAdditionalCustomerExtensionCode: string
+      SixthAdditionalCustomerExtensionCode: string
+      SeventhAdditionalCustomerExtensionCode: string
+      EighthAdditionalCustomerExtensionCode: string
+      NinthAdditionalCustomerExtensionCode: string
+      DataMediumExchangeReportCode: string
+      DataMediumExchangeInstructionCode: string
+      CivilUseIndicator: false
+      MilitaryUseIndicator: false
+      LegalControlIndicators:
+        BiochemicalWarfareIndicator: false
+        NuclearNonproliferationIndicator: false
+        NationalSecurityIndicator: false
+        MissileTechnologyIndicator: false
+      PriceSpecifications:
+        CustomerConditionGroupCode: string
+        FirstAdditionalCustomerConditionGroupCode: string
+        SecondAdditionalCustomerConditionGroupCode: string
+        ThirdAdditionalCustomerConditionGroupCode: string
+        FourthAdditionalCustomerConditionGroupCode: string
+      RepresentativeName: string
+      BusinessTypeName: string
+      IndustryTypeName: string
+      RelatedSupplierInternalID: string
+      ReceiverRelatedSupplierInternalID: string
+      AccountingInformation:
+      - "@actionCode": string
+        CompanyID: string
+        EmployeeID: string
+        BlockedIndicator: false
+        DeletedIndicator: false
+        SortCode: string
+        AccountingClerkInitialsCode: string
+        GeneralLedgerAccountReference:
+          ID: string
+          ChartOfAccountsID: string
+        AuthorisationGroupCode: string
+        HeadOfficeAccountInternalID: string
+        ReceiverHeadOfficeAccountInternalID: string
+        AlternativePayeePartyInternalID: string
+        ReceiverAlternativePayeePartyInternalID: string
+        PaymentNoticeCustomerClearedItemsIndicator: false
+        PaymentNoticeSalesDepartmentIndicator: false
+        PaymentNoticeLegalDepartmentIndicator: false
+        PaymentNoticeAccountingIndicator: false
+        PaymentNoticeCustomerWithoutClearedItemsIndicator: false
+        PaymentMethodsCode: string
+        CustomerSupplierClearingIndicator: false
+        PaymentBlockCode: string
+        CashDiscountTermsCode: string
+        BillOfExchangeChargesCashDiscountTermsCode: string
+        InterestCalculationInclusionCode: string
+        LastInterestCalculationKeyDate: string
+        InterestCalculationFrequencyCode: string
+        DebtorPartyCreditorID: string
+        EmployeeResponsiblePartyName: string
+        Note: string
+        PlanningGroupCode: string
+        ExportCreditInsuranceInstitutionID: string
+        InsuredAmount: string
+        InsuranceLeadDuration: string
+        DeductiblePercent: string
+        InsuranceID: string
+        InsuranceValidityDate: string
+        CollectiveInvoiceVariantID: string
+        LocalProcessingIndicator: string
+        PeriodicAccountStatementsCode: string
+        BillOfExchangeLimitAmount: string
+        NextPayeeInternalID: string
+        ReceiverNextPayeeInternalID: string
+        LastInterestCalculationRunDate: string
+        RecordPaymentHistoryIndicator: string
+        BusinessPartnerToleranceGroupCode: string
+        ProbableCheckPaidDuration: string
+        HouseBankInternalID: string
+        PayItemsSeparatelyIndicator: false
+        ReductionRatesDeterminationCode: string
+        PreviousCustomerInternalID: string
+        PaymentGroupingCode: string
+        LeaveReasonCode: string
+        DunningNoticeGroupingCode: string
+        LockboxCode: string
+        PaymentMethodSupplementCode: string
+        BuyingGroupInternalID: string
+        ReceiverBuyingGroupInternalID: string
+        PaymentAdvicesSelectionRuleCode: string
+        PaymentAdvicesByEDIIndicator: false
+        ReleaseApprovalGroupCode: string
+        ConversionVersionReasonCode: string
+        EmployeeResponsiblePartyTelephoneFormattedNumberDescription: string
+        EmployeeResponsiblePartyFaxFormattedNumberDescription: string
+        EmployeeResponsiblePartyWebAddress: string
+        CreditMemosPaymentTermsCode: string
+        ValueAdjustmentCode: string
+        DeletionBlockedIndicator: false
+        AccountsReceivablePledgingCode: string
+        DunningInformation:
+        - DunningAreaID: string
+          DunningProcedureCode: string
+          DunningBlockCode: string
+          LastDunningNoticeDate: string
+          DunningLevelCode: string
+          DunningRecipientID: string
+          ReceiverDunningRecipientID: string
+          LegalDunningProceedingsDate: string
+          DunningClerkInitialsCode: string
+        WithholdingTax:
+        - WithholdingTaxTypeCode: string
+          WithholdingTaxIdentificationNumber: string
+          WithholdingTaxCode: string
+          WithholdingTaxAgentIndicator: string
+          WithholdingTaxObligationPeriod:
+            StartDate: string
+            EndDate: string
+          WithholdingTaxExemptionCertificateID: string
+          WithholdingTaxExemptionRate: string
+          WithholdingTaxExemptionValidityPeriod:
+            StartDate: string
+            EndDate: string
+          WithholdingTaxExemptionReasonCode: string
+        AccountingText:
+        - "@actionCode": string
+          TextTypeCode: string
+          LanguageCode: string
+          TextSAPScriptLine:
+          - OrdinalNumberValue: string
+            SAPScriptLineFormatCode: string
+            SAPScriptLineText: string
+      SalesArrangement:
+      - "@actionCode": string
+        SalesOrganisationID: string
+        ReceiverSalesOrganisationID: string
+        OrganisationalCentreID: string
+        ReceiverOrganisationalCentreID: string
+        DistributionChannelCode: string
+        DivisionCode: string
+        AuthorisationGroupCode: string
+        DeletedIndicator: string
+        StatisticsGroupCode: string
+        OrderBlockingReasonCode: string
+        PricingProcedureDeterminationCode: string
+        PricingProcedureDeterminationCodeLong: string
+        GroupCode: string
+        SalesDistrictCode: string
+        PriceGroupCode: string
+        PriceListTypeCode: string
+        ItemOrderProbabilityNumberValue: string
+        DeliveryBlockingReasonCode: string
+        BatchSplitAllowedIndicator: string
+        SellerPartyBuyerID: string
+        TransportServiceLevelCode: string
+        BillingBlockingReasonCode: string
+        ManualInvoiceMaintenanceIndicator: string
+        InvoiceDatesCalendarCode: string
+        IncoiceListScheduleCalendarCode: string
+        CurrencyCode: string
+        ABCClassificationCode: string
+        AccountAssignmentGroupCode: string
+        CashDiscountTermsCode: string
+        DeliveringPlantID: string
+        SalesGroupCode: string
+        SalesOfficeCode: string
+        ProductProposalID: string
+        CustomerDefinedGroupCode: string
+        FirstAdditionalCustomerDefinedGroupCode: string
+        SecondAdditionalCustomerDefinedGroupCode: string
+        ThirdAdditionalCustomerDefinedGroupCode: string
+        FourthAdditionalCustomerDefinedGroupCode: string
+        RebateRelevantIndicator: string
+        ExchangeRateTypeCode: string
+        PricingRelevanceIndicator: string
+        PaymentGuaranteeProcedureCode: string
+        CreditControlAreaCode: string
+        SalesSupportBlockedIndicator: string
+        RoundingSwitchOffIndicator: string
+        AgencyBusinessRelevanceIndicator: string
+        MeasureUnitGroupCode: string
+        ProductProposalCustomerProcedureCode: string
+        PODRelevanceIndicator: string
+        PODConfirmationTimeframeDuration: string
+        DocumentIndexAllowedIndicator: string
+        FifthAdditionalCustomerDefinedGroupCode: string
+        SixthAdditionalCustomerDefinedGroupCode: string
+        SeventhAdditionalCustomerDefinedGroupCode: string
+        EighthAdditionalCustomerDefinedGroupCode: string
+        NinthAdditionalCustomerDefinedGroupCode: string
+        ValueAddedServiceDeterminationModeCode: string
+        ValueAddedServiceCustomerGroupCode: string
+        CharacteristicValueConversionCode: string
+        OrderSchedulingStrategyCode: string
+        OrderSchedulingStrategyFillRatePercent: string
+        OrderSchedulingStratgeyAggregationLevelCode: string
+        MultiShiptoOrderCustomerDistributionCenterID: string
+        MultiShiptoOrderCustomerName: string
+        PSSTGroupingRuleCode: string
+        PSSTGroupingRuleExcludeIndicator: string
+        DeliveryTerms:
+          DeliveryPriorityCode: string
+          Incoterms:
+            ClassificationCode: string
+            TransferLocationName: string
+            TransferLocationNameLong: string
+            DestinationLocationName: string
+            Version: string
+          SalesOrderCompleteDeliveryIndicator: string
+          OrderCombinationAllowedIndicator: false
+          PartialDeliveryControlCode: string
+          PartialDeliveryMaximumNumberValue: string
+          QuantityTolerance:
+            OverPercent: string
+            OverPercentUnlimitedIndicator: string
+            UnderPercent: string
+        PartnerFunctions:
+        - "@actionCode": string
+          PartyRoleCode: string
+          PartyInternalID: string
+          ReceiverPartyInternalID: string
+          DefaultIndicator: string
+          PartnerDescription: string
+        SalesArrangementText:
+        - "@actionCode": string
+          TextTypeCode: string
+          LanguageCode: string
+          TextSAPScriptLine:
+          - OrdinalNumberValue: string
+            SAPScriptLineFormatCode: string
+            SAPScriptLineText: string
+      UnloadingPoints:
+      - "@actionCode": string
+        UnloadingPointName: string
+        GoodsReceivingHoursID: string
+        DefaultIndicator: string
+        BusinessHours:
+          FactoryCalenderCode: string
+          TimeZoneCode: string
+          MondayAMStartTime: string
+          MondayAMEndTime: string
+          MondayPMStartTime: string
+          MondayPMEndTime: string
+          TuesdayAMStartTime: string
+          TuesdayAMEndTime: string
+          TuesdayPMStartTime: string
+          TuesdayPMEndTime: string
+          WednesdayAMStartTime: string
+          WednesdayAMEndTime: string
+          WednesdayPMStartTime: string
+          WednesdayPMEndTime: string
+          ThursdayAMStartTime: string
+          ThursdayAMEndTime: string
+          ThursdayPMStartTime: string
+          ThursdayPMEndTime: string
+          FridayAMStartTime: string
+          FridayAMEndTime: string
+          FridayPMStartTime: string
+          FridayPMEndTime: string
+          SaturdayAMStartTime: string
+          SaturdayAMEndTime: string
+          SaturdayPMStartTime: string
+          SaturdayPMEndTime: string
+          SundayAMStartTime: string
+          SundayAMEndTime: string
+          SundayPMStartTime: string
+          SundayPMEndTime: string
+      TaxClassification:
+      - "@actionCode": string
+        TaxCountryCode: string
+        TaxTypeCode: string
+        TaxGroupCode: string
+      TaxGrouping:
+      - "@actionCode": string
+        TaxCodeCategoryIndicator: string
+        ValidityPeriod:
+          StartDate: string
+          EndDate: string
+        TaxExemption:
+          CertificateID: string
+          Percent: string
+          ValidityPeriod:
+            StartDate: string
+            EndDate: string
+      CustomerText:
+      - "@actionCode": string
+        TextTypeCode: string
+        LanguageCode: string
+        TextSAPScriptLine:
+        - OrdinalNumberValue: string
+          SAPScriptLineFormatCode: string
+          SAPScriptLineText: string
+        - OrdinalNumberValue: string
+          SAPScriptLineFormatCode: string
+          SAPScriptLineText: string
+      CustomerDocument:
+      - "@actionCode": string
+        DocumentTypeCode: string
+        DocumentID: string
+        AlternativeDocumentID: string
+        DocumentVersionID: string
+      PropertyList:
+      - "@actionCode": string
+        ID: string
+        TypeCode: string
+        DefaultIndicator: string
+        AssignmentStatusCode: string
+      PropertyValuation:
+      - "@actionCode": string
+        PropertyID: string
+        PropertyListTypeCode: string
+        PropertyValue:
+        - "@actionCode": string
+          IntervalBoundaryTypeCode: string
+          LowerBoundaryObjectPropertyValue:
+            Amount: string
+            Quantity: string
+            DecimalValue: string
+            FloatValue: string
+            IntegerValue: string
+            Date: string
+            Time: string
+            DateTime: string
+            Name: string
+            Indicator: string
+            Measure: string
+            Code: string
+            Identifier: string
+            URI: string
+            BinaryObject: string
+            Duration: string
+            Percent: string
+            Ratio: string
+            Text: string
+          UpperBoundaryObjectPropertyValue:
+            Amount: string
+            Quantity: string
+            DecimalValue: string
+            FloatValue: string
+            IntegerValue: string
+            Date: string
+            Time: string
+            DateTime: string
+            Measure: string
+            Duration: string
+            Percent: string
+            Ratio: string
+    AddressInformation:
+    - "@actionCode": string
+      ReceiverUUID: string
+      UUID: string
+      MoveDestinationAddressReceiverUUID: string
+      MoveDestinationAddressUUID: string
+      MoveDate: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      AddressUsage:
+      - "@actionCode": string
+        AddressUsageCode: string
+        ValidityPeriod:
+          StartDate: string
+          EndDate: string
+        DefaultIndicator: false
+      Address:
+        "@actionCode": string
+        AddressNote:
+        - "@actionCode": string
+          Note: string
+        CommunicationPreference:
+          "@actionCode": string
+          CorrespondenceLanguageCode: string
+          PreferredCommunicationMediumTypeCode: string
+        Email:
+        - "@actionCode": string
+          URI: string
+          UsageDeniedIndicator: string
+          ValidityPeriod:
+            StartDate: string
+            EndDate: string
+          TransportNeutralEncapsulationFormatEnabledIndicator: string
+          EmailNote:
+          - "@actionCode": string
+            Note: string
+          EmailUsage:
+          - "@actionCode": string
+            Usage:
+              Code: string
+              Name: string
+              ValidityPeriod:
+                StartDate: string
+                EndDate: string
+            DefaultIndicator: string
+        Facsimile:
+        - "@actionCode": string
+          Number:
+            AreaID: string
+            SubscriberID: string
+            ExtensionID: string
+            CountryCode: string
+            CountryDiallingCode: string
+            CountryName: string
+          FormattedNumberDescription: string
+          UsageDeniedIndicator: string
+          ValidityPeriod:
+            StartDate: string
+            EndDate: string
+          FacsimileNote:
+          - "@actionCode": string
+            Note: string
+          FacsimileUsage:
+          - "@actionCode": string
+            Usage:
+              Code: string
+              Name: string
+              ValidityPeriod:
+                StartDate: string
+                EndDate: string
+            DefaultIndicator: string
+        OrganisationName:
+        - "@actionCode": string
+          AddressRepresentationCode: string
+          Name:
+            FormOfAddressCode: string
+            FirstLineName: string
+            SecondLineName: string
+            ThirdLineName: string
+            FourthLineName: string
+          KeyWordsText: string
+          AdditionalKeyWordsText: string
+        PersonName:
+        - "@actionCode": string
+          AddressRepresentationCode: string
+          Name:
+            FormOfAddressCode: string
+            FormOfAddressName: string
+            GivenName: string
+            MiddleName: string
+            FamilyName: string
+            AdditionalFamilyName: string
+            BirthName: string
+            NickName: string
+            InitialsName: string
+            AcademicTitleCode: string
+            AcademicTitleName: string
+            AdditionalAcademicTitleCode: string
+            AdditionalAcademicTitleName: string
+            NamePrefixCode: string
+            NamePrefixName: string
+            AdditionalNamePrefixCode: string
+            AdditionalNamePrefixName: string
+            NameSupplementCode: string
+            NameSupplementName: string
+            DeviatingFullName: string
+            NameFormatCountryCode: string
+            NameFormatCode: string
+          KeyWordsText: string
+          AdditionalKeyWordsText: string
+          FormattedName: string
+        PostalAddress:
+        - "@actionCode": string
+          AddressRepresentationCode: string
+          CountryCode: string
+          RegionCode: string
+          CityName: string
+          AdditionalCityName: string
+          DistrictName: string
+          StreetPostalCode: string
+          POBoxPostalCode: string
+          CompanyPostalCode: string
+          StreetPrefixName: string
+          AdditionalStreetPrefixName: string
+          StreetName: string
+          StreetSuffixName: string
+          AdditionalStreetSuffixName: string
+          HouseID: string
+          AdditionalHouseID: string
+          BuildingID: string
+          RoomID: string
+          FloorID: string
+          CareOfName: string
+          StreetAddressMailNonDeliveryReasonCode: string
+          POBoxDeviatingCountryCode: string
+          POBoxDeviatingRegionCode: string
+          POBoxDeviatingCityName: string
+          POBoxLobbyName: string
+          POBoxID: string
+          POBoxAddressMailNonDeliveryReasonCode: string
+          POBoxIDVisibleIndicator: string
+          POBoxDeliveryServiceID: string
+          POBoxDeliveryServiceTypeCode: string
+          TaxJurisdictionCode: string
+          TimeZoneCode: string
+          TransportationZoneID: string
+          RegionalStructureElementGroupCode: string
+          RegionalStructureAddressConsistencyStatusCode: string
+          RegionalStructureCityCode: string
+          AdditionalRegionalStructureCityCode: string
+          POBoxDeviatingRegionalStructureCityCode: string
+          RegionalStructureDistrictCode: string
+          RegionalStructureStreetCode: string
+          ExtendedBuildingID: string
+          LegacyAddressID: string
+        Telephone:
+        - "@actionCode": string
+          Number:
+            AreaID: string
+            SubscriberID: string
+            ExtensionID: string
+            CountryCode: string
+            CountryDiallingCode: string
+            CountryName: string
+          FormattedNumberDescription: string
+          UsageDeniedIndicator: string
+          ValidityPeriod:
+            StartDate: string
+            EndDate: string
+          MobilePhoneNumberIndicator: string
+          SMSEnabledIndicator: string
+          TelephoneNote:
+          - "@actionCode": string
+            Note: string
+          TelephoneUsage:
+          - "@actionCode": string
+            Usage:
+              Code: string
+              Name: string
+              ValidityPeriod:
+                StartDate: string
+                EndDate: string
+            DefaultIndicator: string
+        Web:
+        - "@actionCode": string
+          URI: string
+          URITypeCode: string
+          UsageDeniedIndicator: string
+          WebNote:
+          - "@actionCode": string
+            Note: string
+          WebUsage:
+          - "@actionCode": string
+            Usage:
+              Code: string
+              Name: string
+              ValidityPeriod:
+                StartDate: string
+                EndDate: string
+            DefaultIndicator: string
+    BankDetails:
+    - "@actionCode": string
+      ID: string
+      BankDirectoryReference:
+        BankStandardID: string
+        BankCountryCode: string
+        BankInternalID: string
+      BankAccountHolderName: string
+      Name: string
+      BankAccountID: string
+      BankAccountStandardID: string
+      SubstituteBusinessPartnerBankDetailsID: string
+      SubstituteDate: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      CollectionAuthorisationIndicator: string
+      BankControlKey: string
+      SpecificationsDescription: string
+      BankAccountExternalID: string
+    PaymentCardDetails:
+    - "@actionCode": string
+      ID: string
+      DefaultIndicator: string
+      PaymentCard:
+        ID: string
+        CategoryCode: number
+        TypeCode: string
+        ReferenceID: string
+        SequenceID: string
+        HolderName: string
+        ValidFromDate: string
+        ExpirationDate: string
+        Description: string
+        NickName: string
+        IssuerName: string
+        IssueDateTime: string
+      Block:
+      - "@actionCode": string
+        BlockingReasonCode: string
+        ValidityPeriod:
+          StartDate: string
+          EndDate: string
+    Common:
+    - "@actionCode": string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      LocationStandardID: string
+      BusinessPartnerGroupCode: string
+      DeletedIndicator: string
+      ReleasedIndicator: string
+      BlockedIndicator: string
+      BusinessPartnerAuthorisationGroupCode: string
+      KeyWordsText: string
+      AdditionalKeyWordsText: string
+      VerbalCommunicationLanguageCode: string
+      SalutationText: string
+      CorrespondenceBrailleRequiredIndicator: string
+      CorrespondenceLargePrintRequiredIndicator: string
+      NaturalPersonIndicator: string
+      ContactAllowedCode: string
+      LegacyBusinessPartnerID: string
+      DataOriginTypeCode: string
+      Person:
+        Name:
+          FormOfAddressCode: string
+          FormOfAddressName: string
+          GivenName: string
+          MiddleName: string
+          FamilyName: string
+          AdditionalFamilyName: string
+          BirthName: string
+          NickName: string
+          InitialsName: string
+          AcademicTitleCode: string
+          AcademicTitleName: string
+          AdditionalAcademicTitleCode: string
+          AdditionalAcademicTitleName: string
+          NamePrefixCode: string
+          NamePrefixName: string
+          AdditionalNamePrefixCode: string
+          AdditionalNamePrefixName: string
+          NameSupplementCode: string
+          NameSupplementName: string
+          DeviatingFullName: string
+          NameFormatCountryCode: string
+          NameFormatCode: string
+        GenderCode: string
+        BirthPlaceName: string
+        BirthDate: string
+        DeathDate: string
+        MaritalStatusCode: string
+        NonVerbalCommunicationLanguageCode: string
+        OccupationCode: string
+        Employer: string
+        NationalityCountryCode: string
+        OriginCountryCode: string
+      Organisation:
+        Name:
+          FormOfAddressCode: string
+          FirstLineName: string
+          SecondLineName: string
+          ThirdLineName: string
+          FourthLineName: string
+        CompanyLegalFormCode: string
+        LegalEntityTypeCode: string
+        FoundationDate: string
+        LiquidationDate: string
+      Group:
+        FormOfAddressCode: string
+        Name: string
+        AdditionalName: string
+        PartnerGroupTypeCode: string
+    Role:
+    - "@actionCode": string
+      RoleCode: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+    Identification:
+    - "@actionCode": string
+      PartyIdentifierTypeCode: string
+      BusinessPartnerID: string
+      IdentifierIssuingAgencyName: string
+      EntryDate: string
+      AreaOfValidityCountryCode: string
+      AreaOfValidityRegionCode: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+    IndustrySector:
+    - "@actionCode": string
+      IndustryClassificationSystemCode: string
+      IndustrialSectorCode: string
+      DefaultIndicator: string
+    TaxNumber:
+    - "@actionCode": string
+      CountryCode: string
+      TaxIdentificationNumberTypeCode: string
+      PartyTaxID: string
+      LONG_PartyTaxID: string
+    FinancialServicesCommon:
+      SalutationCode: string
+      VIPIndicator: string
+      CustomerUndesirableIndicator: string
+      CustomerUndesirableReasonCode: string
+      CustomerUndesirableReasonNote: string
+      LastContactDate: string
+      BusinessRelationshipEndDate: string
+      TargetMarketGroupCode: string
+      AffiliatedCompanyID: string
+      AffiliatedCompanyGroupID: string
+      ReportingCountryCode: string
+      Person:
+        PrimaryCitizenshipCountryCode: string
+        MaritalPropertyRegimeCode: string
+        ChildrenNumberValue: string
+        HouseholdMembersNumberValue: string
+        AnnualNetIncomeAmount: string
+        AnnualNetIncomeYear: string
+        MonthlyNetIncomeAmount: string
+        MonthlyNetIncomeMonth: string
+        MonthlyNetIncomeYear: string
+        NetIncomeCurrencyCode: string
+        DeathPlaceName: string
+        EmployeeIndicator: string
+        EmployeeID: string
+        EmployeeCustomGroupCode: string
+        EmployeeIDExistenceCheckIndicator: string
+        UserAccountID: string
+      Organisation:
+        CompanyWorkingDayCalendarCode: string
+        RegisteredOfficeCountryCode: string
+        RegisteredOfficeRegionCode: string
+        RegisteredOfficeCityName: string
+        BalanceSheetDisclosureFormCode: string
+        EquityCapitalIncreaseAmount: string
+        EquityCapitalIncreaseFiscalYearID: string
+        MaxSizeOfOrderingFile: string
+    Employment:
+    - "@actionCode": string
+      Period:
+        StartDate: string
+        EndDate: string
+      Code: string
+      StatusCode: string
+      IndustrialSectorCode: string
+      EmployerName: string
+    Rating:
+    - "@actionCode": string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      ProcedureCode: string
+      Code: string
+      DeterminationDate: string
+      AllowedIndicator: string
+      TrendCode: string
+      Note: string
+    Creditworthiness:
+      Code: string
+      RequestLifeCycleStatusCode: string
+      AffidavitSubmittedIndicator: string
+      AffidavitDate: string
+      InsolvencyProceedingsStartedIndicator: string
+      InsolvencyProceedingsDate: string
+      ForeclosureStartedIndicator: string
+      ForeclosureDate: string
+      LegalProceedingsStatusCode: string
+      LegalProceedingsDate: string
+    FiscalYear:
+    - "@actionCode": string
+      FiscalYearID: string
+      FiscalYearPeriod:
+        StartDate: string
+        EndDate: string
+      BalanceSheet:
+        CurrencyCode: string
+        AnnualFinancialStatementsPreparedIndicator: string
+        AnnualFinancialStatementsPreparedDate: string
+        AnnualConsolidatedFinancialStatementsPreparedDate: string
+        AnnualStockholderMeetingDate: string
+        OutstandingParticipationCertificatesAmount: string
+        EquityCapitalAmount: string
+        IssuedShareCapitalAmount: string
+        AuthorisedShareCapitalAmount: string
+        GrossContributionAmount: string
+        NetContributionAmount: string
+        RevenueAmount: string
+        AnnualNetProfitAmount: string
+        ProfitDistributionAmount: string
+        DebtCashFlowRatio: string
+        AnnualProfitAmount: string
+        TotalAmount: string
+        CapitalReserveAmount: string
+        LegalRevenueReserveAmount: string
+        OwnStockRevenueReserveAmount: string
+        StatutoryRevenueReserveAmount: string
+        OtherRevenueReserveAmount: string
+        ProfitLossCarriedForwardAmount: string
+        SubordinatedLiabilitiesAmount: string
+        ReturnOnTotalCapitalEmployedPercent: string
+        DebtClearancePeriodDecimalValue: string
+        EmployeeNumberValue: string
+        FinancingCoefficientPercent: string
+        EquityRatioPercent: string
+    FinancialServicesReporting:
+      Austria:
+        OENBIdentNumber: string
+        OENBTargetGroupCode: string
+        OENBankIdentNumberAssigned: string
+        OENBBankIdentNumber: string
+        RegulatoryReportingIndicator: string
+        GroupID: string
+        GroupAssignmentCategoryCode: string
+        GroupName: string
+      BankingGermany:
+        AWGNonResidentIndicator: string
+        AWGNonResidencyStartDate: string
+        KWGMillionBorrowerIndicator: string
+        KWGBorrowerID: string
+        KWGBorrowerEntityID: string
+        KWGCreditStandingReviewCode: string
+        KWGCreditStandingReviewDate: string
+        KWGLoanToManagerCode: string
+        CompanyRelationshipCode: string
+        RiskGroupCode: string
+        ClassificationDate: string
+        GroupAffiliationIndicator: string
+        MonetaryFinancialInstitutionIndicator: string
+        KWGCreditStandingReviewObligationIndicator: string
+        KWGLargeScaleLoanMonitoringIndicator: string
+        KWGCreditingReliefIndicator: string
+        LZBCountryCode: string
+      InsuranceGermany:
+        LegalEntityCode: string
+        AnLVRestrictedAssetQuotaBusinessPartnerCode: string
+        BerVersVDebtorGroupCode: string
+        BusinessPurposeCode: string
+        AnLVRestrictedAssetInvestmentAuthorizedIndicator: string
+    TaxCompliance:
+    - "@actionCode": string
+      ID: string
+      UUID: string
+      RelevanceStatusCode: string
+      RelevanceReasonCode: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      DeterminationDate: string
+      AgreementCode: string
+      AgreementDate: string
+      Regulation:
+        Code: string
+        CountryCode: string
+        RegionCode: string
+    PartnerIsBank:
+      CountryCode: string
+      BankInternalID: string
+      MinimumReserveRequirementCode: string
+    Alias:
+    - "@actionCode": string
+      Name: string
+    CreditManagementCustomInformation:
+    - "@actionCode": string
+      CategoryCode: string
+      TypeCode: string
+      CounterValue: string
+      SubTypeCode: string
+      Indicator: string
+      Text: string
+      Amount: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      Date: string
+    CreditManagementProfile:
+      CreditLimitAndScoreCalculatingRuleCode: string
+      Score: string
+      CalculatedScore: string
+      ScoreValidityEndDate: string
+      ScoreChangeDate: string
+      CreditRiskClassCode: string
+      CalculatedCreditRiskClassCode: string
+      CreditRiskClassChangeDate: string
+      CreditLimitCheckRuleCode: string
+      CreditGroupCode: string
+    CreditManagementExternalCreditInformation:
+    - "@actionCode": string
+      CreditRatingProcedureCode: string
+      ValidityPeriod:
+        StartDate: string
+        EndDate: string
+      CreditRatingAllowedIndicator: string
+      CreditRatingCode: string
+      CreditRatingTrendCode: string
+      CreditRatingEntryDate: string
+      StandardCreditRatingProcedureIndicator: string
+      Text: string
+    CreditManagementCreditWorthiness:
+      AffidavitForAssetsMadeIndicator: string
+      AffidavitForAssetsMadeDate: string
+      BankruptcyProceedingsInitiatedIndicator: string
+      BankruptcyProceedingsInitiatedDate: string
+      ForeclosureProceedingsInitiatedIndicator: string
+      ForeclosureProceedingsInitiatedDate: string

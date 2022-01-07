@@ -1,0 +1,167 @@
+{
+  "BusinessPartnerSUITEReplicateRequestMessage": [
+    {
+      "MessageHeader": {
+        "ID": "005066BD7E331EEBBD9D7CCDD4BD4BCD",
+        "SenderBusinessSystemID": "MULE_BPC_4PL",
+        "RecipientBusinessSystemID": "C1SCLNT010"
+      },
+      "BusinessPartner": {
+        "InternalID": "31002008",
+        "CategoryCode": "2",
+        "NumberRangeIntervalBusinessPartnerGroupCode": "YB01",
+        "Customer": {
+          "InternalID": "31002008",
+          "MaintenanceProfileCode": "",
+          "AccountingInformation": [
+            {
+              "CompanyID": "YY01",
+              "SortCode": "004",
+              "GeneralLedgerAccountReference": {
+                "ID": "2403010100"
+              },
+              "CashDiscountTermsCode": "Y007",
+              "CreditMemosPaymentTermsCode": "Y007",
+              "RecordPaymentHistoryIndicator": "true",
+              "PaymentMethodsCode": "CH00000001"
+            }
+          ],
+          "SalesArrangement": [
+            {
+              "SalesOrganisationID": "YY01",
+              "DistributionChannelCode": "01",
+              "DivisionCode": "01",
+              "PricingProcedureDeterminationCode": "2",
+              "GroupCode": "AB",
+              "TransportServiceLevelCode": "Y2",
+              "CurrencyCode": "EUR",
+              "AccountAssignmentGroupCode": "10",
+              "CashDiscountTermsCode": "Y006",
+              "DeliveringPlantID": "YY30",
+              "DeliveryTerms": {
+                "Incoterms": {
+                  "ClassificationCode": "EXW",
+                  "Version": "2020"
+                }
+              },
+              "PartnerFunctions": [
+                
+              ]
+            }
+          ],
+          "TaxClassification": [
+            {
+              "TaxCountryCode": "CH",
+              "TaxTypeCode": "",
+              "TaxGroupCode": "0"
+            },
+            {
+              "TaxCountryCode": "CH",
+              "TaxTypeCode": "",
+              "TaxGroupCode": "0"
+            }
+          ]
+        },
+        "AddressInformation": [
+          {
+            "ValidityPeriod": {
+              "StartDate": "2022-01-06",
+              "EndDate": "9999-12-31"
+            },
+            "AddressUsage": [
+              {
+                "AddressUsageCode": "XXDEFAULT",
+                "DefaultIndicator": false,
+                "ValidityPeriod": {
+                  "StartDate": "2022-01-06",
+                  "EndDate": "9999-12-31"
+                }
+              }
+            ],
+            "Address": {
+              "CommunicationPreference": {
+                "CorrespondenceLanguageCode": "EN"
+              },
+              "OrganisationName": [
+                {
+                  "Name": {
+                    "SecondLineName": "testing"
+                  }
+                }
+              ],
+              "Email": [
+                {
+                  "URI": "testing@roche.com"
+                }
+              ],
+              "PostalAddress": [
+                {
+                  "CountryCode": "CH",
+                  "RegionCode": "BL",
+                  "CityName": "Basel",
+                  "StreetPostalCode": "4008",
+                  "StreetName": "bahn street",
+                  "HouseID": "1",
+                  "TransportationZoneID": ""
+                },
+                {
+                  "CityName": "Riadh",
+                  "AddressRepresentationCode": "A",
+                  "StreetName": "Ø\u00adÙ\u0081ÙŠØ±Ø© Ù†Ø³Ø§Ø\u00ad",
+                  "HouseID": "2",
+                  "TransportationZoneID": ""
+                }
+              ],
+              "Telephone": [
+                {
+                  "Number": {
+                    "SubscriberID": "0617427425",
+                    "CountryCode": "CH"
+                  },
+                  "MobilePhoneNumberIndicator": "true",
+                  "TelephoneUsage": [
+                    {
+                      "DefaultIndicator": "true"
+                    }
+                  ]
+                },
+                {
+                  "Number": {
+                    "SubscriberID": "07552264",
+                    "ExtensionID": "041",
+                    "CountryCode": "CH"
+                  },
+                  "MobilePhoneNumberIndicator": "false",
+                  "TelephoneUsage": [
+                    {
+                      "DefaultIndicator": "true"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "Common": [
+          {
+            "KeyWordsText": "CONSOLIDATION",
+            "Person": {
+              "Name": {
+                
+              }
+            }
+          }
+        ],
+        "Role": [
+          
+        ],
+        "Identification": [
+          {
+            "PartyIdentifierTypeCode": "YBPGEP",
+            "BusinessPartnerID": "3654712896"
+          }
+        ]
+      }
+    }
+  ]
+}

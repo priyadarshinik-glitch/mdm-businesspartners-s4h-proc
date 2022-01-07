@@ -1,0 +1,56 @@
+#%RAML 1.0 Library
+
+types:
+  MessageHeader:
+    type: object
+    properties:
+      ID?:
+        type: string
+      CreationDateTime?:
+        type: string
+      SenderBusinessSystemID?:
+        type: string
+      RecipientBusinessSystemID?:
+        type: string
+
+  InternalID:
+    type: string
+    description: Business Partner Internal ID
+  
+  PartyInternalID:
+    type: string
+    description: Party Internal ID
+  
+  LANGUAGEINDEPENDENT_LONG_Name:
+    type: string
+
+  LANGUAGEINDEPENDENT_MEDIUM_Name:
+    type: string
+
+  LANGUAGEINDEPENDENT_SHORT_Name:
+    type: string
+
+  OPTIONAL_Indicator:
+    type: boolean
+    description: This indicator datatype used for any boolean value indicator
+
+  BlockingReasonCode:
+    type: string
+
+  Code:
+    type: string
+    description: Datatype used for any generic Code related fields
+  
+  Date:
+    type: string
+    description: Date
+
+  ActionCode:
+    type: string
+    enum:
+      - 01
+      - 02
+      - 03
+      - 04
+      - 05
+      - 06

@@ -1,0 +1,16 @@
+{
+  "id": "1a080f30-825c-11eb-bdd0-005056b3e36c",
+  "source": "Mule common error handler",
+  "severity": "Critical",
+  "timestamp": "2021-03-11T16:56:45.88+05:30",
+  "targets": {
+    "email": {
+      "to": [
+        "shiva.poosala@businesspartner.roche.com"
+      ],
+      "subject": "Mule common error handler alert mail:prc-purchaseorders-s4h-sys",
+      "bodyType": "text/plain",
+      "body": "SGkgVGVhbSwKCiBUaGlzIGlzIGEgZXJyb3Igbm90aWZpY2F0aW9uLiBQbGVhc2UgZmluZCB0aGUgZGV0YWlscyBiZWxvdy4gCgogRXJyb3IgTWVzc2FnZTogJ3VudGlsLXN1Y2Nlc3NmdWwnIHJldHJpZXMgZXhoYXVzdGVkLiBMYXN0IGV4Y2VwdGlvbiBtZXNzYWdlIHdhczogSFRUUCBQT1NUIG9uIHJlc291cmNlICdodHRwOi8vczF0Y2kucm9jaGUuY29tOjgwMDAvc2FwL2JjL3NydC9yZmMvc2FwL3p6X3Rlc3RfbXVsZXJmYzIvMTAxL3p6X3Rlc3RfbXVsZXJmYzIvenpfdGVzdF9tdWxlcmZjMl9iJyBmYWlsZWQ6IGZvcmJpZGRlbiAoNDAzKS4KIHB1cmNoYXNlT3JkZXIgTnVtYmVyOiA4NzAwMDA5NzE5CgogUmVnYXJkcywKTXVsZSBFcnJvciBIYW5kbGVy"
+    }
+  }
+}

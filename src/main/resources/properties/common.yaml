@@ -10,3 +10,17 @@ json:
 
 
 # Include environment independent properties below
+logger:
+  businesspartner.fmi:
+    start: "Received request from FMI: "
+    end: "Request completed "
+    before.transform: "Before transforming payload "
+    after.transform: "After transforming payload "
+    before.request: "Before calling system api "
+    after.request: "After calling system api "
+    execution.error: "Error while executing the request "
+    error: "Error occured "
+    before.placeholder.request: "Before calling placeholder api "
+    after.placeholder.request: "After calling placeholder api "
+    placeholder.cache: "Caching placeholder response "
+    placeholder.error: "Error occured while calling placeholder api"
