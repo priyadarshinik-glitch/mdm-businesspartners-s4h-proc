@@ -540,9 +540,9 @@
 	</organization>
 
 	<scm>
-		<url>scm:git:ssh://git@${CI_SERVER_HOST}:/${CI_PROJECT_NAME}.git</url>
-		<connection>scm:git:ssh://git@g${CI_SERVER_HOST}:/${CI_PROJECT_NAME}.git</connection>
-		<developerConnection>scm:git:ssh://git@${CI_SERVER_HOST}:/${CI_PROJECT_NAME}.git</developerConnection>
+		<url>scm:git:https://${GitLab_Username}@${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</url>
+		<connection>scm:git:https://${GitLab_Username}@g${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</connection>
+		<developerConnection>scm:git:https://${GitLab_Username}@${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</developerConnection>
 		<tag>HEAD</tag>
 	</scm>
 
