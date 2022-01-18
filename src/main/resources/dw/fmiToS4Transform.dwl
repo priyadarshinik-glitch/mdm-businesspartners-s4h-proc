@@ -65,27 +65,27 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 		              "PartnerFunctions": 
                        if (item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP") [{
 		                  "PartyRoleCode": "AG",
-		                  "PartyInternalID": q.*PartnerFunctions[0].PartyInternalID,
+		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                  
-		                  "DefaultIndicator": q.*PartnerFunctions[0].DefaultIndicator
+		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
 		                },
                         {
 		                  "PartyRoleCode": "RE",
-		                  "PartyInternalID": q.*PartnerFunctions[0].PartyInternalID,
+		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                 
-		                  "DefaultIndicator": q.*PartnerFunctions[0].DefaultIndicator
+		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
 		                },
                         {
 		                  "PartyRoleCode": "RG",
-		                  "PartyInternalID": q.*PartnerFunctions[0].PartyInternalID,
+		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                  
-		                  "DefaultIndicator": q.*PartnerFunctions[0].DefaultIndicator
+		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
 		                },
                         {
 		                  "PartyRoleCode": "WE",
-		                  "PartyInternalID": q.*PartnerFunctions[0].PartyInternalID,
+		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                
-		                  "DefaultIndicator": q.*PartnerFunctions[0].DefaultIndicator
+		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
 		                }]
                         else []
                        
