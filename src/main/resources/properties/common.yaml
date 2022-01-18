@@ -23,4 +23,4 @@ logger:
     before.placeholder.request: "Before calling placeholder api "
     after.placeholder.request: "After calling placeholder api "
     placeholder.cache: "Caching placeholder response "
-    placeholder.error: "Error occured while calling placeholder api"
+    placeholder.error: "Error occured while calling placeholder api "
