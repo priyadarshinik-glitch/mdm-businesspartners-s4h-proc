@@ -227,7 +227,7 @@
 			</munit-tools:verify-call>
 		</munit:validation>
 	</munit:test>
-	<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-config-ErrorScenario" doc:id="adfabd58-c2d9-46af-b061-e0b5335e6aa7" description="Test" doc:description="This flow executes munit for error flow">
+	<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-config-ErrorScenario" doc:id="adfabd58-c2d9-46af-b061-e0b5335e6aa7" description="Test" doc:description="This flow executes munit for error flow" timeOut="360000">
 		<munit:behavior >
 			<munit-tools:mock-when doc:name="Mock placeholder call" doc:id="2e81446f-46d8-4140-8f60-bae8e48f31ad" processor="http:request">
 				<munit-tools:with-attributes >
