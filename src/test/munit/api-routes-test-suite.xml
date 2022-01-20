@@ -227,7 +227,7 @@
 			</munit-tools:verify-call>
 		</munit:validation>
 	</munit:test>
-	<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-config-ErrorScenario" doc:id="adfabd58-c2d9-46af-b061-e0b5335e6aa7" description="Test" doc:description="This flow executes munit for error flow" timeOut="360000">
+	<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-config-ErrorScenario" doc:id="adfabd58-c2d9-46af-b061-e0b5335e6aa7" description="Test" doc:description="This flow executes munit for error flow" timeOut="500000">
 		<munit:behavior >
 			<munit-tools:mock-when doc:name="Mock placeholder call" doc:id="2e81446f-46d8-4140-8f60-bae8e48f31ad" processor="http:request">
 				<munit-tools:with-attributes >
@@ -262,6 +262,12 @@
 				<munit-tools:then-return >
 					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
 				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock notification" doc:id="c2780fea-d6d3-4450-8cde-2d64607f2255" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="send-email-notification" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="bc73dc55-da9b-4dfc-8247-ba6c7230d419" attributeName="doc:id" />
+				</munit-tools:with-attributes>
 			</munit-tools:mock-when>
 		</munit:behavior>
 		<munit:execution>
