@@ -24,3 +24,7 @@ logger:
     after.placeholder.request: "After calling placeholder api "
     placeholder.cache: "Caching placeholder response "
     placeholder.error: "Error occured while calling placeholder api "
+    
+untilSuccesssful:
+  maxRetries: "3"
+  milliseconds: "30000"    

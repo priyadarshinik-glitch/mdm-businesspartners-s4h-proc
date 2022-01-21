@@ -41,7 +41,7 @@
 	</flow>
 	
 	<flow name="get:\:api-config" doc:description="This flow checks the health check of the api.">
-		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="Starting flow"/>
+		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="Starting flow" tracePoint="START"/>
 		<flow-ref doc:name="health-check" name="health-check" />
 		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="End flow"/>
 	</flow>
