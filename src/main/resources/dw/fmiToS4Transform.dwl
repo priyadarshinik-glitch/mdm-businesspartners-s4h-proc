@@ -55,7 +55,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 			                "Incoterms": {
 				                  "ClassificationCode": q.DeliveryTerms.Incoterms.ClassificationCode,
 				                 
-				                  "TransferLocationNameLong": q.DeliveryTerms.Incoterms.TransferLocationNameLong,
+				                  "TransferLocationName": q.DeliveryTerms.Incoterms.TransferLocationName,
 				                  
 				                  "Version": q.DeliveryTerms.Incoterms.Version 
 				             },
