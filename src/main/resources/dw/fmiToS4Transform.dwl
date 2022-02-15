@@ -91,11 +91,11 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
                        
 		              
 		            },
-                     "TaxClassification": item.BusinessPartner.Customer.TaxClassification map (w,x) -> {
+                     "TaxClassification": [ {
 					              "TaxCountryCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5],
 					              "TaxTypeCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7],
 					              "TaxGroupCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]
-					    }
+					    } ]
 		           
 			         
 					    
@@ -151,7 +151,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 					                  "StreetPrefixName" : o1.StreetPrefixName,
 					                  "StreetSuffixName" : o1.StreetSuffixName,					              
 					                  "HouseID": o1.HouseID,					    
-					                  "TransportationZoneID":  ""
+					                  "TransportationZoneID":  if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]
 					                 		                 			                 
 				               },				              
 				              "Telephone": a1.Address.Telephone map (q1,r1) -> {				          
