@@ -10,8 +10,8 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
 http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd">
 	
-	<sub-flow name="health-check">
-        <json-logger:logger doc:name="log message" config-ref="JsonLoggerConfig" tracePoint="EVENT" message="Health check request"/>
+	<sub-flow name="health-check" doc:description="this flow is used to refer health check flow.">
+        <json-logger:logger doc:name="log message" config-ref="JsonLoggerConfig" tracePoint="BEFORE_TRANSFORM" message="Health check request"/>
 		<ee:transform doc:name="Set Healthcheck Message" >
 			<ee:message >
 				<ee:set-payload ><![CDATA[%dw 2.0
