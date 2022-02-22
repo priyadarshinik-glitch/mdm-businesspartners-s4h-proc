@@ -35,31 +35,21 @@ payload]]></ee:set-payload>
 				<ee:message >
 				</ee:message>
 				<ee:variables >
-					<ee:set-variable variableName="companyname" ><![CDATA[ %dw 2.0
-import * from dw::core::Strings
-output application/json
----
-if (substringBefore(((payload[vars.CountryCode]) splitBy ("|"))[3]," ") != "") substringBefore(((payload[vars.CountryCode]) splitBy ("|"))[3]," ") else ((payload[vars.CountryCode]) splitBy ("|"))[3]]]></ee:set-variable>
 					<ee:set-variable variableName="propertyresponse" ><![CDATA[%dw 2.0
 output application/json
 ---
 payload]]></ee:set-variable>
 				</ee:variables>
 			</ee:transform>
-			<validation:is-not-blank-string doc:name="is SAP Instance available" doc:id="18b8013d-3b91-4c13-9a76-32fe53d20ac1" config-ref="Validation_Config" message='#["SAP instance for the company code -&gt; " ++ vars.countrycode ++ " is not found."]' value="#[vars.companyname]"/>
 			<error-handler >
 				<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="2d97c366-94bc-4bd4-a70f-040eddb99720" type="ANY">
 					<json-logger:logger doc:name="error log" doc:id="86511f86-fdc8-4015-8a7a-da0316d17acc" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.placeholder.error') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="EXCEPTION" priority="ERROR"/>
-					<ee:invalidate-cache doc:name="Invalidate-Cache" doc:id="ba6b725c-2130-4deb-bfdc-6071f1f34935" cachingStrategy-ref="Caching_Strategy"/>
-					<async doc:name="async-status-update" doc:id="a43e16a5-47ac-43bb-9f06-edfb7f06d5c5" >
-						<flow-ref doc:name="set-parameters-send-notification" doc:id="11d9e400-e03e-4e37-b976-ae26b9fac6fd" name="set-parameters-send-notification"/>
-					</async>
 					
 				
 </on-error-propagate>
 			</error-handler>
 		</try>
-		<json-logger:logger doc:name="after request" doc:id="921064b5-ce2a-470d-bd9b-5e0123c41b93" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.placeholder.request') ++ &quot;-&quot; ++ vars.internalID ++ &quot;-&quot; ++ vars.companyname]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after request" doc:id="921064b5-ce2a-470d-bd9b-5e0123c41b93" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.after.placeholder.request') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="AFTER_REQUEST"/>
 	
 
 </sub-flow>
