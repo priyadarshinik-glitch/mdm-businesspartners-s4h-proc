@@ -144,13 +144,11 @@
 <munit:test name="apikit-bad-request-test-failure"
 		doc:id="c813f57b-2046-48c1-9781-6639c571a281" doc:description="This flows tests the common error handler">
 		<munit:behavior>
-			<munit-tools:mock-when doc:name="Mock APIKIT"
-				doc:id="b652a142-d6ec-4791-ae7c-aa36b674e99b"
-				processor="apikit-soap:router">
+			<munit-tools:mock-when doc:name="Mock router" doc:id="08827f38-e8ac-4c50-984b-989cfe91b384" processor="apikit:router">
 				<munit-tools:with-attributes >
-					<munit-tools:with-attribute whereValue="soapkit-config" attributeName="config-ref" />
+					<munit-tools:with-attribute whereValue="api-config" attributeName="config-ref" />
 				</munit-tools:with-attributes>
-				<munit-tools:then-return>
+				<munit-tools:then-return >
 					<munit-tools:error typeId="APIKIT:BAD_REQUEST" />
 				</munit-tools:then-return>
 			</munit-tools:mock-when>
