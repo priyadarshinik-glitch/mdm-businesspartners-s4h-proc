@@ -127,10 +127,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 				                },
 				             "Email": a1.Address.Email map (e1,f1) -> {				                 
 				                  "URI": e1.URI,
-				                  "EmailUsage": e1.*EmailUsage map (e5,f5) -> {				                      
-				                   "Usage": {
-				                          "Code": e5.Usage.Code,
- 			                           },  
+				                  "EmailUsage": e1.EmailUsage map (e5,f5) -> {				                       
                                         "DefaultIndicator" : e5.DefaultIndicator
 				                    }				                   
 				               },				               
