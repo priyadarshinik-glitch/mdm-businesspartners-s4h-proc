@@ -11,7 +11,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		<set-variable value='#[payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.Customer.InternalID[0] default ""]' doc:name="set internalID" doc:id="291e3edb-0296-4fe7-8335-44a52b9d50dd" variableName="internalID"/>
 		<set-variable value='#[%dw 2.0&#10;output application/json&#10;---&#10;payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.AddressInformation[0].Address.PostalAddress[0].CountryCode[0] default ""]' doc:name="set countrycode" doc:id="550bd043-c075-45fc-80c1-2a4a2d3c4745" variableName="CountryCode"/>
 		<set-variable value="#[payload]" doc:name="set original payload" doc:id="b138be1d-151b-4c0f-9961-620a22f31ff0" variableName="originalPayload"/>
-		<try doc:name="Try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
+		<try doc:name="try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
 			<flow-ref doc:name="call-property-placeholder-subflow" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow" />
 			<set-payload value="#[vars.originalPayload]" doc:name="set original payload" doc:id="e61c7d7c-f12e-4bf3-a858-939ffbb2ad5a" />
 			<flow-ref doc:name="transform-request-to-s4-format" doc:id="c867e8ad-0b3a-4f77-ab1d-71b4817e1069" name="transform-request-to-s4-format" />
