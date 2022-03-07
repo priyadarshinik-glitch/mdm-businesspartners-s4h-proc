@@ -25,10 +25,6 @@ pgp:
   fingerprint: "27C7158C080C810E"
   keyId: "080C810E"
   
-headers:
-  allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
-  allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"
-  
 mdgbp:
   host: "dev-eur-rcnrka2.apis.roche.com"
   path: "/v1/businessPartners/customer"

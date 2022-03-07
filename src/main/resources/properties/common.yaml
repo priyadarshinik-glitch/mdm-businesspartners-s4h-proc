@@ -11,6 +11,13 @@ json:
 
 # Include environment independent properties below
 logger:
+  HealthCheck:
+    start: "start healthCheck flow"
+    end: "end healthCheck flow"
+  customHeaders:
+    start: "start customHeaders flow"
+    end: "end customHeaders flow"    
+  
   businesspartner.fmi:
     start: "Received request from FMI: "
     end: "Request completed "
@@ -24,3 +31,7 @@ logger:
     after.placeholder.request: "After calling placeholder api "
     placeholder.cache: "Caching placeholder response "
     placeholder.error: "Error occured while calling placeholder api "
+    
+headers:
+  allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
+  allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"    
