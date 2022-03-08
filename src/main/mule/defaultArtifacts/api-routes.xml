@@ -41,9 +41,9 @@
 	</flow>
 	
 	<flow name="get:\:api-config" doc:description="This flow checks the health check of the api.">
-		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="Starting flow" tracePoint="BEFORE_TRANSFORM"/>
+		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.healthCheck.start')]" tracePoint="BEFORE_TRANSFORM"/>
 		<flow-ref doc:name="health-check" name="health-check" />
-		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="End flow"/>
+		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="#[Mule::p('logger.healthCheck.end')]"/>
 	</flow>
 
 	<sub-flow name="set-notification-parameters-subflow" doc:id="05e1d5ea-4717-44ad-ab9b-aba5fb286bcf" doc:description="This flow sets the notification parameters">
