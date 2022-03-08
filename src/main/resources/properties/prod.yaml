@@ -40,7 +40,7 @@ mdgbp:
   
 propertyPlaceHolder:
   host: "prod-de-c1.apis.roche.com"
-  path: "prc-propertyplaceholder-svc-prod/v1/properties/countryCodes"
+  path: "prc-propertyplaceholder-svc/v1/properties/countryCodes"
   maxretry: "3"
   retryinterval: "30000"
   connectionTimeout: "30000"
