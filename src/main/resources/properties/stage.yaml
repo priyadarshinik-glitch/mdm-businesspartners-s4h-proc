@@ -24,11 +24,7 @@ notifications:
 pgp:
   fingerprint: "17EFBEB5B2EE96C6"
   keyId: "B2EE96C6"
-  
-headers:
-  allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
-  allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"
-  
+    
 mdgbp:
   host: "stage-eur-rcn5.apis.roche.com"
   path: "/v1/businessPartners/customer"

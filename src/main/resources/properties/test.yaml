@@ -24,11 +24,7 @@ notifications:
 pgp:
   fingerprint: "A3D719CD0CCB095A"
   keyId: "0CCB095A"
-
-headers:
-  allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
-  allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"
-  
+ 
 mdgbp:
   host: "test-eur-rcnrka2.apis.roche.com"
   path: "/v1/businessPartners/customer"
