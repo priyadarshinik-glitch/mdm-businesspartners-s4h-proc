@@ -37,6 +37,7 @@ mdgbp:
 propertyPlaceHolder:
   host: "test-de-c1.apis.roche.com"
   path: "prc-propertyplaceholder-svc-test/v1/properties/countryCodes"
+  companyCodePath: "prc-propertyplaceholder-svc-test/v1/purchaseOrg"
   maxretry: "3"
   retryinterval: "30000"
   connectionTimeout: "30000"

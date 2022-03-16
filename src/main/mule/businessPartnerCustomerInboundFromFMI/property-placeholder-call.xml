@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<mule xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+<mule xmlns:os="http://www.mulesoft.org/schema/mule/os"
+	xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
 	xmlns:validation="http://www.mulesoft.org/schema/mule/validation"
-	xmlns:http="http://www.mulesoft.org/schema/mule/http"
-	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns="http://www.mulesoft.org/schema/mule/core"
-	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
 http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd 
 http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd 
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd">
-	 <sub-flow name="call-property-placeholder-subflow" doc:id="445a363a-c939-44b1-b47e-c3f6040b0e99" doc:description="This flow retrieves the system name from property placeholder api">
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+
+	<sub-flow name="call-property-placeholder-subflow" doc:id="445a363a-c939-44b1-b47e-c3f6040b0e99" doc:description="This flow retrieves the system name from property placeholder api">
 		<json-logger:logger doc:name="befoe request" doc:id="3945e892-bd38-4063-b107-bc8765e7d27c" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.before.placeholder.request') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="BEFORE_REQUEST"/>
 		<try doc:name="try" doc:id="e5b2302e-d9ab-49df-830b-82b43a2a249f" >
 			<ee:cache doc:name="Cache properties" doc:id="75612b2f-660f-4fc0-9bca-df3b4850765a" cachingStrategy-ref="Caching_Strategy">
@@ -36,6 +38,25 @@ payload]]></ee:set-payload>
 				</ee:message>
 				<ee:variables >
 					<ee:set-variable variableName="propertyresponse" ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-variable>
+					<ee:set-variable variableName="CompanyID" ><![CDATA[%dw 2.0
+output application/json
+---
+((payload[vars.CountryCode]) splitBy ("|"))[3]]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<http:request method="GET" doc:name="company-code-request" doc:id="59b5fce7-68c1-4f6d-b1cb-69b2ebf8ffde" config-ref="property-placeholder-Request-configuration" path="${propertyPlaceHolder.companyCodePath}"/>
+			<ee:transform doc:name="convert-to-json" doc:id="a334fd7e-eb35-4908-9670-6484f786090e" >
+				<ee:message >
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+				</ee:message>
+				<ee:variables >
+					<ee:set-variable variableName="companyResponse" ><![CDATA[%dw 2.0
 output application/json
 ---
 payload]]></ee:set-variable>
