@@ -118,6 +118,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 			</http:authentication>
 		</http:request-connection>
 	</http:request-config>
+		
 	<ee:object-store-caching-strategy
 		name="Caching_Strategy" doc:name="Caching Strategy"
 		doc:id="103ea55c-f898-46bd-a9c5-85e92924886a" keyGenerationExpression='#["property"]'>
@@ -125,4 +126,6 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		
 	</ee:object-store-caching-strategy>
 	<validation:config name="Validation_Config" doc:name="Validation Config" doc:id="90d9c623-f915-4caf-a96b-e1113fa272eb" />
+	
+
 </mule>
