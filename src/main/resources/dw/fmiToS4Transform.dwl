@@ -7,7 +7,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 	"BusinessPartnerSUITEReplicateRequestMessage": data map (item,index) -> {
 			"MessageHeader": {
 			"ID": item.MessageHeader.ID,
-			"SenderBusinessSystemID": item.MessageHeader.SenderBusinessSystemID,
+			"SenderBusinessSystemID": "MULE_BPC_FMI",
             "RecipientBusinessSystemID": item.MessageHeader.RecipientBusinessSystemID
 	   },
 	   "BusinessPartner": {
