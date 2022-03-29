@@ -27,7 +27,7 @@ pgp:
  
 mdgbp:
   host: "test-eur-rcnrka2.apis.roche.com"
-  path: "/v1/businessPartners/customer"
+  path: "/v1/businessPartners"
   port: "37537"
   retryAttempts: "3"
   retryFrequency: "30000"
