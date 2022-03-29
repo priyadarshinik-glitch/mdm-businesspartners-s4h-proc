@@ -136,7 +136,7 @@ toBase64(body)]]></ee:set-variable>
 			</ee:variables>
 		</ee:transform>
 	</sub-flow>
-	<flow name="post:\businessPartners\customer:application\json:api-config" doc:description="This flow received the request from FMI and routes to execution flow">
+	<flow name="post:\businessPartners\customers:application\json:api-config" doc:description="This flow received the request from FMI and routes to execution flow">
         <json-logger:logger doc:name="start info" doc:id="01696c12-b547-4b1b-9032-3300c56caa83" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start')]" tracePoint="START"/>
 		<json-logger:logger doc:name="start debug" doc:id="6556d0d2-6c34-4b53-b940-476d4056b570" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="START" priority="DEBUG"/>
 		<flow-ref doc:name="execute-businesspartner-customer-from-fmi-flow" doc:id="7a8d1ada-da4f-43a3-a6a4-c9d903f7a239" name="execute-businesspartner-customer-from-fmi-flow"/>
