@@ -101,18 +101,18 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 					    
             },
             "AddressInformation": item.BusinessPartner.AddressInformation map (a1,b1) -> {
-            	   "ValidityPeriod": {
-			              "StartDate": if((item.BusinessPartner.ReceiverInternalID == null) or (item.BusinessPartner.ReceiverInternalID == "") and (a1.ValidityPeriod.StartDate == null)) (now() as Date as String {format: "yyyy-MM-dd"}) else if(((item.BusinessPartner.ReceiverInternalID != null) or (item.BusinessPartner.ReceiverInternalID == "") and (a1.ValidityPeriod.StartDate == null))) null else null,
+            	   ("ValidityPeriod": {
+			              "StartDate": if((item.BusinessPartner.ReceiverInternalID == null) or (item.BusinessPartner.ReceiverInternalID == "")) (now() as Date as String {format: "yyyy-MM-dd"}) else null,
 			              "EndDate": "9999-12-31"
-			        },
-                     "AddressUsage": a1.AddressUsage map (c1,d1) -> {
-			                "AddressUsageCode": "XXDEFAULT",
-			                "DefaultIndicator": if(c1.AddressUsageCode == "XXDEFAULT") false else true,
-                            "ValidityPeriod": {
-			              "StartDate": if((item.BusinessPartner.ReceiverInternalID == null) or (item.BusinessPartner.ReceiverInternalID == "") and (c1.ValidityPeriod.StartDate == null)) (now() as Date as String {format: "yyyy-MM-dd"}) else if(((item.BusinessPartner.ReceiverInternalID != null) or (item.BusinessPartner.ReceiverInternalID == "") and (c1.ValidityPeriod.StartDate == null))) null else null,
-			              "EndDate": "9999-12-31"
-                            }
-		             },
+			        })if(item.BusinessPartner.ReceiverInternalID == null or item.BusinessPartner.ReceiverInternalID == ""),
+					 "AddressUsage": [{
+			                "AddressUsageCode": if(b1==0)"XXDEFAULT" else "SHIP_TO",
+			                "DefaultIndicator": if(b1==0) false else true,
+                            ("ValidityPeriod": {
+			                    "StartDate": if((item.BusinessPartner.ReceiverInternalID == null) or (item.BusinessPartner.ReceiverInternalID == "")) (now() as Date as String {format: "yyyy-MM-dd"}) else null,
+			                    "EndDate": "9999-12-31"
+                            })if(item.BusinessPartner.ReceiverInternalID == null or item.BusinessPartner.ReceiverInternalID == "")
+		             }],
 					"Address": {
 				            "CommunicationPreference": {
 				                "CorrespondenceLanguageCode": a1.Address.CommunicationPreference.CorrespondenceLanguageCode,
