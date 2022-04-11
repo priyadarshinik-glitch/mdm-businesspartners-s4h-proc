@@ -4,7 +4,7 @@
 
 	<groupId>com.roche.ipaas.pharma</groupId>
 	<artifactId>mdm-businesspartners-s4h-proc</artifactId>
-	<version>1.0.14</version>
+	<version>1.0.15-SNAPSHOT</version>
 	<packaging>mule-application</packaging>
 
 	<name>mdm-businesspartners-s4h-proc</name>
@@ -528,7 +528,7 @@
 		<url>scm:git:https://${GitLab_Username}@${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</url>
 		<connection>scm:git:https://${GitLab_Username}@g${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</connection>
 		<developerConnection>scm:git:https://${GitLab_Username}@${CI_SERVER_HOST}:/${CI_PROJECT_PATH}.git</developerConnection>
-		<tag>v1.0.14</tag>
+		<tag>HEAD</tag>
 	</scm>
 
 	<ciManagement>
