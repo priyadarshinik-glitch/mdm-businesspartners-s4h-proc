@@ -6,7 +6,7 @@
 	},
 	"item": [
 		{
-			"name": "https://dev-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc-dev/v1/businessPartners/customer",
+			"name": "https://dev-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc-dev/v1/businessPartners/customers",
 			"request": {
 				"auth": {
 					"type": "basic",
