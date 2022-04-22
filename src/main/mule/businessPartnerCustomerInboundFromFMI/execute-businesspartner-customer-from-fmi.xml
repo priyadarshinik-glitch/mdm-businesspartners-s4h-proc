@@ -53,6 +53,23 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="1367ed83-6008-4c44-bb88-02616e2180d8" millisBetweenRetries="${mdgbp.retryFrequency}">
 				<http:request method="POST" doc:name="call businesspartners system api" doc:id="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" config-ref="HTTP_MDGBP_Request_configuration" path="${mdgbp.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
 				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
+				<http:headers ><![CDATA[#[output application/java
+---
+{
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default "",
+	"RLang": vars.rocheCustomHeaders.RLang default "",
+	"RRegion": vars.rocheCustomHeaders.RRegion default "",
+	"RDCType": vars.rocheCustomHeaders.RDCType default "",
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default ""	
+}]]]></http:headers>
 		
 </http:request>
 			</until-successful>

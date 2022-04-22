@@ -41,9 +41,9 @@
 	</flow>
 	
 	<flow name="get:\:api-config" doc:description="This flow checks the health check of the api.">
-		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.healthCheck.start')]" tracePoint="BEFORE_TRANSFORM"/>
+		<json-logger:logger doc:name="Start" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.HealthCheck.start')]" tracePoint="BEFORE_TRANSFORM"/>
 		<flow-ref doc:name="health-check" name="health-check" />
-		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="#[Mule::p('logger.healthCheck.end')]"/>
+		<json-logger:logger doc:name="End" config-ref="JsonLoggerConfig" tracePoint="END" message="#[Mule::p('logger.HealthCheck.end')]"/>
 	</flow>
 
 	<sub-flow name="set-notification-parameters-subflow" doc:id="05e1d5ea-4717-44ad-ab9b-aba5fb286bcf" doc:description="This flow sets the notification parameters">
@@ -139,6 +139,28 @@ toBase64(body)]]></ee:set-variable>
 	<flow name="post:\businessPartners\customers:application\json:api-config" doc:description="This flow received the request from FMI and routes to execution flow">
         <json-logger:logger doc:name="start info" doc:id="01696c12-b547-4b1b-9032-3300c56caa83" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start')]" tracePoint="START"/>
 		<json-logger:logger doc:name="start debug" doc:id="6556d0d2-6c34-4b53-b940-476d4056b570" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.start') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="START" priority="DEBUG"/>
+		<ee:transform doc:name="append-custom-headers" doc:id="8c528711-5b09-45cf-be01-341ec92f6f2c" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="rocheCustomHeaders" ><![CDATA[%dw 2.0
+output application/java
+fun checkHeader(aVal, defVal) = if (isEmpty(aVal) or (aVal == null)) defVal else aVal
+
+---
+{
+	(vars.rocheCustomHeaders),
+	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "InternalID: " ++ payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.Customer.InternalID[0] default ""),
+	dataClassificationType: checkHeader(vars.rocheCustomHeaders.dataClassificationType, "C2"),
+	interfaceId: checkHeader(vars.rocheCustomHeaders.interfaceId, ""),
+	sourceSite: checkHeader(vars.rocheCustomHeaders.sourceSite, ""),
+	correlationId: checkHeader(vars.rocheCustomHeaders.correlationId, correlationId),
+	sourceSystem: checkHeader(vars.rocheCustomHeaders.sourceSystem, "SalesForce FMI"),
+	targetSystem: checkHeader(vars.rocheCustomHeaders.targetSystem, "S4HANA MDG"),
+	
+} as Object {class: "java.util.HashMap"}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
 		<flow-ref doc:name="execute-businesspartner-customer-from-fmi-flow" doc:id="7a8d1ada-da4f-43a3-a6a4-c9d903f7a239" name="execute-businesspartner-customer-from-fmi-flow"/>
 		<json-logger:logger doc:name="end info" doc:id="7e2be30d-32cf-4508-af19-a4cdd28326c5" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.end')]" tracePoint="END"/>
 		<json-logger:logger doc:name="end debug" doc:id="0730dd31-5e69-4778-b39d-efc5882354af" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.end') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="END" priority="DEBUG"/>
