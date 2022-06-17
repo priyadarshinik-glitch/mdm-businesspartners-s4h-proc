@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="execute-businesspartner-customer-from-fmi-flow.xml" />
+		<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-configTest" doc:id="33eda008-01b4-4af6-baac-5cda94450fbf" description="Test" doc:description="This flow executes munits for the main execution flow">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock placeholder call" doc:id="62ce10d3-bf11-4baa-803b-9d5071f4c4c3" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-request" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="723462ea-433a-4b78-b07b-5d9027bbb5ba" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="property-placeholder-Request-configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponse.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock campany req" doc:id="725eb6a5-21a3-4735-aa0a-bf39afb8d293" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="company-code-request" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('companyCodeResponse.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:spy doc:name="Spy create transform" doc:id="317fdd8f-f7d1-447a-9b2a-5d594441ca63" processor="ee:transform">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="final-payload" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="241cee00-2e5b-4691-9485-fed3b41a0f68" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:before-call >
+					<munit-tools:assert-that doc:name="Assert before transform" doc:id="e80a80e8-e487-4665-826c-7d187e9e3426" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('fmiRequestPayload.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
+				</munit-tools:before-call>
+				<munit-tools:after-call >
+					<munit-tools:assert-that doc:name="Assert after transform" doc:id="0b546d62-48f9-4432-93f2-cd8a65aa5fe2" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('fmiPayloadAfterTransform.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
+				</munit-tools:after-call>
+			</munit-tools:spy>
+			<munit-tools:mock-when doc:name="Mock businesspartner system api" doc:id="3b5e60e1-feb9-4617-86ca-5f898fbdbefe" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="POST" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('s4Response.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+		<munit:set-event doc:name="Set message" doc:id="20491f90-3f85-40f2-bac4-edb65df29368" >
+				<munit:payload value="#[MunitTools::getResourceAsString('fmiRequestPayload.json')]" mediaType="application/json" />
+				<munit:variables >
+					<munit:variable key="internalID" value="1234" />
+				</munit:variables>
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post:\businessPartners\customer:application\json:api-config" doc:id="4294f20a-1b97-417c-a368-927e0538e923" name="post:\businessPartners\customers:application\json:api-config"/>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:verify-call doc:name="Verify transform message" doc:id="dfee43c0-d69a-4c2b-8f01-ca85832fb4eb" processor="ee:transform" atLeast='#["1"]'>
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="transform to s4 format" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="415c4a72-124b-48bb-972c-cf64d704778c" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:verify-call>
+		</munit:validation>
+	</munit:test>
+		<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:api-config-ErrorForPlaceholder" doc:id="eba731fc-2d64-4fed-ba86-b6ead46a86ed" description="Test" doc:description="MUnit test for Negative case for propertyPlace holder flow">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock placeholder call" doc:id="5fbb6055-88bc-42b7-8cf2-4b80a2e8d7b2" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-request" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="723462ea-433a-4b78-b07b-5d9027bbb5ba" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="property-placeholder-Request-configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponse.json')]" mediaType="application/json" />
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<try doc:name="Try scope" doc:id="71933fe5-e72e-45d8-be31-ec7199296d03" >
+				<munit:set-event doc:name="Set message" doc:id="eab7812a-a48a-41bf-a1c8-6e50296ba083">
+				<munit:payload value="#[MunitTools::getResourceAsString('fmiRequestPayloadForError.json')]" mediaType="application/json" />
+					<munit:variables >
+						<munit:variable key="internalID" value="1234" />
+					</munit:variables>
+			</munit:set-event>
+				<flow-ref doc:name="Flow-ref to post:\businessPartners\customer:application\json:api-config" doc:id="6e0dde42-6488-4bd1-b8f2-5f0e93b48c89" name="post:\businessPartners\customers:application\json:api-config" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="e86fcf40-ae12-445c-aa86-64d44e3e6d72" />
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:name="Assert message" doc:id="2f4b61f9-76e9-4508-be08-1691bdaa93a6" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' is="#[MunitTools::equalTo(MunitTools::getResourceAsString('errorResponse.json') replace /[\s]/ with &quot;&quot;)]"/>
+		</munit:validation>
+	</munit:test>
+	
+
+</mule>
