@@ -33,6 +33,9 @@ mdgbp:
   retryFrequency: "30000"
   connectionTimeout: "30000"
   responseTimeout: "30000"
+  reconnectionFrequency : "30000"
+  reconnectionAttempts: "3"
+  maxConnections : "5"
   
 propertyPlaceHolder:
   host: "test-de-c1.apis.roche.com"
