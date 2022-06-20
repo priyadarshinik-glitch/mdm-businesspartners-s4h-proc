@@ -50,7 +50,7 @@ payload]]></ee:set-payload>
 				
 </ee:transform>
 			</ee:cache>
-			<ee:transform doc:name="Transform Message" doc:id="a89c6aad-e84d-4e81-ae88-eaddd6e67045" >
+			<ee:transform doc:name="Variable Transform Message" doc:id="a89c6aad-e84d-4e81-ae88-eaddd6e67045" >
 				<ee:message >
 				</ee:message>
 				<ee:variables >

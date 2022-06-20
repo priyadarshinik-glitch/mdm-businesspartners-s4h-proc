@@ -78,9 +78,9 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 			port="${notifications.port}"
 			connectionIdleTimeout="${http.timeouts.connection}"
 			tlsContext="tls-client-ssl-config"
-			protocol="HTTPS" maxConnections="5">
+			protocol="HTTPS" maxConnections="${mdgbp.maxConnections}">
 			<reconnection >
-				<reconnect frequency="30000" count="3" />
+				<reconnect frequency="${mdgbp.reconnectionFrequency}" count="${mdgbp.reconnectionAttempts}" />
 			</reconnection>
 			<http:authentication >
 				<http:basic-authentication
@@ -108,9 +108,9 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 	<global-property doc:name="Global Property" name="project.artifactId" value="appName" />
 	
 	<http:request-config name="HTTP_MDGBP_Request_configuration" doc:name="HTTP Request configuration" doc:id="59d5126d-57b5-4539-a075-285a116e727e" responseTimeout="${mdgbp.responseTimeout}">
-		<http:request-connection protocol="HTTPS" host="${mdgbp.host}" port="${mdgbp.port}" connectionIdleTimeout="${mdgbp.connectionTimeout}" maxConnections="5">
+		<http:request-connection protocol="HTTPS" host="${mdgbp.host}" port="${mdgbp.port}" connectionIdleTimeout="${mdgbp.connectionTimeout}" maxConnections="${mdgbp.maxConnections}">
 			<reconnection >
-				<reconnect frequency="30000" count="3" />
+				<reconnect frequency="${mdgbp.reconnectionFrequency}" count="${mdgbp.reconnectionAttempts}" />
 			</reconnection>
 			<http:authentication >
 				<http:basic-authentication username="${secure::clientApp.clientId}" password="${secure::clientApp.clientSecret}" />
@@ -118,9 +118,9 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		</http:request-connection>
 	</http:request-config>
 	<http:request-config name="property-placeholder-Request-configuration" doc:name="HTTP Request configuration" doc:id="520bb31c-59b9-47aa-9b37-32d45142fefb" responseTimeout="${propertyPlaceHolder.responseTimeout}">
-		<http:request-connection host="${propertyPlaceHolder.host}" tlsContext="tls-client-ssl-config" protocol="HTTPS" connectionIdleTimeout="${propertyPlaceHolder.connectionTimeout}" maxConnections="5">
+		<http:request-connection host="${propertyPlaceHolder.host}" tlsContext="tls-client-ssl-config" protocol="HTTPS" connectionIdleTimeout="${propertyPlaceHolder.connectionTimeout}" maxConnections="${mdgbp.maxConnections}">
 			<reconnection >
-				<reconnect frequency="30000" count="3" />
+				<reconnect frequency="${mdgbp.reconnectionFrequency}" count="${mdgbp.reconnectionAttempts}" />
 			</reconnection>
 			<http:authentication >
 				<http:basic-authentication username="${secure::clientApp.clientId}" password="${secure::clientApp.clientSecret}" />
