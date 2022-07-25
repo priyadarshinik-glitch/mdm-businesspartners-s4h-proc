@@ -5,8 +5,8 @@ clientSsl:
 
 # Check README.md for more details
 clientApp:
-  clientId: "![tXnvqIWvWARKSpRDStTN3b1NvWmUguHq7finuCSOsymGMJYzJK2aTB/MAvm/SAnP]"
-  clientSecret: "![PAcvu+VEFRvvswV6zsMebohHjahUUrkKIaeZoxSp+3muMzKXAbY+cKN6WuM3U4A1]"
+  clientId: "![SUV29KLQ5jmf4Z84hEA2RQU60UKHQIOCdwGPNxYDcaOkkXIZCB2Eg1SSctu9vUsi]"
+  clientSecret: "![GXuVkdugOWQqtfLbslv+NgUyN2haDfkIFQZ65bf/+fw0fqwCLdEurYDqdqgxVHd9]"
 
 pgp:
   privateKeyPassword: "![hk+8GtH4NsXJs8S8R+mg5G3p/VmL8n8jmCzMvYjhBh8=]"
