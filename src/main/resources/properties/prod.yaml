@@ -1,5 +1,5 @@
 api:
-  id: "123456" # replace with real id once added to api manager
+  id: "17816616" # replace with real id once added to api manager
 
 http:
   host: "0.0.0.0"
@@ -40,7 +40,7 @@ mdgbp:
 propertyPlaceHolder:
   host: "prod-de-c1.apis.roche.com"
   path: "prc-propertyplaceholder-svc/v1/properties/countryCodes"
-  companyCodePath: "prc-propertyplaceholder-svc-prod/v1/purchaseOrg"
+  companyCodePath: "prc-propertyplaceholder-svc/v1/purchaseOrg"
   maxretry: "3"
   retryinterval: "30000"
   connectionTimeout: "30000"

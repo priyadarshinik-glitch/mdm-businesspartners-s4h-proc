@@ -28,14 +28,14 @@ errors:
       # abc@abc.com for GIS Global Ops reach out to GIS operations and get their consent.
     operation:
       enabled: 'false'
-      to: ''
+      to: 'gis_it.mulesoft_operations@roche.com'
       #for specific status codes mention separated by comma eg "500,401" for all mention "all"
-      statusCode: ""
+      statusCode: "all"
       bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
       bodySuffix:  "\n\n Regards,\nMule Error Handler"
     generic:
       enabled: 'true'
-      to: 'aditya.mudunuri@businesspartner.roche.com'
+      to: 'GLOaspire-nonprod-matbp-developers_DL@msxdl.roche.com'
       #for specific status codes mention separated by comma eg "500,401" for all mention "all"
       statusCode: "all"
       bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
