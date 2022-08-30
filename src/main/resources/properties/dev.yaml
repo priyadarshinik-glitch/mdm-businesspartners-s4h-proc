@@ -26,7 +26,7 @@ pgp:
   keyId: "080C810E"
   
 mdgbp:
-  host: "dev-eur-rcnrka2.apis.roche.com"
+  host: "dev-eur-rcn5.apis.roche.com"
   path: "/v1/businessPartners"
   port: "37537"
   retryAttempts: "3"
