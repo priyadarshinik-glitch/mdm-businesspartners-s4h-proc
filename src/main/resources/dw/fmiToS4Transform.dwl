@@ -172,10 +172,10 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 				            
 				            "Organisation": {
                                 "Name":{
-                                    "FirstLineName": a2.Name.FirstLineName,
-                                    "SecondLineName": a2.Name.SecondLineName,
-                                    "ThirdLineName": a2.Name.ThirdLineName,
-                                    "FourthLineName": a2.Name.FourthLineName
+                                    "FirstLineName": a2.Organisation.Name.FirstLineName,
+                                    "SecondLineName": a2.Organisation.Name.SecondLineName,
+                                    "ThirdLineName": a2.Organisation.Name.ThirdLineName,
+                                    "FourthLineName": a2.Organisation.Name.FourthLineName
                                 }
                             },
 				            "NaturalPersonIndicator": a2.NaturalPersonIndicator,
