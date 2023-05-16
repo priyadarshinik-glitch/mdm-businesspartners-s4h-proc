@@ -121,6 +121,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 				                 
 				                  "Name": {					                  
 					                    
+					                    "FirstLineName": k1.Name.FirstLineName,
 					                    "SecondLineName": k1.Name.SecondLineName
 				                  }
 				                 
@@ -169,6 +170,14 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
                   
                    "Common": item.BusinessPartner.Common map (a2,b2) -> {				           
 				            
+				            "Organisation": {
+                                "Name":{
+                                    "FirstLineName": a2.Name.FirstLineName,
+                                    "SecondLineName": a2.Name.SecondLineName,
+                                    "ThirdLineName": a2.Name.ThirdLineName,
+                                    "FourthLineName": a2.Name.FourthLineName
+                                }
+                            },
 				            "NaturalPersonIndicator": a2.NaturalPersonIndicator,
                             "KeyWordsText" : a2.KeyWordsText,
 				            
