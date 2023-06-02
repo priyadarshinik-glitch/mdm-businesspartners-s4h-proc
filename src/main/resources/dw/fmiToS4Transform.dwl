@@ -194,14 +194,14 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 				            },
 				           				            
 				      },
-                      "Role": if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP") [
+                      ("Role": [
                         {				          
 				            "RoleCode": "FLCU00"				           
                        },
                        {				          
 				            "RoleCode": "FLCU01"				           
                        }
-                       ] else [],
+                       ])if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP"),
 				     
                        "Identification": item.BusinessPartner.Identification map (g2,h2) -> {					           
 					            "PartyIdentifierTypeCode": g2.PartyIdentifierTypeCode,
