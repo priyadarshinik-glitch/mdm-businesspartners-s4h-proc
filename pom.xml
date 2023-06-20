@@ -4,8 +4,9 @@
 
 	<groupId>com.roche.ipaas.pharma</groupId>
 	<artifactId>mdm-businesspartners-s4h-proc</artifactId>
+	<version>1.0.21-SNAPSHOT</version>
 	<packaging>mule-application</packaging>
-
+	
 	<name>mdm-businesspartners-s4h-proc</name>
 
 	<properties>
