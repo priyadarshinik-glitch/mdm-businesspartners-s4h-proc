@@ -24,6 +24,26 @@ notifications:
 pgp:
   fingerprint: "C9B93F97BA656C24"
   keyId: "BA656C24"
+  
+# Error Handler Properties - Configure if alerts for specific errors needs to be sent using notification service
+# Remaining Error Handler Properties configuration can be configured through error-handler-properties.yaml file in project
+errors:
+  # set sendAlert to true to send notification 
+  sendAlert: "false"
+  notifications:
+    #send notification will not be sent for any group business/operation/generic if enabled="false" and to: ''
+    business:
+      enabled: 'false'
+      to: ''
+    operation:
+      enabled: 'true'
+      to: 'gis_it.mulesoft_operations@roche.com'
+    generic:
+      enabled: 'false'
+      to: ''
+    emailSubject: "Mule common error handler alert mail"
+    retryCount: "3"
+    retryGap: "30000"
  
 mdgbp:
   host: "prod-eur-rcn5.apis.roche.com"

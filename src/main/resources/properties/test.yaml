@@ -25,6 +25,26 @@ pgp:
   fingerprint: "A3D719CD0CCB095A"
   keyId: "0CCB095A"
  
+# Error Handler Properties - Configure if alerts for specific errors needs to be sent using notification service
+# Remaining Error Handler Properties configuration can be configured through error-handler-properties.yaml file in project
+errors:
+  # set sendAlert to true to send notification 
+  sendAlert: "false"
+  notifications:
+    #send notification will not be sent for any group business/operation/generic if enabled="false" and to: ''
+    business:
+      enabled: 'false'
+      to: ''
+    operation:
+      enabled: 'false'
+      to: ''
+    generic:
+      enabled: 'true'
+      to: 'gloaspire-nonprod-matbp-developers_dl@msxdl.roche.com'
+    emailSubject: "Mule common error handler alert mail"
+    retryCount: "3"
+    retryGap: "30000"
+    
 mdgbp:
   host: "test-eur-rcn5.apis.roche.com"
   path: "/v1/businessPartners"
