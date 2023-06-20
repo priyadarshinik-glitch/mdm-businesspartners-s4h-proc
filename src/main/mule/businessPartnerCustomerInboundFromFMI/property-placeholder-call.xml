@@ -58,10 +58,7 @@ payload]]></ee:set-payload>
 output application/json
 ---
 payload]]></ee:set-variable>
-					<ee:set-variable variableName="CompanyID" ><![CDATA[%dw 2.0
-output application/json
----
-((payload[vars.CountryCode]) splitBy ("|"))[3]]]></ee:set-variable>
+					<ee:set-variable resource="dw/call-property-placeholder-variable-transform.dwl" variableName="CompanyID" />
 				</ee:variables>
 			</ee:transform>
 			<http:request method="GET" doc:name="company-code-request" doc:id="59b5fce7-68c1-4f6d-b1cb-69b2ebf8ffde" config-ref="property-placeholder-Request-configuration" path="${propertyPlaceHolder.companyCodePath}">

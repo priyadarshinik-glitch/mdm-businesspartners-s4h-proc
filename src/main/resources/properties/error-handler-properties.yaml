@@ -19,23 +19,17 @@ errors:
   notifications:
     #send notification will not be sent for any group business/operation/generic if enabled="false" and to: ''
     business:
-      enabled: 'false'
-      to: ''
       #for specific status codes mention separated by comma eg "500,401" for all mention "all"
       statusCode: ""
       bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
       bodySuffix:  "\n\n Regards,\nMule Error Handler"
       # abc@abc.com for GIS Global Ops reach out to GIS operations and get their consent.
     operation:
-      enabled: 'false'
-      to: 'gis_it.mulesoft_operations@roche.com'
       #for specific status codes mention separated by comma eg "500,401" for all mention "all"
       statusCode: "all"
       bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
       bodySuffix:  "\n\n Regards,\nMule Error Handler"
     generic:
-      enabled: 'true'
-      to: 'GLOaspire-nonprod-matbp-developers_DL@msxdl.roche.com'
       #for specific status codes mention separated by comma eg "500,401" for all mention "all"
       statusCode: "all"
       bodyPrefix: "Hi Team,\n\n This is a error notification. Please find the details below. \n\n " 
@@ -43,7 +37,5 @@ errors:
     emailSubject: "Mule common error handler alert mail"
     severity: "Critical"
     source: "Mule common error handler"
-    retryCount: "3"
-    retryGap: "30000"
     bodyType: "text/plain"
     
