@@ -7,7 +7,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 	"BusinessPartnerSUITEReplicateRequestMessage": data map (item,index) -> {
 			"MessageHeader": {
 			"ID": item.MessageHeader.ID,
-			"SenderBusinessSystemID": "MULE_BPC_FMI",
+			"SenderBusinessSystemID": "MULE_FMI_HCO",
             "RecipientBusinessSystemID": item.MessageHeader.RecipientBusinessSystemID
 	   },
 	   "BusinessPartner": {
@@ -18,7 +18,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
         "Customer": {
 	          "InternalID": item.BusinessPartner.Customer.InternalID,
 	          "ReceiverInternalID": item.BusinessPartner.Customer.ReceiverInternalID,
-              "MaintenanceProfileCode": if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP") "YCPP" else "",
+              "MaintenanceProfileCode": if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP") "YCPP" else if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YB01") "YB01" else "",
 	          
 	         
 	          "AccountingInformation": item.BusinessPartner.Customer.AccountingInformation map (i,j) -> {
@@ -62,8 +62,8 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
                              "SalesOrderCompleteDeliveryIndicator": q.DeliveryTerms.SalesOrderCompleteDeliveryIndicator
 			               
 		              },
-		              "PartnerFunctions": 
-                       if (item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP") [{
+		              ("PartnerFunctions": [
+					    {
 		                  "PartyRoleCode": "AG",
 		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                  
@@ -86,10 +86,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 		                  "PartyInternalID": q.PartnerFunctions[0].PartyInternalID,
 		                
 		                  "DefaultIndicator": q.PartnerFunctions[0].DefaultIndicator
-		                }]
-                        else []
-                       
-		              
+		                }])if (item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP" or item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YB01")
 		            },
                      "TaxClassification": [ {
 					              "TaxCountryCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5],
@@ -201,7 +198,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
                        {				          
 				            "RoleCode": "FLCU01"				           
                        }
-                       ])if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP"),
+                       ])if(item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP" or item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YB01"),
 				     
                        "Identification": item.BusinessPartner.Identification map (g2,h2) -> {					           
 					            "PartyIdentifierTypeCode": g2.PartyIdentifierTypeCode,
