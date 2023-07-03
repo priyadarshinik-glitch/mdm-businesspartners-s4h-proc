@@ -22,11 +22,11 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 	          
 	         
 	          "AccountingInformation": item.BusinessPartner.Customer.AccountingInformation map (i,j) -> {
-	              "CompanyID": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3],
-                  "SortCode": if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[11]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[11]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[11],
-                   "AccountingClerkInitialsCode" :  if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[12]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[12]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[12],
+	              "CompanyID": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[0],
+                  "SortCode": if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[6]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[6]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[6],
+                   "AccountingClerkInitialsCode" :  if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[8]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[8]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[8],
 	              "GeneralLedgerAccountReference": {
-	                "ID":  if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[10]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[10]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[10],
+	                "ID":  if (substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[5]," ") != "") substringBefore(((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[5]," ") else ((vars.companyResponse[vars.CompanyID]) splitBy  ("|"))[5],
 	               },	
 	              "CashDiscountTermsCode": i.CashDiscountTermsCode,
 	              
@@ -48,7 +48,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 		             
 		              "AccountAssignmentGroupCode": q.AccountAssignmentGroupCode,
 		              "CashDiscountTermsCode": q.CashDiscountTermsCode,
-		              "DeliveringPlantID": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4],
+		              "DeliveringPlantID": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[2]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[2]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[2],
 		              
 		              "DeliveryTerms": {
 			               
@@ -89,9 +89,9 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 		                }])if (item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YBPP" or item.BusinessPartner.NumberRangeIntervalBusinessPartnerGroupCode == "YB01")
 		            },
                      "TaxClassification": [ {
-					              "TaxCountryCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5],
-					              "TaxTypeCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7],
-					              "TaxGroupCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]
+					              "TaxCountryCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[3],
+					              "TaxTypeCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[5],
+					              "TaxGroupCode": if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[4]
 					    } ]
 		           
 			         

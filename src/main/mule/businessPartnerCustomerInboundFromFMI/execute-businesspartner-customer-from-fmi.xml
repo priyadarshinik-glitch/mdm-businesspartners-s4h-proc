@@ -9,8 +9,15 @@ http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/m
 http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
 	<flow name="execute-businesspartner-customer-from-fmi-flow" doc:id="0b656ba8-9f98-4671-99c4-be431e52a88b" doc:description="This flow routes the payload to transformation and sytem call flow">
 		<set-variable value='#[payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.Customer.InternalID[0] default ""]' doc:name="set internalID" doc:id="291e3edb-0296-4fe7-8335-44a52b9d50dd" variableName="internalID"/>
-		<set-variable value='#[%dw 2.0&#10;output application/json&#10;---&#10;payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.AddressInformation[0].Address.PostalAddress[0].CountryCode[0] default ""]' doc:name="set countrycode" doc:id="550bd043-c075-45fc-80c1-2a4a2d3c4745" variableName="CountryCode"/>
-		<set-variable value="#[payload]" doc:name="set original payload" doc:id="b138be1d-151b-4c0f-9961-620a22f31ff0" variableName="originalPayload"/>
+		<set-variable value='#[%dw 2.0&#10;output application/json&#10;---&#10;payload.BusinessPartnerSUITEReplicateRequestMessage.BusinessPartner.AddressInformation[0].Address.PostalAddress[0].CountryCode[0] default ""]' doc:name="fetch-countrycode" doc:id="550bd043-c075-45fc-80c1-2a4a2d3c4745" variableName="Country"/>
+		<ee:transform doc:name="set-CountryCode" doc:id="ffe8be7e-4fac-46fa-b088-5a34c243b3f1" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable resource="dw/set-countryCode.dwl" variableName="CountryCode" />
+				<ee:set-variable variableName="originalPayload" ><![CDATA[payload]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
 		<try doc:name="try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
 			<flow-ref doc:name="call-property-placeholder-subflow" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow" />
 			<set-payload value="#[vars.originalPayload]" doc:name="set original payload" doc:id="e61c7d7c-f12e-4bf3-a858-939ffbb2ad5a" />
