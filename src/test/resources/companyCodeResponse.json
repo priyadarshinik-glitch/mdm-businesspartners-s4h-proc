@@ -1,7 +1,7 @@
 {
 	"CompanyCode": "GroupFinanceRegion|LocalAccountingSystem|SAPInstance|SAPInstanceName|TargetERP|ReconAcctInGL|SortCode|AcctClerk|PaymentMethod",
 	"YY01_FMIHCO": "REGNOA|SAP|Aspire|S4Hana|P1S|1301010100|009|01|A",
-	"1298_FMIHCO": "REGEU|SAP|Aspire|S4Hana|P1S||1301010100|002|02|AR",
+	"1298_FMIHCO": "REGEU|SAP|Aspire|S4Hana|P1S|1301010100|002|02|AR",
 	"2700_FMIHCO": "REGASI|SAP|Aspire|S4Hana|P1S|1301010100|003|01|AR",
 	"2701_FMIHCO": "REGASI|SAP|Aspire|S4Hana|P1S|1301010100|003|01|AR",
 	"2702_FMIHCO": "REGNOA|SAP|Aspire|S4Hana|P1S|1301010100|003|01|ABR",
