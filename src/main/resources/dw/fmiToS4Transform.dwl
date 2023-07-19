@@ -114,24 +114,12 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 				            "CommunicationPreference": {
 				                "CorrespondenceLanguageCode": a1.Address.CommunicationPreference.CorrespondenceLanguageCode,
 				             },
-                             "OrganisationName": a1.Address.OrganisationName map (k1,l1) -> {
-				                 
-				                  "Name": {					                  
-					                    
-					                    "FirstLineName": k1.Name.FirstLineName,
-					                    "SecondLineName": k1.Name.SecondLineName
-				                  }
-				                 
-				                },
 				             "Email": a1.Address.Email map (e1,f1) -> {				                 
 				                  "URI": e1.URI,
 				                  "EmailUsage": e1.EmailUsage map (e5,f5) -> {				                       
                                         "DefaultIndicator" : e5.DefaultIndicator
 				                    }				                   
-				               },				               
-				              
-				             
-				             				              
+				               },				               			              
 				              "PostalAddress": a1.Address.PostalAddress map (o1,p1) -> {
 					                 
 					                  "CountryCode": o1.CountryCode,
@@ -141,13 +129,11 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 					                  "DistrictName": o1.DistrictName,
 					                  "StreetPostalCode": o1.StreetPostalCode,
 					                  "POBoxPostalCode": o1.POBoxPostalCode,
-					                  
 					                  "StreetName": o1.StreetName,
 					                  "StreetPrefixName" : o1.StreetPrefixName,
 					                  "StreetSuffixName" : o1.StreetSuffixName,					              
 					                  "HouseID": o1.HouseID,					    
 					                  "TransportationZoneID":  if (substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") != "") substringBefore(((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]," ") else ((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[6]
-					                 		                 			                 
 				               },				              
 				              "Telephone": a1.Address.Telephone map (q1,r1) -> {				          
 					                  "Number": {						                    
@@ -159,37 +145,30 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 					                  "TelephoneUsage": q1.TelephoneUsage map (s1,t1) -> {					                    
 						                     
 						                      "DefaultIndicator": s1.DefaultIndicator 
-					                    },					                  
-					             },					              
-				               				              
+					                    },
+					             },
 				            }
                   },
-                  
                    "Common": item.BusinessPartner.Common map (a2,b2) -> {				           
 				            
-				            "Organisation": {
+				            ("Organisation": {
                                 "Name":{
                                     "FirstLineName": a2.Organisation.Name.FirstLineName,
                                     "SecondLineName": a2.Organisation.Name.SecondLineName,
                                     "ThirdLineName": a2.Organisation.Name.ThirdLineName,
                                     "FourthLineName": a2.Organisation.Name.FourthLineName
                                 }
-                            },
-				            "NaturalPersonIndicator": a2.NaturalPersonIndicator,
+                            })if(item.BusinessPartner.CategoryCode == "2"),
                             "KeyWordsText" : a2.KeyWordsText,
-				            
-				            "Person": {
-                                ("NonVerbalCommunicationLanguageCode": "EN")if(item.BusinessPartner.CategoryCode == "1"),
+				            ("Person": {
+                                "NonVerbalCommunicationLanguageCode": "EN",
 					              "Name": {						                
 						                "GivenName": a2.Person.Name.GivenName,						               
 						                "FamilyName": a2.Person.Name.FamilyName,						               
-						                
 					              },
-					             
 					              "BirthDate": a2.Person.BirthDate,					              
 					              "OccupationCode": a2.Person.OccupationCode				
-				            },
-				           				            
+				            })if(item.BusinessPartner.CategoryCode == "1")
 				      },
                       ("Role": [
                         {				          
@@ -203,15 +182,13 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
                        "Identification": item.BusinessPartner.Identification map (g2,h2) -> {					           
 					            "PartyIdentifierTypeCode": g2.PartyIdentifierTypeCode,
 					            "BusinessPartnerID": g2.BusinessPartnerID,
-					            
                        },
-                    
 					   "TaxNumber": item.BusinessPartner.TaxNumber map (k2,l2) -> {					           
 					            "CountryCode": k2.CountryCode,
 					            "TaxIdentificationNumberTypeCode": k2.TaxIdentificationNumberTypeCode,
 					            "PartyTaxID": k2.PartyTaxID,
 					            "LONG_PartyTaxID": k2.LONG_PartyTaxID
-                       }  
+                       }
 	     }
 	}
 }
