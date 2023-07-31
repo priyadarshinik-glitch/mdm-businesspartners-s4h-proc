@@ -2,7 +2,6 @@ errors:
   # set propagate to true to enable error propagation 
   propagate: "false"
   # set sendAlert to true to send notification 
-  sendAlert: "true"
   # Override error handler for a particular error identified by error namespace.To override for error where error namespace is file set file: "true" and create and implement logic in flow custom-file-error-handler ('custom-'{errorNamespace}'-error-handler' )
   #override:
     #file: "false"

@@ -29,7 +29,7 @@ pgp:
 # Remaining Error Handler Properties configuration can be configured through error-handler-properties.yaml file in project
 errors:
   # set sendAlert to true to send notification 
-  sendAlert: "false"
+  sendAlert: "true"
   notifications:
     #send notification will not be sent for any group business/operation/generic if enabled="false" and to: ''
     business:
