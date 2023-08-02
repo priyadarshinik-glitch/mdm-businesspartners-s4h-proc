@@ -39,10 +39,7 @@ http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/cu
 				<json-logger:logger doc:name="log cache" doc:id="7c6b8610-82b1-43d2-9a13-3531837fd743" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.placeholder.cache')]" tracePoint="BEFORE_TRANSFORM"/>
 				<ee:transform doc:name="transform-to-json" doc:id="1b8dd148-4e58-4793-b42e-b9aff95008da">
 					<ee:message>
-						<ee:set-payload ><![CDATA[%dw 2.0
-output application/json
----
-payload]]></ee:set-payload>
+						<ee:set-payload resource="dw/transform-to-json-property-placeholder.dwl" />
 
 					</ee:message>
 					<ee:variables >
@@ -82,10 +79,7 @@ payload]]></ee:set-variable>
 			</http:request>
 			<ee:transform doc:name="convert-to-json" doc:id="a334fd7e-eb35-4908-9670-6484f786090e" >
 				<ee:message >
-					<ee:set-payload ><![CDATA[%dw 2.0
-output application/json
----
-payload]]></ee:set-payload>
+					<ee:set-payload resource="dw/convert-to-json.dwl" />
 				</ee:message>
 				<ee:variables >
 					<ee:set-variable variableName="companyResponse" ><![CDATA[%dw 2.0
