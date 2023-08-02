@@ -14,15 +14,7 @@ http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/m
         <json-logger:logger doc:name="before-transform" config-ref="JsonLoggerConfig" tracePoint="BEFORE_TRANSFORM" message="Health check request"/>
 		<ee:transform doc:name="Set Healthcheck Message" >
 			<ee:message >
-				<ee:set-payload ><![CDATA[%dw 2.0
-output application/json encoding="UTF-8"
----
-{
-	timestamp: now(),
-	environment: p('mule.env'),
-	ip: server.ip,
-	host: server.host
-}]]></ee:set-payload>
+				<ee:set-payload resource="dw/health-check.dwl" />
 			</ee:message>
 		</ee:transform>
     </sub-flow>
