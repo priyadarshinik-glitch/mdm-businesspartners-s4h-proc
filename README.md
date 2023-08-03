@@ -5,7 +5,7 @@ This is an example readme for a Mule project.  Make sure to fill out all the sec
 > All instructions to filling out sections will be in block quotes just like this **at the beginning** of each section.
 > Make sure to remove these when filling this out.  Also replace the example text in each section with the specific text for your API.
 >
-> How to proceed now? 
+> How to proceed now ? 
 >
 > Immediate Next Steps:
 >
