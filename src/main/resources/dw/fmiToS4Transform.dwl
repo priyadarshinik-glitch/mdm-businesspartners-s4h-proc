@@ -7,7 +7,7 @@ using (data = payload.BusinessPartnerSUITEReplicateRequestMessage)
 	"BusinessPartnerSUITEReplicateRequestMessage": data map (item,index) -> {
 			"MessageHeader": {
 			"ID": item.MessageHeader.ID,
-			"SenderBusinessSystemID": if(item.BusinessPartner.CategoryCode == "1")"MULE_BPC_FMI" else if(item.BusinessPartner.CategoryCode == "2")"MULE_FMI_HCO" else "",
+			"SenderBusinessSystemID": if(item.BusinessPartner.CategoryCode == "1")"MULE_BPC_FMI" else if(item.BusinessPartner.CategoryCode == "2")((vars.propertyresponse[vars.CountryCode]) splitBy ("|"))[7] else "",
             "RecipientBusinessSystemID": item.MessageHeader.RecipientBusinessSystemID
 	   },
 	   "BusinessPartner": {
