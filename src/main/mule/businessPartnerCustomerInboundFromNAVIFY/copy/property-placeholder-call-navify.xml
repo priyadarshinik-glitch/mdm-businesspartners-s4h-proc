@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:os="http://www.mulesoft.org/schema/mule/os"
+	xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns:validation="http://www.mulesoft.org/schema/mule/validation"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/validation http://www.mulesoft.org/schema/mule/validation/current/mule-validation.xsd 
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd 
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+
+	<sub-flow name="call-property-placeholder-subflow-navify" doc:id="445a363a-c939-44b1-b47e-c3f6040b0e99" doc:description="This flow retrieves the system name from property placeholder api">
+		<json-logger:logger doc:name="befoe request" doc:id="3945e892-bd38-4063-b107-bc8765e7d27c" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.before.placeholder.request') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="BEFORE_REQUEST"/>
+		<try doc:name="try" doc:id="e5b2302e-d9ab-49df-830b-82b43a2a249f" >
+			<ee:cache doc:name="Cache properties" doc:id="75612b2f-660f-4fc0-9bca-df3b4850765a" cachingStrategy-ref="Caching_Strategy">
+				<http:request method="GET" doc:name="property-request" doc:id="723462ea-433a-4b78-b07b-5d9027bbb5ba" config-ref="property-placeholder-Request-configuration" path="${propertyPlaceHolder.path}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]" responseTimeout="${propertyPlaceHolder.responseTimeout}">
+					<reconnect count="${propertyPlaceHolder.maxretry}" frequency="${propertyPlaceHolder.retryinterval}" />
+					<http:headers ><![CDATA[#[output application/java
+---
+{
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default "",
+	"RLang": vars.rocheCustomHeaders.RLang default "",
+	"RRegion": vars.rocheCustomHeaders.RRegion default "",
+	"RDCType": vars.rocheCustomHeaders.RDCType default "",
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default ""	
+}]]]></http:headers>
+				</http:request>
+				<json-logger:logger doc:name="log cache" doc:id="7c6b8610-82b1-43d2-9a13-3531837fd743" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.placeholder.cache')]" tracePoint="BEFORE_TRANSFORM"/>
+				<ee:transform doc:name="transform-to-json" doc:id="1b8dd148-4e58-4793-b42e-b9aff95008da">
+					<ee:message>
+						<ee:set-payload resource="dw/transform-to-json-property-placeholder.dwl" />
+
+					</ee:message>
+					<ee:variables >
+					</ee:variables>
+				
+</ee:transform>
+			</ee:cache>
+			<ee:transform doc:name="Variable Transform Message" doc:id="a89c6aad-e84d-4e81-ae88-eaddd6e67045" >
+				<ee:message >
+				</ee:message>
+				<ee:variables >
+					<ee:set-variable variableName="propertyresponse" ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-variable>
+					<ee:set-variable resource="dw/call-property-placeholder-variable-transform.dwl" variableName="countrycode" />
+				</ee:variables>
+			</ee:transform>
+			<http:request method="GET" doc:name="company-code-request" doc:id="59b5fce7-68c1-4f6d-b1cb-69b2ebf8ffde" config-ref="property-placeholder-Request-configuration" path="${propertyPlaceHolder.companyCodePath}">
+				<http:headers ><![CDATA[#[output application/java
+---
+{
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default "",
+	"RLang": vars.rocheCustomHeaders.RLang default "",
+	"RRegion": vars.rocheCustomHeaders.RRegion default "",
+	"RDCType": vars.rocheCustomHeaders.RDCType default "",
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default ""	
+}]]]></http:headers>
+			</http:request>
+			<ee:transform doc:name="convert-to-json" doc:id="a334fd7e-eb35-4908-9670-6484f786090e" >
+				<ee:message >
+					<ee:set-payload resource="dw/convert-to-json.dwl" />
+				</ee:message>
+				<ee:variables >
+					<ee:set-variable variableName="companyResponse" ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
+			<error-handler >
+				<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="2d97c366-94bc-4bd4-a70f-040eddb99720" type="ANY">
+					<json-logger:logger doc:name="error log" doc:id="86511f86-fdc8-4015-8a7a-da0316d17acc" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.fmi.placeholder.error') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="EXCEPTION" priority="ERROR"/>
+					
+				
+</on-error-propagate>
+			</error-handler>
+		</try>
+		<json-logger:logger doc:name="after request" doc:id="921064b5-ce2a-470d-bd9b-5e0123c41b93" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.after.placeholder.request') ++ &quot;-&quot; ++ vars.internalID]" tracePoint="AFTER_REQUEST"/>
+	
+
+</sub-flow>
+	 
+	
+</mule>
