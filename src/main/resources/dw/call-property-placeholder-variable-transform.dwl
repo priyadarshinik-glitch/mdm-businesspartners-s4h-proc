@@ -1,4 +1,5 @@
 %dw 2.0
-output application/json
+output application/java
 ---
+
 ((payload[vars.CountryCode]) splitBy ("|"))[0]

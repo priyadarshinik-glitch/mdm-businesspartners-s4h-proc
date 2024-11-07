@@ -57,6 +57,17 @@ mdgbp:
   reconnectionAttempts: "3"
   maxConnections : "5"
   
+mdgbpsapecc:
+  host: "dev-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-dev/api/v1/customer"
+  retryAttempts: "3"
+  retryFrequency: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"
+  reconnectionFrequency : "30000"
+  reconnectionAttempts: "3"
+  maxConnections : "5"   
+  
 propertyPlaceHolder:
   host: "prod-de-c1.apis.roche.com"
   path: "prc-propertyplaceholder-svc/v1/properties/countryCodesBP"
@@ -65,6 +76,15 @@ propertyPlaceHolder:
   retryinterval: "30000"
   connectionTimeout: "30000"
   responseTimeout: "30000"
+  
+propertyPlaceHoldernavify:
+  host: "dev-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-dev/v1/properties/customer"
+  companyCodePath: "prc-propertyplaceholder-svc-dev/v1/properties/companyCodesBP"
+  maxretry: "3"
+  retryinterval: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"   
   
 cache:
   maxEntries: "100"
