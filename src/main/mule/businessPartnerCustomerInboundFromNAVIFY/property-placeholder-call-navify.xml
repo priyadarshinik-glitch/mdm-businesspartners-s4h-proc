@@ -15,11 +15,14 @@ http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/cu
 	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="98e67360-77ba-4301-ae7f-3e8b107f2f25" >
 		<http:request-connection host="${propertyPlaceHolder.host}" />
 	</http:request-config>
+	<http:request-config name="HTTP_Navify_Request_configuration1" doc:name="HTTP Request configuration" doc:id="d224a38a-c272-4825-8e9e-ff64316c70a0" >
+		<http:request-connection host="${propertyPlaceHoldernavify.host}" />
+	</http:request-config>
 	<sub-flow name="call-property-placeholder-subflow-navify" doc:id="445a363a-c939-44b1-b47e-c3f6040b0e99" doc:description="This flow retrieves the system name from property placeholder api">
-		<json-logger:logger doc:name="befoe request" doc:id="3945e892-bd38-4063-b107-bc8765e7d27c" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.before.placeholder.request') ++ &quot;-&quot; ++ vars.customerid]" tracePoint="BEFORE_REQUEST"/>
+		<json-logger:logger doc:name="befoe request" doc:id="3945e892-bd38-4063-b107-bc8765e7d27c" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.before.placeholder.request')]" tracePoint="BEFORE_REQUEST"/>
 		<try doc:name="try" doc:id="e5b2302e-d9ab-49df-830b-82b43a2a249f" >
 			<ee:cache doc:name="Cache properties" doc:id="75612b2f-660f-4fc0-9bca-df3b4850765a" cachingStrategy-ref="Caching_Strategy">
-				<http:request method="GET" doc:name="property-navify-request" doc:id="723462ea-433a-4b78-b07b-5d9027bbb5ba" config-ref="HTTP_Request_configuration" path="${propertyPlaceHolder.path}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]" responseTimeout="${propertyPlaceHolder.responseTimeout}">
+				<http:request method="GET" doc:name="property-navify-request" doc:id="723462ea-433a-4b78-b07b-5d9027bbb5ba" config-ref="HTTP_Navify_Request_configuration1" path="${propertyPlaceHoldernavify.path}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]" responseTimeout="${propertyPlaceHolder.responseTimeout}">
 					<reconnect count="${propertyPlaceHolder.maxretry}" frequency="${propertyPlaceHolder.retryinterval}" />
 					<http:headers ><![CDATA[#[output application/java
 ---
@@ -55,10 +58,13 @@ http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/cu
 				</ee:message>
 				<ee:variables >
 					<ee:set-variable variableName="propertyresponse" ><![CDATA[%dw 2.0
-output application/json
+output application/java
 ---
 payload]]></ee:set-variable>
-					<ee:set-variable resource="dw/call-property-placeholder-variable-transform.dwl" variableName="CompanyID" />
+					<ee:set-variable variableName="companyid" ><![CDATA[%dw 2.0
+output application/java
+---
+((payload[vars.countrycodeid]) splitBy ("|"))[0]]]></ee:set-variable>
 				</ee:variables>
 			</ee:transform>
 			<ee:transform doc:name="convert-to-json" doc:id="a334fd7e-eb35-4908-9670-6484f786090e" >
@@ -74,13 +80,13 @@ payload]]></ee:set-variable>
 			</ee:transform>
 			<error-handler >
 				<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="2d97c366-94bc-4bd4-a70f-040eddb99720" type="ANY">
-					<json-logger:logger doc:name="error log" doc:id="86511f86-fdc8-4015-8a7a-da0316d17acc" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.placeholder.error') ++ &quot;-&quot; ++ vars.customerid]" tracePoint="EXCEPTION" priority="ERROR"/>
+					<json-logger:logger doc:name="error log" doc:id="86511f86-fdc8-4015-8a7a-da0316d17acc" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.placeholder.error')]" tracePoint="EXCEPTION" priority="ERROR"/>
 					
 				
 </on-error-propagate>
 			</error-handler>
 		</try>
-		<json-logger:logger doc:name="after request" doc:id="921064b5-ce2a-470d-bd9b-5e0123c41b93" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.after.placeholder.request') ++ &quot;-&quot; ++ vars.customerid]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after request" doc:id="921064b5-ce2a-470d-bd9b-5e0123c41b93" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.after.placeholder.request')]" tracePoint="AFTER_REQUEST"/>
 	
 
 </sub-flow>

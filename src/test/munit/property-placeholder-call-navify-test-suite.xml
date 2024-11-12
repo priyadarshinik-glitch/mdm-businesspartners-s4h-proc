@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="property-placeholder-call-navify-test-suite.xml"/>
+	<munit:test description="Test" doc:description="this flow is used to  refer property-placeholder-call-test-suite-call-property-placeholder-subflowTest" doc:id="d3ca2b95-ab81-44a4-ba99-4ba69955b3db" name="property-placeholder-call-test-suite-call-property-placeholder-subflowTest-navify">
+		<munit:behavior>
+			<munit-tools:mock-when doc:id="1245766a-7a54-4b4d-a0c2-9094358b4847" doc:name="Mock req" processor="http:request">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute attributeName="method" whereValue="GET"/>
+					<munit-tools:with-attribute attributeName="doc:name" whereValue="property-navify-request"/>
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:payload mediaType="application/json" value="#[MunitTools::getResourceAsString('propertyResponse.json')]"/>
+					<munit-tools:error typeId="HTTP:CONNECTIVITY"/>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<try doc:id="074a7134-ab22-4de5-8f83-c2aaae5e3ccb" doc:name="try">
+				<flow-ref doc:id="13059308-6ab4-4570-9595-5c423d7cb6f4" doc:name="Flow-ref to call-property-placeholder-subflow-navify" name="call-property-placeholder-subflow-navify"/>
+				<error-handler>
+					<on-error-continue doc:id="d1a6490f-c396-4e1e-9997-f008b8e25fc3" doc:name="On Error Continue" enableNotifications="true" logException="true"/>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:id="8303e27d-1fb4-4587-af5b-ce48a785d539" doc:name="Assert payload" expression="#[output application/java --- write(payload, &quot;application/json&quot;) replace /[\s]/ with &quot;&quot;]" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('propertyResponse.json') replace /[\s]/ with &quot;&quot;)]"/>
+		</munit:validation>
+	</munit:test>
+<munit:test description="Test" doc:description="this flow is used to  refer property-placeholder-call-test-suite-call-property-placeholder-subflowTest" doc:id="96ddf4b6-0df2-4aab-988f-70d022784964" name="property-placeholder-test-suite-call-property-placeholder-subflowTest-navify">
+		<munit:behavior>
+			<munit-tools:mock-when doc:id="99f472bd-f6dc-4f33-bb8a-e1b6ec54b397" doc:name="Mock req" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-navify-request" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="723462ea-433a-4b78-b07b-5d9027bbb5ba" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:payload mediaType="application/json" value="#[MunitTools::getResourceAsString('propertyResponse.json')]"/>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<flow-ref doc:id="53d14970-61da-44b8-ad7a-22995b4a3842" doc:name="Flow-ref to call-property-placeholder-subflow-navify" name="call-property-placeholder-subflow-navify"/>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:id="aa25f74a-4266-437f-afe6-e5d18b2bf613" doc:name="Assert payload" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="property-placeholder-call-test-suite-call-property-placeholder-subflowTest-navify1" doc:id="d231bbc1-06b3-4ff0-95cc-425712b92d06" doc:description="this flow is used to  refer property-placeholder-call-test-suite-call-property-placeholder-subflowTest" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock req" doc:id="d8c8ba1c-ea21-422f-8ec9-4e673c3e17f2" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-navify-request" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponse.json')]" mediaType="application/json" />
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<try doc:name="try" doc:id="bba3602e-c40b-4cfd-8e44-5403edea531a" >
+				<flow-ref doc:name="Flow-ref to call-property-placeholder-subflow-navify" doc:id="86a3d4a1-f9a2-48b2-9229-59464262d308" name="call-property-placeholder-subflow-navify" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="3c6611bf-2a5e-4bb3-abcd-202fb30b96b6" />
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert payload" doc:id="db91972d-7e8f-4dc8-98bd-e51a58972fae" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' is="#[MunitTools::equalTo(MunitTools::getResourceAsString('notificationResponse1.json') replace /[\s]/ with &quot;&quot;)]" />
+		</munit:validation>
+	</munit:test>
+
+</mule>

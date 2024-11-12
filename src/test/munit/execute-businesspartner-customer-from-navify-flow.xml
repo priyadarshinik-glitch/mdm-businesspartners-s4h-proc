@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="   http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd   http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd   http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="execute-businesspartner-customer-from-navify-flow.xml"/>
+	
+	<munit:test description="Test" doc:description="MUnit test for Negative case for propertyPlace holder flow" doc:id="8077088b-f6da-4bac-a66b-b9120c86c5a1" name="businesspartnernavify">
+		<munit:behavior>
+			<munit-tools:mock-when doc:id="a35977d0-467d-4104-a77e-18d2d28820b7" doc:name="Mock placeholder call" processor="http:request">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute attributeName="method" whereValue="GET"/>
+					<munit-tools:with-attribute attributeName="doc:name" whereValue="property-navify-request"/>
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:payload mediaType="application/json" value="#[MunitTools::getResourceAsString('propertyResponse.json')]"/>
+					<munit-tools:error typeId="HTTP:CONNECTIVITY"/>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<try doc:id="f0c7ef96-16f0-4c06-89af-31a7c83e7384" doc:name="Try scope">
+				<flow-ref doc:id="ae4c617e-ec2b-4179-bc1d-e830233a21e6" doc:name="Flow-ref to get:\businessPartners\customer:application\json:api-config" name="get:\businessPartners\customer"/>
+				<error-handler>
+					<on-error-continue doc:id="5126b414-f38c-4273-997c-5888ab8f1675" doc:name="On Error Continue" enableNotifications="true" logException="true"/>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:id="900d63c7-d391-4fd0-accf-2cb9c2ad17af" doc:name="Assert message" expression="#[output application/java --- write(payload, &quot;application/json&quot;) replace /[\s]/ with &quot;&quot;]" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('errorResponse.json') replace /[\s]/ with &quot;&quot;)]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test description="Test" doc:description="MUnit test for Negative case for propertyPlace holder flow" doc:id="8077088b-f6da-4bac-a66b-b9120c86c5a1" name="businesspartnernavifyflow1">
+		<munit:behavior>
+			<munit-tools:mock-when doc:id="a35977d0-467d-4104-a77e-18d2d28820b7" doc:name="Mock placeholder call" processor="http:request">
+				<munit-tools:with-attributes>
+					<munit-tools:with-attribute attributeName="method" whereValue="GET"/>
+					<munit-tools:with-attribute attributeName="doc:name" whereValue="property-navify-request"/>
+				</munit-tools:with-attributes>
+				<munit-tools:then-return>
+					<munit-tools:payload mediaType="application/json" value="#[MunitTools::getResourceAsString('propertyResponse.json')]"/>
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution>
+			<flow-ref doc:id="ae4c617e-ec2b-4179-bc1d-e830233a21e6" doc:name="Flow-ref to get:\businessPartners\customer:application\json:api-config" name="get:\businessPartners\customer" />
+		</munit:execution>
+		<munit:validation>
+			<munit-tools:assert-that doc:id="900d63c7-d391-4fd0-accf-2cb9c2ad17af" doc:name="Assert message" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="businesspartnernavify1" doc:id="ea4f5796-b37b-4d57-a460-887f6a6120a5" doc:description="MUnit test for Negative case for propertyPlace holder flow" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock placeholder call" doc:id="b3c84662-bfbb-4c5a-aae9-3f804aa4a179" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-navify-request" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponse.json')]" mediaType="application/json" />
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<try doc:name="Try scope" doc:id="448d02ce-aa13-4a7c-8de5-a47eac8ae5ef" >
+				<flow-ref doc:name="Flow-ref to get:\businessPartners\customer:application\json:api-config" doc:id="a02396e1-0752-44fa-8314-0ebcc837ee4b" name="get:\businessPartners\customer" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="cd4c7793-6253-4a16-b903-3c40970e6b2a" />
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert message" doc:id="caf6e1b2-a9b5-4528-ad7e-209d38656cd0" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' is="#[MunitTools::equalTo(MunitTools::getResourceAsString('notificationResponse1.json') replace /[\s]/ with &quot;&quot;)]" />
+		</munit:validation>
+	</munit:test>
+
+</mule>

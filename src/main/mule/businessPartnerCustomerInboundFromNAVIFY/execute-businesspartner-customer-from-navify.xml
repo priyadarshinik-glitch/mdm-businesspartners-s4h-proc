@@ -15,17 +15,23 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 			<ee:message >
 			</ee:message>
 			<ee:variables >
-				<ee:set-variable resource="dw/set-countryCode.dwl" variableName="countrycode" />
 				<ee:set-variable variableName="customerid" ><![CDATA[%dw 2.0
 output application/java
 ---
 attributes.queryParams.CUSTOMER_ID]]></ee:set-variable>
+				<ee:set-variable variableName="countrycodeid" ><![CDATA[%dw 2.0
+output application/java
+---
+attributes.queryParams.COUNTRY_CODE
+
+
+]]></ee:set-variable>
 			</ee:variables>
 		</ee:transform>
 		<try doc:name="try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
 			<flow-ref doc:name="call-property-placeholder-subflow-navify" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow-navify" />
 			<choice doc:name="Choice" doc:id="aebbc430-eff9-486d-a63e-c7b9a9d9389f" >
-				<when expression="#[vars.countrycode == 'S4Hana']">
+				<when expression="#[vars.countrycodeid == 'S4Hana']">
 					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-s4h" doc:id="73456708-0f3c-4182-b15a-ba481043e1c7" name="call-businesspartners-system-api-navify-s4h"/>
 					<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b" >
@@ -90,7 +96,7 @@ output application/json
 		<json-logger:logger doc:name="before request info" doc:id="39386089-4b87-4dda-80f7-466144480bba" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.before.request')]" tracePoint="BEFORE_REQUEST"/>
 		<json-logger:logger doc:name="before request debug" doc:id="fc402ed7-227d-4f28-9538-737a68f1edce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.before.request')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
 		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="1367ed83-6008-4c44-bb88-02616e2180d8" millisBetweenRetries="${mdgbp.retryFrequency}">
-				<http:request method="GET" doc:name="call businesspartners system api" doc:id="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" config-ref="HTTP_MDGBP_Request_configuration" path="${mdgbp.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
+				<http:request method="GET" doc:name="call businesspartners system api s4h" doc:id="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" config-ref="HTTP_MDGBP_Request_configuration" path="${mdgbp.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
 				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
 				<http:headers ><![CDATA[#[output application/java
 ---
@@ -112,7 +118,8 @@ output application/json
 				<http:query-params ><![CDATA[#[output application/java
 ---
 {
-	BP_NUMBER : vars.customerid
+	"customerNumber" : vars.customerid,
+	"countryCode" : vars.countrycode
 }]]]></http:query-params>
 		
 </http:request>
@@ -124,7 +131,7 @@ output application/json
 		<json-logger:logger doc:name="before request info" doc:id="bd85350f-d652-470b-a1eb-03e2c5f087f3" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST"/>
 		<json-logger:logger doc:name="before request debug" doc:id="a3fb1379-70d1-4959-9222-a81528bbe16b" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
 		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="ee80228a-5fa3-4fa4-a4e2-55b40b1ae868" millisBetweenRetries="${mdgbp.retryFrequency}">
-				<http:request method="GET" doc:name="call businesspartners system api" doc:id="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" config-ref="HTTP_MDGBP_SAP_ECC_Request_configuration" path="${mdgbpsapecc.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
+				<http:request method="GET" doc:name="call businesspartners system api sap ecc" doc:id="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" config-ref="HTTP_MDGBP_SAP_ECC_Request_configuration" path="${mdgbpsapecc.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
 				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
 				<http:headers ><![CDATA[#[output application/java
 ---

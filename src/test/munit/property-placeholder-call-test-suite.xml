@@ -39,6 +39,40 @@
 			<munit-tools:assert-that doc:name="Assert payload" doc:id="8303e27d-1fb4-4587-af5b-ce48a785d539" is="#[MunitTools::notNullValue()]" expression='#[payload]'/>
 		</munit:validation>
 	</munit:test>
+	<munit:test name="property-placeholder-call-test-suite-call-property-placeholder-subflow-success" doc:id="f30d8fcc-45fa-4bb5-b210-e8c7ac8700ae" doc:description="this flow is used to  refer property-placeholder-call-test-suite-call-property-placeholder-subflowTest" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock req" doc:id="39578b5c-a4e9-4407-a498-3805acc8cf81" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-request" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponse.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="96f22357-505d-4826-9515-db1ff92c2694" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="company-code-request" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('companyCodeResponse.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set payload" doc:id="f1f021c1-23bd-4031-8777-abb67c0e480a">
+					<munit:payload value="#[MunitTools::getResourceAsString('fmiRequestPayload.json')]" mediaType="application/json" />
+					<munit:variables>
+						<munit:variable key="internalID" value="123" />
+					</munit:variables>
+				</munit:set-event>
+			<flow-ref doc:name="Flow-ref to call-property-placeholder-subflow" doc:id="f93ea344-dec8-4b81-ac02-e7673da2a6ce" name="call-property-placeholder-subflow" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert payload" doc:id="4aedc32f-5c95-49ae-b35b-8f03b3ce0bff" is="#[MunitTools::notNullValue()]" expression='#[payload]' />
+		</munit:validation>
+	</munit:test>
 
 
 </mule>
