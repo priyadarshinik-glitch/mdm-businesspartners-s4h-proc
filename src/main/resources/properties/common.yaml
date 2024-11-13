@@ -50,6 +50,7 @@ logger:
     error: "Error occured "
     countrycoder-in-S4H: "Countrycode received in S4H"
     country-in-SAPECC: "Countrycode received in SAPECC"
+    
 headers:
   allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
   allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"    
