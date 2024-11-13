@@ -49,6 +49,7 @@ errors:
 mdgbp:
   host: "stage-eur-rcn5.apis.roche.com"
   path: "/v1/businessPartners"
+  navify.path: "/v1/businessPartner"
   port: "37537"
   retryAttempts: "3"
   retryFrequency: "30000"
@@ -59,8 +60,8 @@ mdgbp:
   maxConnections : "5"
   
 mdgbpsapecc:
-  host: "dev-de-c1.apis.roche.com"
-  path: "dia-com-customer-proc-dev/api/v1/customer"
+  host: "stage-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-stage/api/v1/customer"
   retryAttempts: "3"
   retryFrequency: "30000"
   connectionTimeout: "30000"
@@ -79,9 +80,8 @@ propertyPlaceHolder:
   responseTimeout: "30000"
   
 propertyPlaceHoldernavify:
-  host: "dev-de-c1.apis.roche.com"
-  path: "dia-com-customer-proc-dev/v1/properties/customer"
-  companyCodePath: "prc-propertyplaceholder-svc-dev/v1/properties/companyCodesBP"
+  host: "stage-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-stage/v1/properties/diaCountryCodesBP"
   maxretry: "3"
   retryinterval: "30000"
   connectionTimeout: "30000"

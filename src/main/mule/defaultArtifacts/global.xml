@@ -135,7 +135,13 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		
 	</ee:object-store-caching-strategy>
 	<validation:config name="Validation_Config" doc:name="Validation Config" doc:id="90d9c623-f915-4caf-a96b-e1113fa272eb" />
-	
+	<http:request-config name="HTTP_MDGBP_SAP_ECC_Request_configuration" doc:name="HTTP Request configuration" doc:id="9367c7f4-7e57-4f38-8be5-1e0e0070a1c3" >
+		<http:request-connection host="${mdgbpsapecc.host}" protocol="HTTPS" tlsContext="tls-client-ssl-config">
+			<http:authentication >
+				<http:basic-authentication username="${secure::clientApp.clientId}" password="${secure::clientApp.clientSecret}" />
+			</http:authentication>
+		</http:request-connection>
+	</http:request-config>
 	
 
 </mule>

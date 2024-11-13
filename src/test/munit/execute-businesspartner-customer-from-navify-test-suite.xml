@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="execute-businesspartner-customer-from-navify-test-suite.xml" />
+	<munit:test name="execute-businesspartner-customer-from-navify-test-suite-execute-businesspartner-customer-from-navify-flowTest" doc:id="7baf5caa-2740-4ca6-94f0-034bc550d4e0" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="085c45d5-341d-4c33-951b-3dfca2ca7272" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-navify-request" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="723462ea-433a-4b78-b07b-5d9027bbb5ba" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="property-placeholder-Request-configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponseNavify.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="0a3121eb-79fe-4483-90d8-36fa89f2a904" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api s4h" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="6bd32833-0044-43e7-b683-0d1b3c7b463f" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api sap ecc" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_SAP_ECC_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="fb741c14-fcdb-4f2b-b9f9-7be8d1c5eff6" >
+				<munit:attributes value='#[{&#10;"queryParams":&#10;{&#10;"CUSTOMER_ID": "7778907",&#10;"COUNTRY_CODE": "CH"&#10;}&#10;}]' />
+				<munit:variables >
+					<munit:variable key="customerid" value="123456" />
+					<munit:variable key="countrycodeid" value="CH" />
+					<munit:variable key="sapinstance" value="S4Hana" />
+				</munit:variables>
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to execute-businesspartner-customer-from-navify-flow" doc:id="c8dc6acb-99de-426b-b5bd-99704865ce60" name="execute-businesspartner-customer-from-navify-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="5fbd41eb-745d-45a2-8888-8cd9864e0b0c" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="execute-businesspartner-customer-from-navify-test-suite-execute-businesspartner-customer-from-navify-flowTest1" doc:id="5da08870-2844-4887-9383-fbc054cd2bd4" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="1eddf96a-d1db-4b6f-975f-f13ed8fd5c23" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="property-navify-request" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="723462ea-433a-4b78-b07b-5d9027bbb5ba" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="property-placeholder-Request-configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('propertyResponseNavify.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="70031c27-58e2-46eb-a788-8b46d2082452" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api s4h" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="cefa7eeb-bdf6-4071-b462-472255afcfb8" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api sap ecc" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_SAP_ECC_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="6e6ac2f0-4ef1-42b4-a2c6-cda3bf535617" >
+				<munit:attributes value='#[{&#10;"queryParams":&#10;{&#10;"CUSTOMER_ID": "7778907",&#10;"COUNTRY_CODE": "CH"&#10;}&#10;}]' />
+				<munit:variables >
+					<munit:variable key="customerid" value="123456" />
+					<munit:variable key="countrycodeid" value="CH" />
+					<munit:variable key="sapinstance" value="S4Hana" />
+				</munit:variables>
+			
+</munit:set-event>
+			<flow-ref doc:name="Flow-ref to execute-businesspartner-customer-from-navify-flow" doc:id="8802fe29-b403-4d92-a66c-80dbb81eb449" name="execute-businesspartner-customer-from-navify-flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="fd9c5392-a16d-4c96-b131-217d3dd8515d" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="execute-businesspartner-customer-from-navify-test-suite-call-businesspartners-system-api-navify-sap-eccTest" doc:id="44f464af-a2b2-4ee6-a909-50b176c2236c" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="c4b85b66-64fc-43c7-8891-5d57248fa2f4" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api sap ecc" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="HTTP_MDGBP_SAP_ECC_Request_configuration" attributeName="config-ref" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to call-businesspartners-system-api-navify-sap-ecc" doc:id="d546350f-0cd0-4acc-999d-4cf1550f475e" name="call-businesspartners-system-api-navify-sap-ecc"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="1c6ccb70-0a16-4d8a-917e-59ec0b921be6" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

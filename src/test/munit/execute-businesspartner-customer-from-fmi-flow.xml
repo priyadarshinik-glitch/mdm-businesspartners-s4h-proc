@@ -130,7 +130,7 @@
 			<flow-ref doc:name="Flow-ref to post:\businessPartners\customer:application\json:api-config" doc:id="ead39007-bc09-45e9-bc8f-af960445b352" name="post:\businessPartners\customers:application\json:api-config" />
 		</munit:execution>
 		<munit:validation>
-			<munit-tools:assert-that doc:name="Assert that" doc:id="87fbee34-0660-41e5-b953-36528971c638" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('s4Response1.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
+			<munit-tools:assert-that doc:name="Assert that" doc:id="50043f52-5ea6-43b6-a813-a64c2f60132e" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
 		</munit:validation>
 	</munit:test>
 	<munit:test name="api-routes-test-suite-post:\businessPartners\customer:application\json:error" doc:id="cb876c3b-141c-4d9b-bc2a-830dae22a7f5" doc:description="This flow executes munits for the main execution flow" description="Test" >

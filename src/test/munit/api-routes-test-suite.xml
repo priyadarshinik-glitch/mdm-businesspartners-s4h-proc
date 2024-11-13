@@ -170,5 +170,21 @@
 				expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
 		</munit:validation>
 	</munit:test>
+	<munit:test name="api-routes-test-suite-get:\businessPartners\customerTest" doc:id="fec73132-6fec-420f-8798-4a534dd9bcd9" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="dc643703-0796-4ca3-b2e1-ae54331e7367" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="execute-businesspartner-customer-from-navify-flow" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="36f00c24-5c63-44d4-a8a7-590a13809d52" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to get:\businessPartners\customer" doc:id="e6c5143d-6d05-4268-951d-962f4ff79244" name="get:\businessPartners\customer"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="80eedc58-d248-4df4-a9a3-9e08db2bd854" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
 	
 </mule>
