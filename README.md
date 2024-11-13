@@ -175,6 +175,7 @@ To get the API working with API Manager, take the actions below.
 - Postman Test API collection is available at `src/test/resources/test-postman-collection.json`
 - Unit test cases available in HP/ALM
 
+
 *Application template generated using the Pharma Cloudhub/RTF combined Archetype v3.1.1.*
 
 [settings]: <https://stash.intranet.roche.com/stash/projects/RPEIP/repos/pharma-maven/browse/settings.xml>

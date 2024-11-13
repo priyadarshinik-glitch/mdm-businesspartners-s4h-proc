@@ -48,6 +48,7 @@ errors:
 mdgbp:
   host: "test-eur-rcn5.apis.roche.com"
   path: "/v1/businessPartners"
+  navify.path: "/v1/businessPartner"
   port: "37537"
   retryAttempts: "3"
   retryFrequency: "30000"
@@ -57,6 +58,17 @@ mdgbp:
   reconnectionAttempts: "3"
   maxConnections : "5"
   
+mdgbpsapecc:
+  host: "test-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-test/api/v1/customer"
+  retryAttempts: "3"
+  retryFrequency: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"
+  reconnectionFrequency : "30000"
+  reconnectionAttempts: "3"
+  maxConnections : "5"   
+  
 propertyPlaceHolder:
   host: "test-de-c1.apis.roche.com"
   path: "prc-propertyplaceholder-svc-test/v1/properties/countryCodesBP"
@@ -65,6 +77,14 @@ propertyPlaceHolder:
   retryinterval: "30000"
   connectionTimeout: "30000"
   responseTimeout: "30000"
+  
+propertyPlaceHoldernavify:
+  host: "test-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-test/v1/properties/diaCountryCodesBP"
+  maxretry: "3"
+  retryinterval: "30000"
+  connectionTimeout: "30000"
+  responseTimeout: "30000"   
   
 cache:
   maxEntries: "100"

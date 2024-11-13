@@ -32,6 +32,25 @@ logger:
     placeholder.cache: "Caching placeholder response "
     placeholder.error: "Error occured while calling placeholder api "
     
+  businesspartner.navify:
+    start: "Received request from NAVIFY "
+    end: "Request completed "
+    before.transform: "Before transforming payload "
+    after.transform: "After transforming payload "
+    s4h.before.request: "Before calling system api "
+    s4h.after.request: "After calling system api "
+    sap-ecc.before.request: "Before calling system api "
+    sap-ecc.after.request: "After calling system api "
+    before.placeholder.request: "Before calling placeholder api "
+    after.placeholder.request: "After calling placeholder api "
+    placeholder.cache: "Caching placeholder response "
+    placeholder.error: "Error occured while calling placeholder api "
+
+    execution.error: "Error while executing the request "
+    error: "Error occured "
+    countrycoder-in-S4H: "Countrycode received in S4H"
+    country-in-SAPECC: "Countrycode received in SAPECC"
+    
 headers:
   allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
   allowedExtendedHeadersList: "User-Agent,Connection,Host,Content-Type,Content-Length"    

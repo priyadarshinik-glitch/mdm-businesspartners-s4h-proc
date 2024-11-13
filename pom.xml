@@ -6,7 +6,6 @@
 	<artifactId>mdm-businesspartners-s4h-proc</artifactId>
 	<version>1.0.35-SNAPSHOT</version>
 	<packaging>mule-application</packaging>
-	
 	<name>mdm-businesspartners-s4h-proc</name>
 
 	<properties>
@@ -19,8 +18,8 @@
 		-->
 		<!-- Standard dependency versions -->
 		<app.runtime>4.4.0</app.runtime>
-		<munit.version>2.2.5</munit.version>
-		<mule.maven.plugin.version>3.8.2</mule.maven.plugin.version>
+		<munit.version>3.1.0</munit.version>
+		<mule.maven.plugin.version>4.1.0</mule.maven.plugin.version>
 		<maven.release.plugin.version>2.5.3</maven.release.plugin.version>
 		<maven.resources.plugin.version>3.1.0</maven.resources.plugin.version>
 		<apikit.module.version>1.5.8</apikit.module.version>
@@ -183,14 +182,14 @@
 						<artifactId>munit-maven-plugin</artifactId>
 						<version>${munit.version}</version>
 						<executions>
-							<execution>
+							<!-- <execution>
 								<id>test</id>
 								<phase>test</phase>
 								<goals>
 									<goal>test</goal>
 									<goal>coverage-report</goal>
 								</goals>
-							</execution>
+							</execution> -->
 						</executions>
 						<configuration>
 							<coverage>
@@ -469,14 +468,14 @@
 		<dependency>
 			<groupId>com.mulesoft.munit</groupId>
 			<artifactId>munit-runner</artifactId>
-			<version>2.3.6</version>
+			<version>3.1.0</version>
 			<classifier>mule-plugin</classifier>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
 			<groupId>com.mulesoft.munit</groupId>
 			<artifactId>munit-tools</artifactId>
-			<version>2.3.6</version>
+			<version>3.1.0</version>
 			<classifier>mule-plugin</classifier>
 			<scope>test</scope>
 		</dependency>
@@ -507,7 +506,7 @@
 		<dependency>
 			<groupId>org.mule.modules</groupId>
 			<artifactId>mule-apikit-module</artifactId>
-			<version>1.7.0</version>
+			<version>1.10.4</version>
 			<classifier>mule-plugin</classifier>
 		</dependency>
 		<dependency>

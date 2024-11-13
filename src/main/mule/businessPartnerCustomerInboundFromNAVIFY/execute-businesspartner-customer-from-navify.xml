@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	
+	<flow name="execute-businesspartner-customer-from-navify-flow" doc:id="0b656ba8-9f98-4671-99c4-be431e52a88b" doc:description="This flow routes the payload to transformation and sytem call flow">
+		<ee:transform doc:name="set-CountryCode" doc:id="ffe8be7e-4fac-46fa-b088-5a34c243b3f1" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="customerid" ><![CDATA[%dw 2.0
+output application/java
+---
+attributes.queryParams.CUSTOMER_ID]]></ee:set-variable>
+				<ee:set-variable variableName="countrycodeid" ><![CDATA[%dw 2.0
+output application/java
+---
+attributes.queryParams.COUNTRY_CODE
+
+
+]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<try doc:name="try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
+			<flow-ref doc:name="call-property-placeholder-subflow-navify" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow-navify" />
+			<choice doc:name="Choice" doc:id="aebbc430-eff9-486d-a63e-c7b9a9d9389f" >
+				<when expression="#[vars.sapinstance == 'S4Hana']">
+					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
+					<flow-ref doc:name="call-businesspartners-system-api-navify-s4h" doc:id="73456708-0f3c-4182-b15a-ba481043e1c7" name="call-businesspartners-system-api-navify-s4h"/>
+					<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b" >
+						<ee:message >
+							<ee:set-payload resource="dw/NavifyS4Response.dwl" />
+						</ee:message>
+					</ee:transform>
+				</when>
+				<otherwise >
+					<json-logger:logger doc:name="countrycode-for-sapecc" doc:id="0b2f260d-b058-401c-9e9d-ad31cd51a4f2" message="#[Mule::p('logger.businesspartner.navify.country-in-SAPECC')]" config-ref="JsonLoggerConfig"/>
+					<flow-ref doc:name="call-businesspartners-system-api-navify-sap-ecc" doc:id="ebeca3e0-1726-4bd2-b853-c8b28cf3b3cc" name="call-businesspartners-system-api-navify-sap-ecc"/>
+					<ee:transform doc:name="Transform Message" doc:id="7cc97f38-9266-4d80-8a3d-16d522f481d2" >
+						<ee:message >
+							<ee:set-payload resource="dw/NavifyECCResponse.dwl" />
+						</ee:message>
+					</ee:transform>
+				</otherwise>
+			</choice>
+			<ee:transform doc:name="set-response" doc:id="7100fd0b-0adc-4b7e-8ff5-6016cfdbedf4" >
+				<ee:message >
+					<ee:set-payload resource="dw/NavifyFinalResponse.dwl" />
+				</ee:message>
+			</ee:transform>
+			<error-handler >
+				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="9da8d2f0-52a9-44bc-86f3-7a707036d1ad" >
+					<json-logger:logger doc:name="log error " doc:id="3734b7bb-99d8-4b47-9c22-7a438bb13fce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.execution.error')]" tracePoint="EXCEPTION" priority="ERROR" />
+					<ee:transform doc:name="error response" doc:id="0c4f14a6-0e4d-4c88-938a-dc71aa7e0527">
+					<ee:message>
+							<ee:set-payload resource="dw/NavifyToS4ErrorResponse.dwl" />
+					</ee:message>
+				</ee:transform>
+					<async doc:name="async call" doc:id="97199ea6-e9c3-4e25-b65b-e26bfaa53e18" >
+						<flow-ref doc:name="send-email-notification" doc:id="bc73dc55-da9b-4dfc-8247-ba6c7230d419" name="set-parameters-send-notification" />
+					</async>
+				</on-error-continue>
+			</error-handler>
+		</try>
+	</flow>
+	<sub-flow name="call-businesspartners-system-api-navify-s4h" doc:id="17e259fd-9245-4d4c-9453-c22c2c1c8b31" doc:description="This flow sneds the request to system api">
+		<json-logger:logger doc:name="before request info" doc:id="39386089-4b87-4dda-80f7-466144480bba" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.before.request')]" tracePoint="BEFORE_REQUEST"/>
+		<json-logger:logger doc:name="before request debug" doc:id="fc402ed7-227d-4f28-9538-737a68f1edce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.before.request')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
+		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="1367ed83-6008-4c44-bb88-02616e2180d8" millisBetweenRetries="${mdgbp.retryFrequency}">
+				<http:request method="GET" doc:name="call businesspartners system api s4h" doc:id="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" config-ref="HTTP_MDGBP_Request_configuration" path="${mdgbp.navify.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
+				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
+				<http:headers ><![CDATA[#[output application/java
+---
+{
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default "",
+	"RLang": vars.rocheCustomHeaders.RLang default "",
+	"RRegion": vars.rocheCustomHeaders.RRegion default "",
+	"RDCType": vars.rocheCustomHeaders.RDCType default "",
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default ""	
+}]]]></http:headers>
+				<http:query-params ><![CDATA[#[output application/java
+---
+{
+	"BP_NUMBER" : vars.customerid
+}]]]></http:query-params>
+		
+</http:request>
+			</until-successful>
+		<json-logger:logger doc:name="after request info" doc:id="115b0fc6-571a-4e9c-a0c1-4485a1b2474e" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.after.request')]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after request debug" doc:id="00cb551d-d6a0-442c-8eb3-5c0d67b08a74" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.after.request')]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+	</sub-flow>
+	<sub-flow name="call-businesspartners-system-api-navify-sap-ecc" doc:id="cc995a2c-1d13-4164-a9a4-b4cb6d7dbf14" doc:description="This flow sneds the request to system api">
+		<json-logger:logger doc:name="before request info" doc:id="bd85350f-d652-470b-a1eb-03e2c5f087f3" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST"/>
+		<json-logger:logger doc:name="before request debug" doc:id="a3fb1379-70d1-4959-9222-a81528bbe16b" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
+		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="ee80228a-5fa3-4fa4-a4e2-55b40b1ae868" millisBetweenRetries="${mdgbp.retryFrequency}">
+				<http:request method="GET" doc:name="call businesspartners system api sap ecc" doc:id="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" config-ref="HTTP_MDGBP_SAP_ECC_Request_configuration" path="${mdgbpsapecc.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
+				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
+				<http:headers ><![CDATA[#[output application/java
+---
+{
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default "",
+	"RLang": vars.rocheCustomHeaders.RLang default "",
+	"RRegion": vars.rocheCustomHeaders.RRegion default "",
+	"RDCType": vars.rocheCustomHeaders.RDCType default "",
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default ""	
+}]]]></http:headers>
+				<http:query-params ><![CDATA[#[output application/java
+---
+{
+	"customerNumber" : vars.customerid,
+	"countryCode" : vars.countrycodeid
+}]]]></http:query-params>
+		
+
+</http:request>
+			</until-successful>
+		<json-logger:logger doc:name="after request info" doc:id="1a8ec769-75c6-4a9f-99e7-7b7c53012cef" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.after.request')]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after request debug" doc:id="f2e0cfd1-255f-430f-80a5-6ec420106a8d" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.after.request')]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+	</sub-flow>
+</mule>

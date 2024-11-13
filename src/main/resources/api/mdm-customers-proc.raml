@@ -2,6 +2,11 @@
 baseUri: https://prod-de-c1.apis.roche.com/mdm-businesspartners-s4h-proc/v1/
 title: MD Customers API
 version: 2.13
+
+resourceTypes:
+  resourceType:
+    get: {}
+    displayName: Get Business Partner details from Customer number
 protocols: [ HTTPS ]
 mediaType: application/json
 documentation: 
@@ -64,4 +69,18 @@ securedBy: [ SecuritySchemes.clientIdEnforcement ]
         recordExample: !include examples/businessPartners/customer/post/bpCustomerRequest.raml
         outputExample_201: !include examples/responses/success_201.raml
     post:
+
+  /customer:
+    get:
+      queryParameters:
+        CUSTOMER_ID:
+          type: string
+          required: true
+        COUNTRY_CODE:
+          type: string
+          required: true
+      responses:
+        200:
+          body:
+            example: !include examples/businessPartners/customer/get/businessPartnerCustomer.raml
 
