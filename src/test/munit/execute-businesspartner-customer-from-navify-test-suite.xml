@@ -117,6 +117,65 @@
 			<munit-tools:assert-that doc:name="Assert that" doc:id="1c6ccb70-0a16-4d8a-917e-59ec0b921be6" is="#[MunitTools::notNullValue()]" expression="#[payload]"/>
 		</munit:validation>
 	</munit:test>
+	<munit:test name="execute-businesspartner-customer-from-navify-test-suite-call-businesspartners-system-api-navify-s4hTest" doc:id="1df5c800-14f4-46ee-beac-867147b16408" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="62760541-5b5e-471f-a7c7-b9f67cd4647e" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api s4h" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to call-businesspartners-system-api-navify-s4h" doc:id="3ee343d9-3733-471d-9f99-fcdd53b1241d" name="call-businesspartners-system-api-navify-s4h"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="fd0fe2e8-aa9b-4faa-83d7-6eefce501c7b" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="execute-businesspartner-customer-from-navify-test-suite-execute-businesspartner-customer-from-navify-flowTest2" doc:id="534f4d62-b0e9-4131-8f84-a523e6708865" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="379b7a2f-6221-4949-a8cd-ca98cf7f794d" processor="flow-ref">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="call-property-placeholder-subflow-navify" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="f637093c-a221-4898-96d7-a505bac0092f" attributeName="doc:id" />
+					<munit-tools:with-attribute whereValue="call-property-placeholder-subflow-navify" attributeName="name" />
+				</munit-tools:with-attributes>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="31a841b4-9f86-4b41-948f-c6e80633a42c" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api s4h" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="d2d097bb-9177-4cb9-a4d9-c04f703ac4ab" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+			<munit-tools:mock-when doc:name="Mock when" doc:id="edf30944-3238-441f-874f-458ce479b7b9" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="GET" attributeName="method" />
+					<munit-tools:with-attribute whereValue="call businesspartners system api sap ecc" attributeName="doc:name" />
+					<munit-tools:with-attribute whereValue="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<try doc:name="Try" doc:id="f3ce3b5c-f7bb-488a-a614-1ab502340c58" >
+				<flow-ref doc:name="Flow-ref to execute-businesspartner-customer-from-navify-flow" doc:id="46f4b1e8-6aa2-453b-8275-d2db903a0062" name="execute-businesspartner-customer-from-navify-flow" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="c1a4d505-346c-4371-8753-0e804b42bb2e" />
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="059b43e3-a7c6-489f-aa96-7d3e915c5e81" expression="#[payload]" is="#[MunitTools::notNullValue()]"/>
+		</munit:validation>
+	</munit:test>
 
 
 </mule>
