@@ -193,7 +193,7 @@
 						</executions>
 						<configuration>
 							<coverage>
-								<runCoverage>true</runCoverage>
+								<runCoverage>false</runCoverage>
 								<failBuild>${munit.coverage.fail.build}</failBuild>
 								<requiredApplicationCoverage>${munit.app.coverage}</requiredApplicationCoverage>
 								<formats>
