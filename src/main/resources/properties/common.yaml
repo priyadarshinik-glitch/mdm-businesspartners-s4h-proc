@@ -33,7 +33,7 @@ logger:
     placeholder.error: "Error occured while calling placeholder api "
     
   businesspartner.navify:
-    start: "Received request from NAVIFY: "
+    start: "Received request from NAVIFY "
     end: "Request completed "
     before.transform: "Before transforming payload "
     after.transform: "After transforming payload "
