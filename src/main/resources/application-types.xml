@@ -3,4 +3,5 @@
   <types:catalog/>
   <types:enrichment select="#1b8dd148-4e58-4793-b42e-b9aff95008da"/>
   <types:enrichment select="#a89c6aad-e84d-4e81-ae88-eaddd6e67045"/>
+  <types:enrichment select="#a074531e-c2ca-4893-adee-2c8f0644149a"/>
 </types:mule>

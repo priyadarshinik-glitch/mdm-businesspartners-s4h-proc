@@ -27,7 +27,26 @@ attributes.queryParams.COUNTRY_CODE
 			</ee:variables>
 		</ee:transform>
 		<try doc:name="try" doc:id="d9dfbffe-9eb0-4e01-91f2-04110b96d29d" >
-			<flow-ref doc:name="call-property-placeholder-subflow-navify" doc:id="f637093c-a221-4898-96d7-a505bac0092f" name="call-property-placeholder-subflow-navify" />
+			<ee:transform doc:name="Transform Message" doc:id="a074531e-c2ca-4893-adee-2c8f0644149a">
+						<ee:message>
+					<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+readUrl("classpath://diaCountryCodesBP.json",'application/json')]]></ee:set-payload>
+						</ee:message>
+				<ee:variables >
+				</ee:variables>
+					</ee:transform>
+			<ee:transform doc:name="Transform Message" doc:id="bf68869c-11b6-4c07-9abc-a35d2c074002" >
+				<ee:message >
+				</ee:message>
+				<ee:variables >
+					<ee:set-variable variableName="sapinstance" ><![CDATA[%dw 2.0
+output application/java
+---
+((payload[vars.countrycodeid]) splitBy ("|"))[1]]]></ee:set-variable>
+				</ee:variables>
+			</ee:transform>
 			<choice doc:name="Choice" doc:id="aebbc430-eff9-486d-a63e-c7b9a9d9389f" >
 				<when expression="#[vars.sapinstance == 'S4Hana']">
 					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
