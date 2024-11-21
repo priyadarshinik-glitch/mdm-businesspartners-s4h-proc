@@ -119,7 +119,7 @@ output application/java
 </http:request>
 			</until-successful>
 		<json-logger:logger doc:name="after request info" doc:id="115b0fc6-571a-4e9c-a0c1-4485a1b2474e" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.after.request')]" tracePoint="AFTER_REQUEST"/>
-		<json-logger:logger doc:name="after request debug" doc:id="00cb551d-d6a0-442c-8eb3-5c0d67b08a74" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.after.request')]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+		<json-logger:logger doc:name="after request debug" doc:id="00cb551d-d6a0-442c-8eb3-5c0d67b08a74" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.s4h.after.request') ++ write(payload,&quot;application/json&quot;) default &quot;&quot;]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
 	</sub-flow>
 	<sub-flow name="call-businesspartners-system-api-navify-sap-ecc" doc:id="cc995a2c-1d13-4164-a9a4-b4cb6d7dbf14" doc:description="This flow sneds the request to system api">
 		<json-logger:logger doc:name="before request info" doc:id="bd85350f-d652-470b-a1eb-03e2c5f087f3" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST"/>
@@ -155,6 +155,6 @@ output application/java
 </http:request>
 			</until-successful>
 		<json-logger:logger doc:name="after request info" doc:id="1a8ec769-75c6-4a9f-99e7-7b7c53012cef" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.after.request')]" tracePoint="AFTER_REQUEST"/>
-		<json-logger:logger doc:name="after request debug" doc:id="f2e0cfd1-255f-430f-80a5-6ec420106a8d" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.after.request')]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+		<json-logger:logger doc:name="after request debug" doc:id="f2e0cfd1-255f-430f-80a5-6ec420106a8d" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.after.request') ++ write(payload,&quot;application/json&quot;) default &quot;&quot;]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
 	</sub-flow>
 </mule>
