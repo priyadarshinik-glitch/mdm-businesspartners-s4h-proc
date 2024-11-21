@@ -60,8 +60,8 @@ mdgbp:
   maxConnections : "5"
   
 mdgbpsapecc:
-  host: "stage-de-c1.apis.roche.com"
-  path: "dia-com-customer-proc-stage/api/v1/customer"
+  host: "test-de-c1.apis.roche.com"
+  path: "dia-com-customer-proc-test/api/v1/customer"
   retryAttempts: "3"
   retryFrequency: "30000"
   connectionTimeout: "30000"
