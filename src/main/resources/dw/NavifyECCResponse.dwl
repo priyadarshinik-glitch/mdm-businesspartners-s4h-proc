@@ -5,8 +5,8 @@ output application/json
 "numberOfRecords": "1",
 "customerData": [
 {
-"customerNumber": "",
-"country": ""
+"customerNumber": payload.CustomerData[0].customerNumber default "" ,
+"country": payload.CustomerData[0].country default ""
 }
 ]
 }

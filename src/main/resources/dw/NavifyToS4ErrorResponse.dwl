@@ -2,5 +2,5 @@
 output application/json
 ---
 {
-	"Response" : error.exception.cause.cause.errorMessage.typedValue default "Error occured in Mulesoft"
+	"Response" : error.exception.cause.cause.errorMessage.typedValue default "Error occured"
 }
