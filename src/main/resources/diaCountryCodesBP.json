@@ -2,8 +2,8 @@
 	"CountryCode": "SAPInstance|SAPInstanceName",
 	"CH": "Aspire|S4Hana",
 	"DE": "Aspire|S4Hana",
-    "PH": "|",
-	"HK": "|",
+    "PH": "Aspire|S4Hana",
+	"HK": "Aspire|S4Hana",
     "SE": "|",
     "DK": "|"
 }
