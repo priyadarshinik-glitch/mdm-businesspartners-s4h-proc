@@ -61,15 +61,15 @@ output application/java
 					<json-logger:logger doc:name="countrycode-for-sapecc" doc:id="0b2f260d-b058-401c-9e9d-ad31cd51a4f2" message="#[Mule::p('logger.businesspartner.navify.country-in-SAPECC')]" config-ref="JsonLoggerConfig"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-sap-ecc" doc:id="ebeca3e0-1726-4bd2-b853-c8b28cf3b3cc" name="call-businesspartners-system-api-navify-sap-ecc"/>
 					<choice doc:name="Choice" doc:id="cc336ebf-3b5a-4b0e-9509-55b12c1053b1">
-						<when expression="#[attributes.statusCode == '400']">
+						<when expression='#[payload.message == "Bad Request"]'>
 							<ee:transform doc:name="map-error-response" doc:id="e02ba6f5-298f-4993-82cb-5653394ea299" >
 								<ee:message >
 									<ee:set-payload ><![CDATA[%dw 2.0
 output application/json
 ---
 {
-	"message": "Bad Request",
-	"details": "No data returned from SAP for given input parameters."
+	"message": payload.message,
+	"details": payload.details
 }]]></ee:set-payload>
 								</ee:message>
 							</ee:transform>
@@ -168,7 +168,7 @@ output application/json
 	"countryCode" : vars.countrycodeid
 }]]]></http:query-params>
 				<http:response-validator >
-					<http:success-status-code-validator values="200..400" />
+					<http:success-status-code-validator values="200,400" />
 				</http:response-validator>
 		
 
