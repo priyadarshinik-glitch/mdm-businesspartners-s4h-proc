@@ -167,6 +167,9 @@ output application/json
 	"customerNumber" : vars.customerid,
 	"countryCode" : vars.countrycodeid
 }]]]></http:query-params>
+				<http:response-validator >
+					<http:success-status-code-validator values="200..400" />
+				</http:response-validator>
 		
 
 </http:request>
