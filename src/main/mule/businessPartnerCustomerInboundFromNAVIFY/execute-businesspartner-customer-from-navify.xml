@@ -60,11 +60,28 @@ output application/java
 				<otherwise >
 					<json-logger:logger doc:name="countrycode-for-sapecc" doc:id="0b2f260d-b058-401c-9e9d-ad31cd51a4f2" message="#[Mule::p('logger.businesspartner.navify.country-in-SAPECC')]" config-ref="JsonLoggerConfig"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-sap-ecc" doc:id="ebeca3e0-1726-4bd2-b853-c8b28cf3b3cc" name="call-businesspartners-system-api-navify-sap-ecc"/>
-					<ee:transform doc:name="Transform Message" doc:id="7cc97f38-9266-4d80-8a3d-16d522f481d2" >
-						<ee:message >
+					<choice doc:name="Choice" doc:id="cc336ebf-3b5a-4b0e-9509-55b12c1053b1">
+						<when expression="#[attributes.statusCode == '400']">
+							<ee:transform doc:name="map-error-response" doc:id="e02ba6f5-298f-4993-82cb-5653394ea299" >
+								<ee:message >
+									<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "Bad Request",
+	"details": "No data returned from SAP for given input parameters."
+}]]></ee:set-payload>
+								</ee:message>
+							</ee:transform>
+						</when>
+						<otherwise >
+							<ee:transform doc:name="Transform Message" doc:id="7cc97f38-9266-4d80-8a3d-16d522f481d2">
+						<ee:message>
 							<ee:set-payload resource="dw/NavifyECCResponse.dwl" />
 						</ee:message>
 					</ee:transform>
+						</otherwise>
+					</choice>
 				</otherwise>
 			</choice>
 			<ee:transform doc:name="set-response" doc:id="7100fd0b-0adc-4b7e-8ff5-6016cfdbedf4" >

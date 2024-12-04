@@ -2,5 +2,6 @@
 output application/json
 ---
 {
-	"Response" : error.exception.cause.cause.errorMessage.typedValue default "Error occured"
+	"message": "Technical Error",
+	"details": error.exception.cause.cause.errorMessage.typedValue default "Error occured"
 }
