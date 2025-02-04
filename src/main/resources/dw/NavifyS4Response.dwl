@@ -2,6 +2,9 @@
 output application/json
 ---
 {
-	"message": "Bad Request",
-	"details": "No data returned from SAP for given input parameters."
+	"numberOfRecords": "1",
+	"customerData": [{
+		"customerNumber": payload.BusinessPartner[0].businessPartner default null,
+		"country": if ( payload.BusinessPartner[0].businessPartner != null ) vars.countrycodeid else null
+	}]
 }

@@ -52,11 +52,14 @@ output application/java
 					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-s4h" doc:id="73456708-0f3c-4182-b15a-ba481043e1c7" name="call-businesspartners-system-api-navify-s4h"/>
 					<choice doc:name="Choice" doc:id="bb8a64ae-3b07-4512-9cd0-cfe9a2b5de0f" >
-						<when expression="#[sizeOf(payload) &gt; 0]">
+						<when expression="#[isEmpty(payload)]">
 							<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b">
 						<ee:message>
-							<ee:set-payload resource="dw/NavifyS4Response.dwl" />
+									<ee:set-payload resource="dw/noResponse.dwl" />
 						</ee:message>
+								<ee:variables >
+									<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
+								</ee:variables>
 					</ee:transform>
 						</when>
 						<otherwise >
@@ -78,14 +81,11 @@ output application/java
 						<when expression='#[payload.message == "Bad Request"]'>
 							<ee:transform doc:name="map-error-response" doc:id="e02ba6f5-298f-4993-82cb-5653394ea299" >
 								<ee:message >
-									<ee:set-payload ><![CDATA[%dw 2.0
-output application/json
----
-{
-	"message": payload.message,
-	"details": payload.details
-}]]></ee:set-payload>
+									<ee:set-payload resource="dw/noResponse.dwl" />
 								</ee:message>
+								<ee:variables >
+									<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
+								</ee:variables>
 							</ee:transform>
 						</when>
 						<otherwise >
@@ -104,12 +104,15 @@ output application/json
 				</ee:message>
 			</ee:transform>
 			<error-handler >
-				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="9da8d2f0-52a9-44bc-86f3-7a707036d1ad" >
+				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="9da8d2f0-52a9-44bc-86f3-7a707036d1ad" type="HTTP:BAD_GATEWAY, HTTP:CONNECTIVITY, HTTP:INTERNAL_SERVER_ERROR, HTTP:SERVICE_UNAVAILABLE, HTTP:TIMEOUT, HTTP:UNSUPPORTED_MEDIA_TYPE">
 					<json-logger:logger doc:name="log error " doc:id="3734b7bb-99d8-4b47-9c22-7a438bb13fce" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.execution.error')]" tracePoint="EXCEPTION" priority="ERROR" />
 					<ee:transform doc:name="error response" doc:id="0c4f14a6-0e4d-4c88-938a-dc71aa7e0527">
 					<ee:message>
 							<ee:set-payload resource="dw/NavifyToS4ErrorResponse.dwl" />
 					</ee:message>
+						<ee:variables >
+							<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
+						</ee:variables>
 				</ee:transform>
 					<async doc:name="async call" doc:id="97199ea6-e9c3-4e25-b65b-e26bfaa53e18" >
 						<flow-ref doc:name="send-email-notification" doc:id="bc73dc55-da9b-4dfc-8247-ba6c7230d419" name="set-parameters-send-notification" />
@@ -155,7 +158,7 @@ output application/json
 	<sub-flow name="call-businesspartners-system-api-navify-sap-ecc" doc:id="cc995a2c-1d13-4164-a9a4-b4cb6d7dbf14" doc:description="This flow sneds the request to system api">
 		<json-logger:logger doc:name="before request info" doc:id="bd85350f-d652-470b-a1eb-03e2c5f087f3" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST"/>
 		<json-logger:logger doc:name="before request debug" doc:id="a3fb1379-70d1-4959-9222-a81528bbe16b" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.sap-ecc.before.request')]" tracePoint="BEFORE_REQUEST" priority="DEBUG"/>
-		<until-successful maxRetries="${mdgbp.retryAttempts}" doc:name="until success system call" doc:id="ee80228a-5fa3-4fa4-a4e2-55b40b1ae868" millisBetweenRetries="${mdgbp.retryFrequency}">
+		<until-successful maxRetries="${mdgbpsapecc.retryAttempts}" doc:name="until success system call" doc:id="ee80228a-5fa3-4fa4-a4e2-55b40b1ae868" millisBetweenRetries="${mdgbpsapecc.retryFrequency}">
 				<http:request method="GET" doc:name="call businesspartners system api sap ecc" doc:id="ab2c23b4-1593-46c3-a706-d20cfc2fbf94" config-ref="HTTP_MDGBP_SAP_ECC_Request_configuration" path="${mdgbpsapecc.path}" responseTimeout="${mdgbp.responseTimeout}" sendCorrelationId="ALWAYS" correlationId="#[vars.correlationId default correlationId]">
 				<reconnect count="${mdgbp.retryAttempts}" frequency="${mdgbp.retryFrequency}"/>
 				<http:headers ><![CDATA[#[output application/java

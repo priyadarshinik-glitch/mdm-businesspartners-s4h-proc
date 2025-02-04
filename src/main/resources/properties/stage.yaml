@@ -62,7 +62,7 @@ mdgbp:
 mdgbpsapecc:
   host: "test-de-c1.apis.roche.com"
   path: "dia-com-customer-proc-test/api/v1/customer"
-  retryAttempts: "3"
+  retryAttempts: "1"
   retryFrequency: "30000"
   connectionTimeout: "30000"
   responseTimeout: "30000"
