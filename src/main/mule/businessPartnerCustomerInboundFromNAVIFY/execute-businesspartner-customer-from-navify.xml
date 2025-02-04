@@ -52,10 +52,16 @@ output application/java
 					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-s4h" doc:id="73456708-0f3c-4182-b15a-ba481043e1c7" name="call-businesspartners-system-api-navify-s4h"/>
 					<choice doc:name="Choice" doc:id="bb8a64ae-3b07-4512-9cd0-cfe9a2b5de0f" >
-						<when expression="#[sizeOf(payload) &gt; 0]">
+						<when expression="#[isEmpty(payload)]">
 							<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b">
 						<ee:message>
-							<ee:set-payload resource="dw/NavifyS4Response.dwl" />
+									<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "Bad Request",
+	"details": "No data returned from SAP for given input parameters."
+}]]></ee:set-payload>
 						</ee:message>
 					</ee:transform>
 						</when>
