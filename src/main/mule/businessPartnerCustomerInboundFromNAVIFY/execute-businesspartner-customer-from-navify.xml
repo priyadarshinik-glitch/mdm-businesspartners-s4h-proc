@@ -63,6 +63,9 @@ output application/json
 	"details": "No data returned from SAP for given input parameters."
 }]]></ee:set-payload>
 						</ee:message>
+								<ee:variables >
+									<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
+								</ee:variables>
 					</ee:transform>
 						</when>
 						<otherwise >
