@@ -51,11 +51,25 @@ output application/java
 				<when expression="#[vars.sapinstance == 'S4Hana']">
 					<json-logger:logger doc:name="countrycode-for-s4h" doc:id="96817e62-296a-4939-9d7a-756030f4fbfd" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.countrycoder-in-S4H')]"/>
 					<flow-ref doc:name="call-businesspartners-system-api-navify-s4h" doc:id="73456708-0f3c-4182-b15a-ba481043e1c7" name="call-businesspartners-system-api-navify-s4h"/>
-					<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b" >
-						<ee:message >
+					<choice doc:name="Choice" doc:id="bb8a64ae-3b07-4512-9cd0-cfe9a2b5de0f" >
+						<when expression="#[sizeOf(payload) &gt; 0]">
+							<ee:transform doc:name="Transform Message" doc:id="c72bd766-56a6-45f6-ab98-a0dfaed7c63b">
+						<ee:message>
 							<ee:set-payload resource="dw/NavifyS4Response.dwl" />
 						</ee:message>
 					</ee:transform>
+						</when>
+						<otherwise >
+							<ee:transform doc:name="Transform Message" doc:id="7ab79c23-3772-48e3-95b6-7afebf0c8087" >
+								<ee:message >
+									<ee:set-payload resource="dw/NavifyS4Response.dwl" />
+								</ee:message>
+								<ee:variables >
+									<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
+								</ee:variables>
+							</ee:transform>
+						</otherwise>
+					</choice>
 				</when>
 				<otherwise >
 					<json-logger:logger doc:name="countrycode-for-sapecc" doc:id="0b2f260d-b058-401c-9e9d-ad31cd51a4f2" message="#[Mule::p('logger.businesspartner.navify.country-in-SAPECC')]" config-ref="JsonLoggerConfig"/>
