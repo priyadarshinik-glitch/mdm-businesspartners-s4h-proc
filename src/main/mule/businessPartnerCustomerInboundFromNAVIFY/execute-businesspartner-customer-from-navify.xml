@@ -68,7 +68,6 @@ output application/java
 									<ee:set-payload resource="dw/NavifyS4Response.dwl" />
 								</ee:message>
 								<ee:variables >
-									<ee:set-variable variableName="httpStatus" ><![CDATA[400]]></ee:set-variable>
 								</ee:variables>
 							</ee:transform>
 						</otherwise>
