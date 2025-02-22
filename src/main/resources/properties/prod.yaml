@@ -60,7 +60,7 @@ mdgbp:
   
 mdgbpsapecc:
   host: "prod-de-c1.apis.roche.com"
-  path: "dia-com-customer-proc-prod/api/v1/customer"
+  path: "dia-com-customer-proc/api/v1/customer"
   retryAttempts: "3"
   retryFrequency: "30000"
   connectionTimeout: "30000"
@@ -80,7 +80,7 @@ propertyPlaceHolder:
   
 propertyPlaceHoldernavify:
   host: "prod-de-c1.apis.roche.com"
-  path: "dia-com-customer-proc-prod/v1/properties/customer"
+  path: "dia-com-customer-proc/v1/properties/customer"
   maxretry: "3"
   retryinterval: "30000"
   connectionTimeout: "30000"

@@ -2,11 +2,9 @@
 output application/json
 ---
 {
-"numberOfRecords": "1",
-"customerData": [
-{
-"customerNumber": payload.CustomerData[0].customerNumber default "" ,
-"country": payload.CustomerData[0].country default ""
-}
-]
+	"numberOfRecords": "1",
+	"customerData": [{
+		"customerNumber": payload.CustomerData[0].customerNumber default "",
+		"country": payload.CustomerData[0].country default ""
+	}]
 }
