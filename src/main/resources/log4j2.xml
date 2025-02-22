@@ -29,7 +29,7 @@
 		
 		<!-- MuleSoft loggers -->
     	<!-- <AsyncLogger name="org.mule.runtime.core.internal.processor.LoggerMessageProcessor" level="DEBUG"/> -->
-        <AsyncLogger name="org.mule.extension.jsonlogger.JsonLogger" level="DEBUG"/>
+        <AsyncLogger name="org.mule.extension.jsonlogger.JsonLogger" level="INFO"/>
         <AsyncLogger name="org.mule" level="WARN"/>
         <AsyncLogger name="com.mulesoft" level="WARN"/>
         
