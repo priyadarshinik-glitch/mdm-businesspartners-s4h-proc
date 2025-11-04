@@ -1,0 +1,2802 @@
+[
+  {
+    "regionCode": "Australian Capital Territory",
+    "regionName": "Australian Capital Territory",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "ACT"
+  },
+  {
+    "regionCode": "New South Wales",
+    "regionName": "New South Wales",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "NSW"
+  },
+  {
+    "regionCode": "Northern Territory",
+    "regionName": "Northern Territory",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "NT"
+  },
+  {
+    "regionCode": "Northwest Territories",
+    "regionName": "Northwest Territories",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Queensland",
+    "regionName": "Queensland",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "QLD"
+  },
+  {
+    "regionCode": "South Australia",
+    "regionName": "South Australia",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "SA"
+  },
+  {
+    "regionCode": "Tasmania",
+    "regionName": "Tasmania",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "TAS"
+  },
+  {
+    "regionCode": "Victoria",
+    "regionName": "Victoria",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "VIC"
+  },
+  {
+    "regionCode": "Wa",
+    "regionName": "Wa",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Wasit",
+    "regionName": "Wasit",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Western Australia",
+    "regionName": "Western Australia",
+    "countryName": "Australia",
+    "country2DigitCode": "AU",
+    "S4HanaRegion": "WA"
+  },
+  {
+    "regionCode": "Rj",
+    "regionName": "Rio",
+    "countryName": "Brazil",
+    "country2DigitCode": "BR",
+    "S4HanaRegion": "RJ"
+  },
+  {
+    "regionCode": "Rr",
+    "regionName": "Roraima",
+    "countryName": "Brazil",
+    "country2DigitCode": "BR",
+    "S4HanaRegion": "RR"
+  },
+  {
+    "regionCode": "Sp",
+    "regionName": "Sau Paulo",
+    "countryName": "Brazil",
+    "country2DigitCode": "BR",
+    "S4HanaRegion": "SP"
+  },
+  {
+    "regionCode": "Brestskaya Voblasts'",
+    "regionName": "Brestskaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "BR"
+  },
+  {
+    "regionCode": "Homyel'Skaya Voblasts'",
+    "regionName": "Homyel'Skaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "HO"
+  },
+  {
+    "regionCode": "Hrodzyenskaya Voblasts'",
+    "regionName": "Hrodzyenskaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "HR"
+  },
+  {
+    "regionCode": "Mahilyowskaya Voblasts'",
+    "regionName": "Mahilyowskaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "MA"
+  },
+  {
+    "regionCode": "Minsk",
+    "regionName": "Minsk",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "HM"
+  },
+  {
+    "regionCode": "Minskaya Voblasts'",
+    "regionName": "Minskaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "MI"
+  },
+  {
+    "regionCode": "Vitsyebskaya Voblasts'",
+    "regionName": "Vitsyebskaya Voblasts'",
+    "countryName": "Belarus",
+    "country2DigitCode": "BY",
+    "S4HanaRegion": "VI"
+  },
+  {
+    "regionCode": "Alberta",
+    "regionName": "Alberta",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "AB"
+  },
+  {
+    "regionCode": "British Columbia",
+    "regionName": "British Columbia",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "BC"
+  },
+  {
+    "regionCode": "Manitoba",
+    "regionName": "Manitoba",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "MB"
+  },
+  {
+    "regionCode": "New Brunswick",
+    "regionName": "New Brunswick",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "NB"
+  },
+  {
+    "regionCode": "Newfoundland",
+    "regionName": "Newfoundland",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "NL"
+  },
+  {
+    "regionCode": "Nova Scotia",
+    "regionName": "Nova Scotia",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "NS"
+  },
+  {
+    "regionCode": "Ontario",
+    "regionName": "Ontario",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "ON"
+  },
+  {
+    "regionCode": "Prince Edward Island",
+    "regionName": "Prince Edward Island",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "PE"
+  },
+  {
+    "regionCode": "Quebec",
+    "regionName": "Quebec",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "QC"
+  },
+  {
+    "regionCode": "Saskatchewan",
+    "regionName": "Saskatchewan",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "SK"
+  },
+  {
+    "regionCode": "Yukon Territory",
+    "regionName": "Yukon Territory",
+    "countryName": "Canada",
+    "country2DigitCode": "CA",
+    "S4HanaRegion": "YT"
+  },
+  {
+    "regionCode": "Alava",
+    "regionName": "Alava",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "1"
+  },
+  {
+    "regionCode": "Albacete",
+    "regionName": "Albacete",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "2"
+  },
+  {
+    "regionCode": "Alicante",
+    "regionName": "Alicante",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "3"
+  },
+  {
+    "regionCode": "Almeria",
+    "regionName": "Almeria",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "4"
+  },
+  {
+    "regionCode": "Asturias",
+    "regionName": "Asturias",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "33"
+  },
+  {
+    "regionCode": "Avila",
+    "regionName": "Avila",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "5"
+  },
+  {
+    "regionCode": "Badajoz",
+    "regionName": "Badajoz",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "6"
+  },
+  {
+    "regionCode": "Barcelona",
+    "regionName": "Barcelona",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "8"
+  },
+  {
+    "regionCode": "Burgos",
+    "regionName": "Burgos",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "9"
+  },
+  {
+    "regionCode": "Caceres",
+    "regionName": "Caceres",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "10"
+  },
+  {
+    "regionCode": "Cadiz",
+    "regionName": "Cadiz",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "11"
+  },
+  {
+    "regionCode": "Cantabria",
+    "regionName": "Cantabria",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "39"
+  },
+  {
+    "regionCode": "Castellon",
+    "regionName": "Castellon",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "12"
+  },
+  {
+    "regionCode": "Ciudad Real",
+    "regionName": "Ciudad Real",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "13"
+  },
+  {
+    "regionCode": "Cordoba",
+    "regionName": "Cordoba",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "14"
+  },
+  {
+    "regionCode": "Cuenca",
+    "regionName": "Cuenca",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "16"
+  },
+  {
+    "regionCode": "Girona",
+    "regionName": "Girona",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "17"
+  },
+  {
+    "regionCode": "Granada",
+    "regionName": "Granada",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "18"
+  },
+  {
+    "regionCode": "Guadalajara",
+    "regionName": "Guadalajara",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "19"
+  },
+  {
+    "regionCode": "Guipuzcoa",
+    "regionName": "Guipuzcoa",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "20"
+  },
+  {
+    "regionCode": "Huelva",
+    "regionName": "Huelva",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "21"
+  },
+  {
+    "regionCode": "Huesca",
+    "regionName": "Huesca",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "22"
+  },
+  {
+    "regionCode": "Islas Baleares",
+    "regionName": "Islas Baleares",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "7"
+  },
+  {
+    "regionCode": "Jaen",
+    "regionName": "Jaen",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "23"
+  },
+  {
+    "regionCode": "La Coruna",
+    "regionName": "La Coruna",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "15"
+  },
+  {
+    "regionCode": "La Rioja",
+    "regionName": "La Rioja",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "26"
+  },
+  {
+    "regionCode": "Las Palmas",
+    "regionName": "Las Palmas",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "35"
+  },
+  {
+    "regionCode": "Leon",
+    "regionName": "Leon",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "24"
+  },
+  {
+    "regionCode": "Lerida",
+    "regionName": "Lerida",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "25"
+  },
+  {
+    "regionCode": "Lugo",
+    "regionName": "Lugo",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "27"
+  },
+  {
+    "regionCode": "Madrid",
+    "regionName": "Madrid",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "28"
+  },
+  {
+    "regionCode": "Malaga",
+    "regionName": "Malaga",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "29"
+  },
+  {
+    "regionCode": "Murcia",
+    "regionName": "Murcia",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "30"
+  },
+  {
+    "regionCode": "Navarra",
+    "regionName": "Navarra",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "31"
+  },
+  {
+    "regionCode": "Orense",
+    "regionName": "Orense",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "32"
+  },
+  {
+    "regionCode": "Palencia",
+    "regionName": "Palencia",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "34"
+  },
+  {
+    "regionCode": "Pontevedra",
+    "regionName": "Pontevedra",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "36"
+  },
+  {
+    "regionCode": "Salamanca",
+    "regionName": "Salamanca",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "37"
+  },
+  {
+    "regionCode": "Segovia",
+    "regionName": "Segovia",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "40"
+  },
+  {
+    "regionCode": "Sevilla",
+    "regionName": "Sevilla",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "41"
+  },
+  {
+    "regionCode": "Soria",
+    "regionName": "Soria",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "42"
+  },
+  {
+    "regionCode": "Tarragona",
+    "regionName": "Tarragona",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "43"
+  },
+  {
+    "regionCode": "Tenerife",
+    "regionName": "Tenerife",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "38"
+  },
+  {
+    "regionCode": "Teruel",
+    "regionName": "Teruel",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "44"
+  },
+  {
+    "regionCode": "Toledo",
+    "regionName": "Toledo",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "45"
+  },
+  {
+    "regionCode": "Valencia",
+    "regionName": "Valencia",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "46"
+  },
+  {
+    "regionCode": "Valladolid",
+    "regionName": "Valladolid",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "47"
+  },
+  {
+    "regionCode": "Vizcaya",
+    "regionName": "Vizcaya",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "48"
+  },
+  {
+    "regionCode": "Zamora",
+    "regionName": "Zamora",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "49"
+  },
+  {
+    "regionCode": "Zaragoza",
+    "regionName": "Zaragoza",
+    "countryName": "Spain",
+    "country2DigitCode": "ES",
+    "S4HanaRegion": "50"
+  },
+  {
+    "regionCode": "Andhra Pradesh",
+    "regionName": "Andhra Pradesh",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "1"
+  },
+  {
+    "regionCode": "Arunachal Pradesh",
+    "regionName": "Arunachal Pradesh",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "2"
+  },
+  {
+    "regionCode": "Assam",
+    "regionName": "Assam",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "3"
+  },
+  {
+    "regionCode": "Bihar",
+    "regionName": "Bihar",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "4"
+  },
+  {
+    "regionCode": "Delhi",
+    "regionName": "Delhi",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "30"
+  },
+  {
+    "regionCode": "Goa",
+    "regionName": "Goa",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "5"
+  },
+  {
+    "regionCode": "Gujarat",
+    "regionName": "Gujarat",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "6"
+  },
+  {
+    "regionCode": "Haryana",
+    "regionName": "Haryana",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "7"
+  },
+  {
+    "regionCode": "Himachal Pradesh",
+    "regionName": "Himachal Pradesh",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "8"
+  },
+  {
+    "regionCode": "Jammu And Kashmir",
+    "regionName": "Jammu And Kashmir",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "9"
+  },
+  {
+    "regionCode": "Maharashtra",
+    "regionName": "Maharashtra",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "13"
+  },
+  {
+    "regionCode": "Telangana",
+    "regionName": "Telangana",
+    "countryName": "",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "36"
+  },
+  {
+    "regionCode": "West Bengal",
+    "regionName": "West Bengal",
+    "countryName": "India",
+    "country2DigitCode": "IN",
+    "S4HanaRegion": "25"
+  },
+  {
+    "regionCode": "Al Anbar",
+    "regionName": "Al Anbar",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "AN"
+  },
+  {
+    "regionCode": "Al Basrah",
+    "regionName": "Al Basrah",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "BA"
+  },
+  {
+    "regionCode": "Al Karbala",
+    "regionName": "Al Karbala",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "KA"
+  },
+  {
+    "regionCode": "Al Muthanna",
+    "regionName": "Al Muthanna",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "MU"
+  },
+  {
+    "regionCode": "Al Qadisiyyah",
+    "regionName": "Al Qadisiyyah",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "QA"
+  },
+  {
+    "regionCode": "An Najaf",
+    "regionName": "An Najaf",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "NA"
+  },
+  {
+    "regionCode": "Arbil",
+    "regionName": "Arbil",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "AR"
+  },
+  {
+    "regionCode": "As Sulaymaniyyah",
+    "regionName": "As Sulaymaniyyah",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "SU"
+  },
+  {
+    "regionCode": "Babil",
+    "regionName": "Babil",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "BB"
+  },
+  {
+    "regionCode": "Baghdad",
+    "regionName": "Baghdad",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "BG"
+  },
+  {
+    "regionCode": "Dahuk",
+    "regionName": "Dahuk",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "DA"
+  },
+  {
+    "regionCode": "Dhi Qar",
+    "regionName": "Dhi Qar",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "DQ"
+  },
+  {
+    "regionCode": "Diyala",
+    "regionName": "Diyala",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "DI"
+  },
+  {
+    "regionCode": "Kirkuk",
+    "regionName": "Kirkuk",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "KI"
+  },
+  {
+    "regionCode": "Maysan",
+    "regionName": "Maysan",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "MA"
+  },
+  {
+    "regionCode": "Ninawa",
+    "regionName": "Ninawa",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "NI"
+  },
+  {
+    "regionCode": "Salah Ad Din",
+    "regionName": "Salah Ad Din",
+    "countryName": "Iraq",
+    "country2DigitCode": "IQ",
+    "S4HanaRegion": "SD"
+  },
+  {
+    "regionCode": "Ardabil",
+    "regionName": "Ardabil",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "3"
+  },
+  {
+    "regionCode": "Bushehr",
+    "regionName": "Bushehr",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "6"
+  },
+  {
+    "regionCode": "Chahar Mahaal And Bakhtiari",
+    "regionName": "Chahar Mahaal And Bakhtiari",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "8"
+  },
+  {
+    "regionCode": "East Azarbaijan",
+    "regionName": "East Azarbaijan",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "1"
+  },
+  {
+    "regionCode": "Fars",
+    "regionName": "Fars",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "14"
+  },
+  {
+    "regionCode": "Gilan",
+    "regionName": "Gilan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "19"
+  },
+  {
+    "regionCode": "Golestan",
+    "regionName": "Golestan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "27"
+  },
+  {
+    "regionCode": "Hamadan",
+    "regionName": "Hamadan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "24"
+  },
+  {
+    "regionCode": "Hormozgan",
+    "regionName": "Hormozgan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "23"
+  },
+  {
+    "regionCode": "Ilam",
+    "regionName": "Ilam",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "5"
+  },
+  {
+    "regionCode": "Isfahan",
+    "regionName": "Isfahan",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "4"
+  },
+  {
+    "regionCode": "Kerman",
+    "regionName": "Kerman",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "15"
+  },
+  {
+    "regionCode": "Kermanshah",
+    "regionName": "Kermanshah",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "17"
+  },
+  {
+    "regionCode": "Khuzestan",
+    "regionName": "Khuzestan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "10"
+  },
+  {
+    "regionCode": "Kohgiluyeh And Boyer Ahmad",
+    "regionName": "Kohgiluyeh And Boyer Ahmad",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "18"
+  },
+  {
+    "regionCode": "Kurdistan",
+    "regionName": "Kurdistan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "16"
+  },
+  {
+    "regionCode": "Lorestan",
+    "regionName": "Lorestan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "20"
+  },
+  {
+    "regionCode": "Markazi",
+    "regionName": "Markazi",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "22"
+  },
+  {
+    "regionCode": "Mazandaran",
+    "regionName": "Mazandaran",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "21"
+  },
+  {
+    "regionCode": "North Khorasan",
+    "regionName": "North Khorasan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "31"
+  },
+  {
+    "regionCode": "Qazvin",
+    "regionName": "Qazvin",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "28"
+  },
+  {
+    "regionCode": "Qom",
+    "regionName": "Qom",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "26"
+  },
+  {
+    "regionCode": "Razavi Khorasan",
+    "regionName": "Razavi Khorasan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "30"
+  },
+  {
+    "regionCode": "Semnan",
+    "regionName": "Semnan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "12"
+  },
+  {
+    "regionCode": "Sistan And Baluchestan",
+    "regionName": "Sistan And Baluchestan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "13"
+  },
+  {
+    "regionCode": "South Khorasan",
+    "regionName": "South Khorasan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "29"
+  },
+  {
+    "regionCode": "Tehran",
+    "regionName": "Tehran",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "7"
+  },
+  {
+    "regionCode": "West Azarbaijan",
+    "regionName": "West Azarbaijan",
+    "countryName": "Iran",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "2"
+  },
+  {
+    "regionCode": "Yazd",
+    "regionName": "Yazd",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "25"
+  },
+  {
+    "regionCode": "Zanjan",
+    "regionName": "Zanjan",
+    "countryName": "",
+    "country2DigitCode": "IR",
+    "S4HanaRegion": "11"
+  },
+  {
+    "regionCode": "Agrigento",
+    "regionName": "Agrigento",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AG"
+  },
+  {
+    "regionCode": "Alessandria",
+    "regionName": "Alessandria",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AL"
+  },
+  {
+    "regionCode": "Ancona",
+    "regionName": "Ancona",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AN"
+  },
+  {
+    "regionCode": "Aosta",
+    "regionName": "Aosta",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AO"
+  },
+  {
+    "regionCode": "Arezzo",
+    "regionName": "Arezzo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AR"
+  },
+  {
+    "regionCode": "Ascoli Piceno",
+    "regionName": "Ascoli Piceno",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AP"
+  },
+  {
+    "regionCode": "Asti",
+    "regionName": "Asti",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AT"
+  },
+  {
+    "regionCode": "Avellino",
+    "regionName": "Avellino",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AV"
+  },
+  {
+    "regionCode": "Bari",
+    "regionName": "Bari",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BA"
+  },
+  {
+    "regionCode": "Barletta Andria Trani",
+    "regionName": "Barletta Andria Trani",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BT"
+  },
+  {
+    "regionCode": "Belluno",
+    "regionName": "Belluno",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BL"
+  },
+  {
+    "regionCode": "Benevento",
+    "regionName": "Benevento",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BN"
+  },
+  {
+    "regionCode": "Bergamo",
+    "regionName": "Bergamo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BG"
+  },
+  {
+    "regionCode": "Biella",
+    "regionName": "Biella",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BI"
+  },
+  {
+    "regionCode": "Bologna",
+    "regionName": "Bologna",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BO"
+  },
+  {
+    "regionCode": "Bolzano",
+    "regionName": "Bolzano",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BZ"
+  },
+  {
+    "regionCode": "Brescia",
+    "regionName": "Brescia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BS"
+  },
+  {
+    "regionCode": "Brindisi",
+    "regionName": "Brindisi",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "BR"
+  },
+  {
+    "regionCode": "Cagliari",
+    "regionName": "Cagliari",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CA"
+  },
+  {
+    "regionCode": "Caltanissetta",
+    "regionName": "Caltanissetta",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CL"
+  },
+  {
+    "regionCode": "Campobasso",
+    "regionName": "Campobasso",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CB"
+  },
+  {
+    "regionCode": "Carbonia Iglesias",
+    "regionName": "Carbonia Iglesias",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CI"
+  },
+  {
+    "regionCode": "Caserta",
+    "regionName": "Caserta",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CE"
+  },
+  {
+    "regionCode": "Catania",
+    "regionName": "Catania",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CT"
+  },
+  {
+    "regionCode": "Catanzaro",
+    "regionName": "Catanzaro",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CZ"
+  },
+  {
+    "regionCode": "Chieti",
+    "regionName": "Chieti",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CH"
+  },
+  {
+    "regionCode": "Como",
+    "regionName": "Como",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CO"
+  },
+  {
+    "regionCode": "Cosenza",
+    "regionName": "Cosenza",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CS"
+  },
+  {
+    "regionCode": "Cremona",
+    "regionName": "Cremona",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CR"
+  },
+  {
+    "regionCode": "Crotone",
+    "regionName": "Crotone",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "KR"
+  },
+  {
+    "regionCode": "Cuneo",
+    "regionName": "Cuneo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "CN"
+  },
+  {
+    "regionCode": "Enna",
+    "regionName": "Enna",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "EN"
+  },
+  {
+    "regionCode": "Fermo",
+    "regionName": "Fermo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FM"
+  },
+  {
+    "regionCode": "Ferrara",
+    "regionName": "Ferrara",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FE"
+  },
+  {
+    "regionCode": "Firenze",
+    "regionName": "Firenze",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FI"
+  },
+  {
+    "regionCode": "Foggia",
+    "regionName": "Foggia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FG"
+  },
+  {
+    "regionCode": "Forli Cesena",
+    "regionName": "Forli Cesena",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FC"
+  },
+  {
+    "regionCode": "Frosinone",
+    "regionName": "Frosinone",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "FR"
+  },
+  {
+    "regionCode": "Genova",
+    "regionName": "Genova",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "GE"
+  },
+  {
+    "regionCode": "Gorizia",
+    "regionName": "Gorizia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "GO"
+  },
+  {
+    "regionCode": "Grosseto",
+    "regionName": "Grosseto",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "GR"
+  },
+  {
+    "regionCode": "Imperia",
+    "regionName": "Imperia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "IM"
+  },
+  {
+    "regionCode": "Isernia",
+    "regionName": "Isernia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "IS"
+  },
+  {
+    "regionCode": "L''Aquila",
+    "regionName": "L''Aquila",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "AQ"
+  },
+  {
+    "regionCode": "La Spezia",
+    "regionName": "La Spezia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SP"
+  },
+  {
+    "regionCode": "Latina",
+    "regionName": "Latina",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LT"
+  },
+  {
+    "regionCode": "Lecce",
+    "regionName": "Lecce",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LE"
+  },
+  {
+    "regionCode": "Lecco",
+    "regionName": "Lecco",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LC"
+  },
+  {
+    "regionCode": "Livorno",
+    "regionName": "Livorno",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LI"
+  },
+  {
+    "regionCode": "Lodi",
+    "regionName": "Lodi",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LO"
+  },
+  {
+    "regionCode": "Lucca",
+    "regionName": "Lucca",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "LU"
+  },
+  {
+    "regionCode": "Macerata",
+    "regionName": "Macerata",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MC"
+  },
+  {
+    "regionCode": "Mantova",
+    "regionName": "Mantova",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MN"
+  },
+  {
+    "regionCode": "Massa Carrara",
+    "regionName": "Massa Carrara",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MS"
+  },
+  {
+    "regionCode": "Matera",
+    "regionName": "Matera",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MT"
+  },
+  {
+    "regionCode": "Medio Campidano",
+    "regionName": "Medio Campidano",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VS"
+  },
+  {
+    "regionCode": "Messina",
+    "regionName": "Messina",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "ME"
+  },
+  {
+    "regionCode": "Milano",
+    "regionName": "Milano",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MI"
+  },
+  {
+    "regionCode": "Modena",
+    "regionName": "Modena",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MO"
+  },
+  {
+    "regionCode": "Monza E Brianza",
+    "regionName": "Monza E Brianza",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "MB"
+  },
+  {
+    "regionCode": "Napoli",
+    "regionName": "Napoli",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "NA"
+  },
+  {
+    "regionCode": "Novara",
+    "regionName": "Novara",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "NO"
+  },
+  {
+    "regionCode": "Nuoro",
+    "regionName": "Nuoro",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "NU"
+  },
+  {
+    "regionCode": "Ogliastra",
+    "regionName": "Ogliastra",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "OG"
+  },
+  {
+    "regionCode": "Olbia Tempio",
+    "regionName": "Olbia Tempio",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "OT"
+  },
+  {
+    "regionCode": "Oristano",
+    "regionName": "Oristano",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "OR"
+  },
+  {
+    "regionCode": "Padova",
+    "regionName": "Padova",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PD"
+  },
+  {
+    "regionCode": "Palermo",
+    "regionName": "Palermo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PA"
+  },
+  {
+    "regionCode": "Parma",
+    "regionName": "Parma",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PR"
+  },
+  {
+    "regionCode": "Pavia",
+    "regionName": "Pavia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PV"
+  },
+  {
+    "regionCode": "Perugia",
+    "regionName": "Perugia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PG"
+  },
+  {
+    "regionCode": "Pesaro Urbino",
+    "regionName": "Pesaro Urbino",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PU"
+  },
+  {
+    "regionCode": "Pescara",
+    "regionName": "Pescara",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PE"
+  },
+  {
+    "regionCode": "Piacenza",
+    "regionName": "Piacenza",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PC"
+  },
+  {
+    "regionCode": "Pisa",
+    "regionName": "Pisa",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PI"
+  },
+  {
+    "regionCode": "Pistoia",
+    "regionName": "Pistoia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PT"
+  },
+  {
+    "regionCode": "Pordenone",
+    "regionName": "Pordenone",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PN"
+  },
+  {
+    "regionCode": "Potenza",
+    "regionName": "Potenza",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PZ"
+  },
+  {
+    "regionCode": "Prato",
+    "regionName": "Prato",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "PO"
+  },
+  {
+    "regionCode": "Ragusa",
+    "regionName": "Ragusa",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RG"
+  },
+  {
+    "regionCode": "Ravenna",
+    "regionName": "Ravenna",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RA"
+  },
+  {
+    "regionCode": "Reggio Calabria",
+    "regionName": "Reggio Calabria",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RC"
+  },
+  {
+    "regionCode": "Reggio Emilia",
+    "regionName": "Reggio Emilia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RE"
+  },
+  {
+    "regionCode": "Rieti",
+    "regionName": "Rieti",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RI"
+  },
+  {
+    "regionCode": "Rimini",
+    "regionName": "Rimini",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RN"
+  },
+  {
+    "regionCode": "Roma",
+    "regionName": "Roma",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RM"
+  },
+  {
+    "regionCode": "Rovigo",
+    "regionName": "Rovigo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "RO"
+  },
+  {
+    "regionCode": "Salerno",
+    "regionName": "Salerno",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SA"
+  },
+  {
+    "regionCode": "Sassari",
+    "regionName": "Sassari",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SS"
+  },
+  {
+    "regionCode": "Savona",
+    "regionName": "Savona",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SV"
+  },
+  {
+    "regionCode": "Siena",
+    "regionName": "Siena",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SI"
+  },
+  {
+    "regionCode": "Siracusa",
+    "regionName": "Siracusa",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SR"
+  },
+  {
+    "regionCode": "Sondrio",
+    "regionName": "Sondrio",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "SO"
+  },
+  {
+    "regionCode": "Taranto",
+    "regionName": "Taranto",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TA"
+  },
+  {
+    "regionCode": "Teramo",
+    "regionName": "Teramo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TE"
+  },
+  {
+    "regionCode": "Terni",
+    "regionName": "Terni",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TR"
+  },
+  {
+    "regionCode": "Torino",
+    "regionName": "Torino",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TO"
+  },
+  {
+    "regionCode": "Trapani",
+    "regionName": "Trapani",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TP"
+  },
+  {
+    "regionCode": "Trento",
+    "regionName": "Trento",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TN"
+  },
+  {
+    "regionCode": "Treviso",
+    "regionName": "Treviso",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TV"
+  },
+  {
+    "regionCode": "Trieste",
+    "regionName": "Trieste",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "TS"
+  },
+  {
+    "regionCode": "Udine",
+    "regionName": "Udine",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "UD"
+  },
+  {
+    "regionCode": "Varese",
+    "regionName": "Varese",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VA"
+  },
+  {
+    "regionCode": "Venezia",
+    "regionName": "Venezia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VE"
+  },
+  {
+    "regionCode": "Verbano Cusio Ossola",
+    "regionName": "Verbano Cusio Ossola",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VB"
+  },
+  {
+    "regionCode": "Vercelli",
+    "regionName": "Vercelli",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VC"
+  },
+  {
+    "regionCode": "Verona",
+    "regionName": "Verona",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VR"
+  },
+  {
+    "regionCode": "Vibo Valentia",
+    "regionName": "Vibo Valentia",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VV"
+  },
+  {
+    "regionCode": "Vicenza",
+    "regionName": "Vicenza",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VI"
+  },
+  {
+    "regionCode": "Viterbo",
+    "regionName": "Viterbo",
+    "countryName": "Italy",
+    "country2DigitCode": "IT",
+    "S4HanaRegion": "VT"
+  },
+  {
+    "regionCode": "Ags",
+    "regionName": "Aguascalientes",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Bc",
+    "regionName": "Baja California",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Bcs",
+    "regionName": "Baja California S",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Chi",
+    "regionName": "Chihuahua",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Chs",
+    "regionName": "Chiapas",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Cmp",
+    "regionName": "Campeche",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Cmx",
+    "regionName": "Ciudad De Mexico",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Coa",
+    "regionName": "Coahuila",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Col",
+    "regionName": "Colima",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Df",
+    "regionName": "Distrito Federal",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Dgo",
+    "regionName": "Durango",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Gro",
+    "regionName": "Guerrero",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Gto",
+    "regionName": "Guanajuato",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Hgo",
+    "regionName": "Hidalgo",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Jal",
+    "regionName": "Jalisco",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mch",
+    "regionName": "Michoacan",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mex",
+    "regionName": "Estado De Mexico",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mor",
+    "regionName": "Morelos",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nay",
+    "regionName": "Nayarit",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nl",
+    "regionName": "Nuevo Leon",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Oax",
+    "regionName": "Oaxaca",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Pue",
+    "regionName": "Puebla",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Qr",
+    "regionName": "Quintana Roo",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Qro",
+    "regionName": "Queretaro",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sin",
+    "regionName": "Sinaloa",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Slp",
+    "regionName": "San Luis Potosi",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Son",
+    "regionName": "Sonora",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tab",
+    "regionName": "Tabasco",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tlx",
+    "regionName": "Tlaxcala",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tms",
+    "regionName": "Tamaulipas",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ver",
+    "regionName": "Veracruz",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Yuc",
+    "regionName": "Yucatan",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Zac",
+    "regionName": "Zacatecas",
+    "countryName": "Mexico",
+    "country2DigitCode": "MX",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Federal Territory Of Labuan",
+    "regionName": "Federal Territory Of Labuan",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Federal Territory Of Putrajaya",
+    "regionName": "Federal Territory Of Putrajaya",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Fed. Territory Of Kuala Lumpur",
+    "regionName": "Fed. Territory Of Kuala Lumpur",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Johor",
+    "regionName": "Johor",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Kedah",
+    "regionName": "Kedah",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Kelantan",
+    "regionName": "Kelantan",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Malacca",
+    "regionName": "Malacca",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Negeri Sembilan",
+    "regionName": "Negeri Sembilan",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Pahang",
+    "regionName": "Pahang",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Penang",
+    "regionName": "Penang",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Perak",
+    "regionName": "Perak",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Perlis",
+    "regionName": "Perlis",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sabah",
+    "regionName": "Sabah",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sarawak",
+    "regionName": "Sarawak",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Selangor",
+    "regionName": "Selangor",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Terengganu",
+    "regionName": "Terengganu",
+    "countryName": "Malaysia",
+    "country2DigitCode": "MY",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Azad Jammu & Kashmir",
+    "regionName": "Azad Jammu & Kashmir",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Balochistan (Province)",
+    "regionName": "Balochistan (Province)",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Fed. Administered Tribal Areas",
+    "regionName": "Fed. Administered Tribal Areas",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Gilgit Baltistan (Aut. Territ)",
+    "regionName": "Gilgit Baltistan (Aut. Territ)",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Islamabad Capital Territory",
+    "regionName": "Islamabad Capital Territory",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Khyber Pakhtunkhwa (Province)",
+    "regionName": "Khyber Pakhtunkhwa (Province)",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Punjab (Province)",
+    "regionName": "Punjab (Province)",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sindh (Province)",
+    "regionName": "Sindh (Province)",
+    "countryName": "Pakistan",
+    "country2DigitCode": "PK",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Baskortostan",
+    "regionName": "Baskortostan",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Burjatija",
+    "regionName": "Burjatija",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Dagestan",
+    "regionName": "Dagestan",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ingusetija",
+    "regionName": "Ingusetija",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Jamalo Nenets",
+    "regionName": "Jamalo Nenets",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Kabardino Balkarija",
+    "regionName": "Kabardino Balkarija",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Kalmykija",
+    "regionName": "Kalmykija",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Korjakija",
+    "regionName": "Korjakija",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Moskovskaja Oblast",
+    "regionName": "Moskovskaja Oblast",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Murmansk",
+    "regionName": "Murmansk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Niznij Novgorod",
+    "regionName": "Niznij Novgorod",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Novgorod",
+    "regionName": "Novgorod",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Novosibirsk",
+    "regionName": "Novosibirsk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Omsk",
+    "regionName": "Omsk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Orenburg",
+    "regionName": "Orenburg",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Orjol",
+    "regionName": "Orjol",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Penza",
+    "regionName": "Penza",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Perm",
+    "regionName": "Perm",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Pskov",
+    "regionName": "Pskov",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Rjazan",
+    "regionName": "Rjazan",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Rostov",
+    "regionName": "Rostov",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sahalin",
+    "regionName": "Sahalin",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Samara",
+    "regionName": "Samara",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sankt Petersburg",
+    "regionName": "Sankt Petersburg",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Saratov",
+    "regionName": "Saratov",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Smolensk",
+    "regionName": "Smolensk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sverdlovsk",
+    "regionName": "Sverdlovsk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tajmyr",
+    "regionName": "Tajmyr",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tambov",
+    "regionName": "Tambov",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tjumen",
+    "regionName": "Tjumen",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tomsk",
+    "regionName": "Tomsk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tula",
+    "regionName": "Tula",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tver",
+    "regionName": "Tver",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Uljanovsk",
+    "regionName": "Uljanovsk",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ust Orda",
+    "regionName": "Ust Orda",
+    "countryName": "Russia",
+    "country2DigitCode": "RU",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ak",
+    "regionName": "Ak",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Al",
+    "regionName": "Al",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ar",
+    "regionName": "Ar",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "As",
+    "regionName": "As",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Az",
+    "regionName": "Az",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ca",
+    "regionName": "Ca",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Co",
+    "regionName": "Co",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ct",
+    "regionName": "Ct",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Dc",
+    "regionName": "Dc",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "De",
+    "regionName": "De",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Fl",
+    "regionName": "Fl",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ga",
+    "regionName": "Ga",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Gu",
+    "regionName": "Gu",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Hi",
+    "regionName": "Hi",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ia",
+    "regionName": "Ia",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Id",
+    "regionName": "Id",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Il",
+    "regionName": "Il",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "In",
+    "regionName": "In",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ks",
+    "regionName": "Ks",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ky",
+    "regionName": "Ky",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "La",
+    "regionName": "La",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ma",
+    "regionName": "Ma",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Md",
+    "regionName": "Md",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Me",
+    "regionName": "Me",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mi",
+    "regionName": "Mi",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mn",
+    "regionName": "Mn",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mo",
+    "regionName": "Mo",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mp",
+    "regionName": "Mp",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ms",
+    "regionName": "Ms",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Mt",
+    "regionName": "Mt",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nc",
+    "regionName": "Nc",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nd",
+    "regionName": "Nd",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ne",
+    "regionName": "Ne",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nh",
+    "regionName": "Nh",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nj",
+    "regionName": "Nj",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nm",
+    "regionName": "Nm",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Nv",
+    "regionName": "Nv",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ny",
+    "regionName": "Ny",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Oh",
+    "regionName": "Oh",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ok",
+    "regionName": "Ok",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Or",
+    "regionName": "Or",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Pa",
+    "regionName": "Pa",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Pr",
+    "regionName": "Pr",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ri",
+    "regionName": "Ri",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sc",
+    "regionName": "Sc",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Sd",
+    "regionName": "Sd",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tn",
+    "regionName": "Tn",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Tx",
+    "regionName": "Tx",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Ut",
+    "regionName": "Ut",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Va",
+    "regionName": "Va",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Vi",
+    "regionName": "Vi",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Vt",
+    "regionName": "Vt",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Wa",
+    "regionName": "Wa",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Wi",
+    "regionName": "Wi",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Wv",
+    "regionName": "Wv",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  },
+  {
+    "regionCode": "Wy",
+    "regionName": "Wy",
+    "countryName": "Usa",
+    "country2DigitCode": "US",
+    "S4HanaRegion": ""
+  }
+]
