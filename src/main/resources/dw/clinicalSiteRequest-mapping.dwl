@@ -6,14 +6,32 @@ fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filte
 )
 ---
 {
-    "BusinessPartner" : payload.businessPartner,
-    "Customer" : payload.customer,
+    "BusinessPartner" :  if ((payload.systemName) == "VEEVA") 
+            "CT" ++ payload.businessPartner
+        else 
+            "AC" ++ payload.businessPartner,
+    "Customer" : if ((payload.systemName) == "VEEVA") 
+            "CT" ++ payload.customer
+        else 
+            "AC" ++ payload.customer,
     "BusinessPartnerCategory": "2",
     "BusinessPartnerGrouping" : payload.businessPartnerGrouping,
-    "OrganizationBPName1" : payload.organizationBPName1,
-    "OrganizationBPName2" : "abc",
-    "SearchTerm1" : payload.searchTerm1,
-    "BusinessPartnerIDByExtSystem" : payload.businessPartnerIDByExtSystem,
+    "OrganizationBPName1" :  if (sizeOf(payload.organizationBPName1) > 0) 
+            (payload.organizationBPName1)[0 to (min([39, sizeOf(payload.organizationBPName1) - 1]))] 
+        else 
+            "",
+    "OrganizationBPName2" : if (sizeOf(payload.organizationBPName1 default "") >= 41) 
+            (payload.organizationBPName1)[40 to (min([79, sizeOf(payload.organizationBPName1 default "") - 1]))] 
+        else 
+            "",
+    "SearchTerm1" : if ((payload.systemName) == "VEEVA") 
+            "CT" ++ payload.searchTerm1
+        else 
+            "AC" ++ payload.searchTerm1,
+    "BusinessPartnerIDByExtSystem" : if ((payload.systemName) == "VEEVA") 
+            "CT" ++ payload.businessPartnerIDByExtSystem
+        else 
+            "AC" ++ payload.businessPartnerIDByExtSystem,
         "to_BusinessPartnerRole": [
         {
             "BusinessPartnerRole": "FLCU01",
@@ -27,7 +45,7 @@ fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filte
             "PostalCode": address.postalCode,
             "CityName": address.cityName,
             "Language": "EN",
-            "Region": if (vk(address.region)[0] != null) vk(address.region)[0].S4HanaRegion else "", //logic
+            "Region": if (vk(address.region)[0] != null) vk(address.region)[0].S4HanaRegion else "",
             "to_PhoneNumber": address.phoneNumber map (phone) -> {
                 "PhoneNumber": phone.phoneNumber
                 },
@@ -61,6 +79,10 @@ fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filte
             //"SupplyingPlant": "520"
             }
         ]
+    },
+    "to_BuPaIdentification": payload.buPaIdentification map (item) ->{
+        "BPIdentificationType": item.bpIdentificationType,
+        "BPIdentificationNumber" : item.bpIdentificationNumber
     },
     "ICSMToStudyItem" : payload.icsmToStudyItem map (item) -> {
         "ProtocolID" : item.protocolID,

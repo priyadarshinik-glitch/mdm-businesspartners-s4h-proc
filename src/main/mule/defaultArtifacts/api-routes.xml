@@ -193,13 +193,13 @@ fun checkHeader(aVal, defVal) = if (isEmpty(aVal) or (aVal == null)) defVal else
 {
 	(vars.rocheCustomHeaders),
 	
-	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "Buniess_Partner : " ++ (payload.businessPartner)),
+	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "Business_Partner : " ++ (payload.businessPartner)),
 	dataClassificationType: checkHeader(vars.rocheCustomHeaders.dataClassificationType, "C2"),
 	interfaceId: checkHeader(vars.rocheCustomHeaders.interfaceId, ""),
 	sourceSite: checkHeader(vars.rocheCustomHeaders.sourceSite, ""),
 	correlationId: checkHeader(vars.rocheCustomHeaders.correlationId, correlationId),
-	sourceSystem: checkHeader(vars.rocheCustomHeaders.sourceSystem, " PAIRS/VEEVA"),
-	targetSystem: checkHeader(vars.rocheCustomHeaders.targetSystem, "S4/HANA"),
+	sourceSystem: checkHeader(vars.rocheCustomHeaders.sourceSystem, (payload.systemName)),
+	targetSystem: checkHeader(vars.rocheCustomHeaders.targetSystem, "S4Hana"),
 	
 } as Object {class: "java.util.HashMap"}]]></ee:set-variable>
 			</ee:variables>

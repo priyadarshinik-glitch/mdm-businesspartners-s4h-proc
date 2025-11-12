@@ -143,7 +143,7 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 		</http:request-connection>
 	</http:request-config>
 		<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="bfeb0a74-2ac0-4643-baac-fd37b6039595" >
-		<http:request-connection protocol="HTTPS" host="${bpClinicalSite.host}" port="${bpClinicalSite.port}" maxConnections="${bpClinicalSite.max}" connectionIdleTimeout="${bpClinicalSite.timeOut}" >
+		<http:request-connection protocol="HTTPS" host="${bpClinicalSite.host}" port="${bpClinicalSite.port}" maxConnections="${bpClinicalSite.max}" connectionIdleTimeout="${bpClinicalSite.timeOut}" tlsContext="tls-client-ssl-config">
 			<http:authentication >
 				<http:basic-authentication username="${secure::clientApp.clientId}" password="${secure::clientApp.clientSecret}" />
 			</http:authentication>

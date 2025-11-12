@@ -94,6 +94,6 @@ cache:
 bpClinicalSite:
   host: "dev-eur-rcn5.apis.roche.com"
   path: "/v1/clinicalSiteBP"
-  port: "37371"
+  port: "37537"
   max: "5"
-  timeOut: "30000"
+  timeOut: "125000"
