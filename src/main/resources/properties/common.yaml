@@ -59,6 +59,7 @@ logger:
     before.request: "before calling sys api"
     after.request: "after calling sys api"
     error: "Error while calling sys api"
+    flow: "Before calling bp clinical site flow"
   
 headers:
   allowedDefaultHeadersList: "RAPIVersion,RAdditionalInfo,RBatchId,RBusinessKeys,RCorrelationId,RDataClassificationType,REventDateTime,RInterfaceId,RIntergationName,RIntergationType,RLang,RPageId,RPageSize,RPreviousEventDateTime,RRegion,RReplyTo,RReplyToComponent,RReplyToCorrelationId,RReprocess,RReprocessCount,RRetryCount,RSeqId,RSourceSystem,RSourceSystemEnv,RTargetSystem"
