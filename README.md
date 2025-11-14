@@ -7,7 +7,7 @@ This is an example readme for a Mule project.  Make sure to fill out all the sec
 >
 > How to proceed now ? 
 >
-> Immediate Next Steps:
+> Immediate Next Steps :
 >
 > - Clone the code from above repositories on your local system - instruction how to do it you will find [here][clone-repo]
 > - Update the runtime version and connector versions (if required).
