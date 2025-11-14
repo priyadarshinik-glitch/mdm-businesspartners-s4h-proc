@@ -17,7 +17,7 @@
 		name="api-config"
 		raml="api.raml"
 		outboundHeadersMapName="outboundHeaders"
-		httpStatusVarName="httpStatus" api="mdm-customers-proc.raml"/>
+		httpStatusVarName="httpStatus" api="resource::282667d4-02ba-411e-b6be-1404360f3d9b:business-partners-s4h-proc-api:1.0.5:raml:zip:mdm-customers-proc.raml"/>
 
 	<http:listener-config
 		name="httpListenerConfig">
@@ -32,7 +32,12 @@
 			<http:response statusCode="#[vars.httpStatus default 200]">
 			</http:response>
 			<http:error-response statusCode="#[vars.httpStatus default 500]">
-				<http:body><![CDATA[#[payload]]]></http:body>
+				<http:body><![CDATA[#[output text/plain --- vars.desc default payload]]]></http:body>
+				<http:headers ><![CDATA[#[output application/json
+---
+{
+	"check" : error.description default payload
+}]]]></http:headers>
 			</http:error-response>
 		</http:listener>
 		<flow-ref doc:name="Prepare headers" doc:id="b088d9b3-a73c-4eb3-93c7-c9b85ebec452" name="capture-headers"/>
@@ -173,4 +178,35 @@ fun checkHeader(aVal, defVal) = if (isEmpty(aVal) or (aVal == null)) defVal else
 		<json-logger:logger doc:name="end info" doc:id="a0757711-06aa-490e-9dd8-14134fd39557" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.end')]" tracePoint="END"/>
 		<json-logger:logger doc:name="end debug" doc:id="896e8163-77f2-4232-8e51-49862a63715d" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businesspartner.navify.end') ++ &quot;-&quot; ++ write(payload,'application/json')]" tracePoint="END" priority="DEBUG"/>
     </flow>
+	<flow name="post:\businessPartners\icsm:application\json:api-config" doc:id="56c57c67-c25e-4801-9e44-12fb5162bd18" doc:description="This flow references to bp Clinical site execution flow ">
+		<json-logger:logger doc:name="start-info-logger" doc:id="bf86a1f0-bcce-4476-9fca-0c59489ca237" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.start')]" tracePoint="START"/>
+		<json-logger:logger doc:name="debug-log-start" doc:id="87de7e88-def2-4a19-b869-e50577d6d624" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.start') ++ write(payload,'application/json')]" tracePoint="START" priority="DEBUG"/>
+		<ee:transform doc:name="append-custom-headers" doc:id="e2fbda10-701f-41d9-b6c8-a3b86116fe55" >
+			<ee:message >
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="rocheCustomHeaders" ><![CDATA[%dw 2.0
+output application/java
+fun checkHeader(aVal, defVal) = if (isEmpty(aVal) or (aVal == null)) defVal else aVal
+
+---
+{
+	(vars.rocheCustomHeaders),
+	
+	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "Business_Partner : " ++ (payload.businessPartner)),
+	dataClassificationType: checkHeader(vars.rocheCustomHeaders.dataClassificationType, "C2"),
+	interfaceId: checkHeader(vars.rocheCustomHeaders.interfaceId, ""),
+	sourceSite: checkHeader(vars.rocheCustomHeaders.sourceSite, ""),
+	correlationId: checkHeader(vars.rocheCustomHeaders.correlationId, correlationId),
+	sourceSystem: checkHeader(vars.rocheCustomHeaders.sourceSystem, (payload.systemName)),
+	targetSystem: checkHeader(vars.rocheCustomHeaders.targetSystem, "S4Hana"),
+	
+} as Object {class: "java.util.HashMap"}]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<json-logger:logger doc:name="before-flow-referance" doc:id="a81b3104-389a-44e7-a3be-f150bf8affbf" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.flow')]"/>
+		<flow-ref doc:name="call-to-icsm-sub-flow" doc:id="3337cda6-5628-414f-9e33-0790c4535857" name="icsm-sysSub_Flow"/>
+		<json-logger:logger doc:name="end-debug-log" doc:id="71b00c9e-0fc8-4555-a279-7917d69ab01a" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.end') ++ write(payload,'application/json')]" tracePoint="END" priority="DEBUG"/>
+		<json-logger:logger doc:name="end-logger" doc:id="b42060d5-3d78-4a52-b864-0da99d31a35e" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.end')]" tracePoint="END"/>
+	</flow>
 </mule>

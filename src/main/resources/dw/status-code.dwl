@@ -1,0 +1,1 @@
+error.muleMessage.attributes.statusCode default ""

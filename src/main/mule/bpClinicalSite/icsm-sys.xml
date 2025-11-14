@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+
+	<sub-flow name="icsm-sysSub_Flow" doc:id="15af10cb-5c57-4494-98a5-080936f4370d" doc:description="This flow is used to request for Clinical site system API">
+		<json-logger:logger doc:name="before-transform" doc:id="a9ae6e5e-d5f0-458f-98aa-156b0033a369" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform')]" tracePoint="BEFORE_TRANSFORM"/>
+		<json-logger:logger doc:name="before-transform-debug" doc:id="c877bf45-05f2-4e10-96a3-c6cad3f20baa" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
+		<ee:transform doc:name="request-payload-mapping" doc:id="0ec2f760-247b-4539-8f24-9fd430e96c27" >
+			<ee:message >
+				<ee:set-payload resource="dw/clinicalSiteRequest-mapping.dwl" />
+			
+</ee:message>
+		</ee:transform>
+		<json-logger:logger doc:name="after-transform" doc:id="9c457c5a-c418-4095-9ece-8847fe485be8" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.transform')]" tracePoint="AFTER_TRANSFORM"/>
+		<json-logger:logger doc:name="after-transform-debug" doc:id="47ec658d-a3e5-44d2-a5d9-7e60f08e978a" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.transform') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="AFTER_TRANSFORM" priority="DEBUG"/>
+		<json-logger:logger doc:name="before-request" doc:id="de98905a-a4d9-4caf-8a69-6e3969766dc2" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.request')]" tracePoint="BEFORE_REQUEST"/>
+		<json-logger:logger doc:name="before-request-debug" doc:id="e9d00262-919a-4ad2-ba7d-d6bacf633b64" config-ref="JsonLoggerConfig" tracePoint="BEFORE_REQUEST" priority="DEBUG" message="#[Mule::p('logger.businessPartner.icsm.before.request') ++ write(payload,'application/json') default &quot;&quot;]"/>
+		<try doc:name="Try" doc:id="41b973e6-dc51-45a4-a375-10e3a14ebe3d">
+			<http:request method="POST" doc:name="request-businessPartner-sys" doc:id="dbac79b8-2afb-4755-ba8e-2a3881dbf417" config-ref="HTTP_Request_configuration" path="${bpClinicalSite.path}" responseTimeout="${bpClinicalSite.timeOut}">
+				<reconnect frequency="${bpClinicalSite.frequency}" count="${bpClinicalSite.retry}"/>
+				<http:headers><![CDATA[#[output application/java
+---
+{
+
+	"RBusinessKeys": vars.rocheCustomHeaders.businessKeys,
+	"RSourceSystem": vars.rocheCustomHeaders.sourceSystem,
+	"RTargetSystem": vars.rocheCustomHeaders.targetSystem,
+	"RInterfaceId": vars.rocheCustomHeaders.interfaceId,
+	"RSourceSite": vars.rocheCustomHeaders.sourceSite,
+	"RDataClassificationType": vars.rocheCustomHeaders.dataClassificationType,
+	"RCorrelationId": vars.rocheCustomHeaders.correlationId default correlationId,
+	"RVersion": vars.rocheCustomHeaders.RVersion default Mule::p('messageHeaders.RVersion'),
+	"RLang": vars.rocheCustomHeaders.RLang default Mule::p('messageHeaders.RLang'),
+	"RRegion": vars.rocheCustomHeaders.RRegion default Mule::p('messageHeaders.RRegion'),
+	"RDCType": vars.rocheCustomHeaders.RDCType default Mule::p('messageHeaders.RDCType'),
+	"REventDateTime": vars.rocheCustomHeaders.REventDateTime  default now(),
+	"RSourceSystemEnv": vars.rocheCustomHeaders.RSourceSystemEnv default Mule::p('messageHeaders.RSourceSystemEnv'),	
+}]]]></http:headers>
+			</http:request>
+			<error-handler>
+				<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="b3b216c6-8d7d-44cc-b7e4-2706f4aed080" type="ANY">
+					<json-logger:logger doc:name="error-log" doc:id="c59a3dc1-eb5b-4e6d-9477-ace9832c71d8" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.error')]" tracePoint="EXCEPTION" priority="ERROR" />
+					<ee:transform doc:name="errror" doc:id="9b664011-fd2d-4b59-8487-e24d5e20ed68">
+						<ee:message />
+						<ee:variables>
+							<ee:set-variable resource="dw/status-code.dwl" variableName="stat" />
+							<ee:set-variable resource="dw/error-description.dwl" variableName="desc" />
+						</ee:variables>
+					</ee:transform>
+					<async doc:name="asyncNotification" doc:id="211d76e4-a188-48b2-9807-04c602bd9f65">
+						<flow-ref doc:name="send-notification" doc:id="aec2e991-b3b6-4feb-9c48-fa1f678280c2" name="set-parameters-send-notification" />
+					</async>
+				</on-error-propagate>
+			</error-handler>
+		</try>
+		<json-logger:logger doc:name="after-request" doc:id="e7b4d918-4cf9-4a46-a00b-8198696832b9" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.request')]" tracePoint="AFTER_REQUEST"/>
+		<json-logger:logger doc:name="after-request-debug" doc:id="6f49c4e5-fb53-4229-a7f9-d835d5c0ec92" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.request') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
+	</sub-flow>
+</mule>

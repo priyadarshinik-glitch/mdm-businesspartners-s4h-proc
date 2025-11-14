@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="icsm-sys-test-suite.xml" />
+	<munit:test name="api-routes-test-suite-post:\businessPartners\icsm:application\json:api-configTest" doc:id="1b7d7650-0562-4be2-b27f-aa827d00dbe5" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="mock-request" doc:id="a712f090-077d-4f20-bd89-53546f1cce6b" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="POST" attributeName="method" />
+					<munit-tools:with-attribute whereValue="request-businessPartner-sys" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('bpClinicalSite.json')]" mediaType="application/json" />
+				</munit-tools:then-return>
+			
+</munit-tools:mock-when>
+		
+</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="set-payload" doc:id="2170c677-60a9-4cd8-926c-174980397a8f" >
+				<munit:payload value="#[MunitTools::getResourceAsString('bpClinicalSiteRequest.json')]" mediaType="application/json" />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to post:\businessPartners\icsm:application\json:api-config" doc:id="1d3e3c0d-c7e8-47fb-89d8-1aaf75e693e6" name="post:\businessPartners\icsm:application\json:api-config" />
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="assert-payload" doc:id="e6ceea77-bb52-40c6-a80e-17265621f5de" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('bpClinicalSite.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
+		</munit:validation>
+	</munit:test>
+	<munit:test name="api-routes-test-suite-post:\businessPartners\icsm:application\json:api-configTestError" doc:id="597faf7a-42a8-4fc0-b452-3130659a57b5" description="Test" >
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="mock-request" doc:id="666f65f2-db7f-46bc-9557-b7ba00a5ac6d" processor="http:request" >
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="POST" attributeName="method" />
+					<munit-tools:with-attribute whereValue="request-businessPartner-sys" attributeName="doc:name" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#[MunitTools::getResourceAsString('bpClinicalSite.json')]" mediaType="application/json" />
+					<munit-tools:error typeId="HTTP:CONNECTIVITY" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<munit:set-event doc:name="set-payload" doc:id="c9822f6d-782a-46b7-a418-77d539936790" >
+				<munit:payload value="#[MunitTools::getResourceAsString('bpClinicalSiteRequest.json')]" mediaType="application/json" />
+			</munit:set-event>
+			<try doc:name="Try" doc:id="8c74f304-e51f-48da-b903-3b74e63f44d8" >
+				<flow-ref doc:name="Flow-ref to post:\businessPartners\icsm:application\json:api-config" doc:id="6cf99960-412e-437e-9914-7a76d3ad38eb" name="post:\businessPartners\icsm:application\json:api-config" />
+				<error-handler >
+					<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="e4ce49d3-3055-42ea-83e9-6ed27904cb32" type="ANY"/>
+				</error-handler>
+			</try>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="assert-payload" doc:id="dc6c0543-08e2-4ca8-ab8e-70529f756784" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('bpClinicalSite.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' />
+		</munit:validation>
+	</munit:test>
+
+
+</mule>
