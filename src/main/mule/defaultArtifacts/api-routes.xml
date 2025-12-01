@@ -193,7 +193,7 @@ fun checkHeader(aVal, defVal) = if (isEmpty(aVal) or (aVal == null)) defVal else
 {
 	(vars.rocheCustomHeaders),
 	
-	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "Business_Partner : " ++ (payload.businessPartner)),
+	businessKeys: checkHeader(vars.rocheCustomHeaders.businessKeys, "Business_Partner : " ++ payload.businessPartner default ""),
 	dataClassificationType: checkHeader(vars.rocheCustomHeaders.dataClassificationType, "C2"),
 	interfaceId: checkHeader(vars.rocheCustomHeaders.interfaceId, ""),
 	sourceSite: checkHeader(vars.rocheCustomHeaders.sourceSite, ""),

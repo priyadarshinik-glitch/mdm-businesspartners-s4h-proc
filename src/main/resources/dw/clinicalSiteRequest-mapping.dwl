@@ -8,8 +8,9 @@ fun chunk40(text) =
     (text scan /(.{1,40})(?:\s+|$)/)
         map ($[0])                 
         map (trim($))            
- 
 var chunks = chunk40(payload.organizationBPName1)
+ 
+ 
 ---
 {
     "BusinessPartner" :  if ((payload.systemName) == "VEEVA") 
@@ -82,10 +83,15 @@ var chunks = chunk40(payload.organizationBPName1)
             }
         ]
     },
-    "to_BuPaIdentification": payload.buPaIdentification map (item) ->{
-        "BPIdentificationType": item.bpIdentificationType,
-        "BPIdentificationNumber" : item.bpIdentificationNumber
-    },
+    "to_BuPaIdentification": [
+        {
+            "BPIdentificationType": 
+                if (payload.systemName == "VEEVA") "YVEEVA"
+                else if (payload.systemName == "PAIRS")"YPAIRS"
+                else "",
+            "BPIdentificationNumber": (payload.businessPartner[2 to -1] as Number)
+        }
+    ],
     "ICSMToStudyItem" : payload.icsmToStudyItem map (item) -> {
         "ProtocolID" : item.protocolID,
         "SiteID" : item.siteID,

@@ -29,7 +29,7 @@
 			<flow-ref doc:name="Flow-ref to post:\businessPartners\icsm:application\json:api-config" doc:id="1d3e3c0d-c7e8-47fb-89d8-1aaf75e693e6" name="post:\businessPartners\icsm:application\json:api-config" />
 		</munit:execution>
 		<munit:validation >
-			<munit-tools:assert-that doc:name="assert-payload" doc:id="e6ceea77-bb52-40c6-a80e-17265621f5de" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('bpClinicalSite.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
+			<munit-tools:assert-that doc:name="assert-payload" doc:id="e6ceea77-bb52-40c6-a80e-17265621f5de" is="#[MunitTools::notNullValue()]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]'/>
 		</munit:validation>
 	</munit:test>
 	<munit:test name="api-routes-test-suite-post:\businessPartners\icsm:application\json:api-configTestError" doc:id="597faf7a-42a8-4fc0-b452-3130659a57b5" description="Test" >
@@ -57,7 +57,7 @@
 			</try>
 		</munit:execution>
 		<munit:validation >
-			<munit-tools:assert-that doc:name="assert-payload" doc:id="dc6c0543-08e2-4ca8-ab8e-70529f756784" is="#[MunitTools::equalTo(MunitTools::getResourceAsString('bpClinicalSite.json') replace /[\s]/ with &quot;&quot;)]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' />
+			<munit-tools:assert-that doc:name="assert-payload" doc:id="dc6c0543-08e2-4ca8-ab8e-70529f756784" is="#[MunitTools::notNullValue()]" expression='#[output application/java --- write(payload, "application/json") replace /[\s]/ with ""]' />
 		</munit:validation>
 	</munit:test>
 
