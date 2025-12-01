@@ -10,13 +10,13 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 	<sub-flow name="icsm-sysSub_Flow" doc:id="15af10cb-5c57-4494-98a5-080936f4370d" doc:description="This flow is used to request for Clinical site system API">
 		<json-logger:logger doc:name="before-transform" doc:id="a9ae6e5e-d5f0-458f-98aa-156b0033a369" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform')]" tracePoint="BEFORE_TRANSFORM"/>
 		<json-logger:logger doc:name="before-transform-debug" doc:id="c877bf45-05f2-4e10-96a3-c6cad3f20baa" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
-		<set-variable value="#[payload.businessPartner]" doc:name="set-bp" doc:id="8e4d23c7-4f18-4cec-9029-5cf8aaaaa861" variableName="businessPartner"/>
 		<ee:transform doc:name="request-payload-mapping" doc:id="0ec2f760-247b-4539-8f24-9fd430e96c27" >
 			<ee:message >
 				<ee:set-payload resource="dw/clinicalSiteRequest-mapping.dwl" />
 			
 </ee:message>
 		</ee:transform>
+		<set-variable value="#[payload.BusinessPartner]" doc:name="set-bp" doc:id="8e4d23c7-4f18-4cec-9029-5cf8aaaaa861" variableName="businessPartner" />
 		<json-logger:logger doc:name="after-transform" doc:id="9c457c5a-c418-4095-9ece-8847fe485be8" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.transform')]" tracePoint="AFTER_TRANSFORM"/>
 		<json-logger:logger doc:name="after-transform-debug" doc:id="47ec658d-a3e5-44d2-a5d9-7e60f08e978a" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.transform') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="AFTER_TRANSFORM" priority="DEBUG"/>
 		<json-logger:logger doc:name="before-request" doc:id="de98905a-a4d9-4caf-8a69-6e3969766dc2" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.request')]" tracePoint="BEFORE_REQUEST"/>
