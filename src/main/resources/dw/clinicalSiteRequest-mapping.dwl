@@ -4,6 +4,13 @@ var currentTime = now()
 fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filter ((entry) ->
     entry.regionCode == sm 
 )
+fun chunk40(text) =
+    (text scan /(.{1,40})(?:\s+|$)/)
+        map ($[0])                 
+        map (trim($))            
+var chunks = chunk40(payload.organizationBPName1)
+ 
+ 
 ---
 {
     "BusinessPartner" :  if ((payload.systemName) == "VEEVA") 
@@ -16,14 +23,10 @@ fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filte
             "AC" ++ payload.customer,
     "BusinessPartnerCategory": "2",
     "BusinessPartnerGrouping" : payload.businessPartnerGrouping,
-    "OrganizationBPName1" :  if (sizeOf(payload.organizationBPName1) > 0) 
-            (payload.organizationBPName1)[0 to (min([39, sizeOf(payload.organizationBPName1) - 1]))] 
-        else 
-            "",
-    "OrganizationBPName2" : if (sizeOf(payload.organizationBPName1 default "") >= 41) 
-            (payload.organizationBPName1)[40 to (min([79, sizeOf(payload.organizationBPName1 default "") - 1]))] 
-        else 
-            "",
+    "OrganizationBPName1" : chunks[0] default "",
+    "OrganizationBPName2" : chunks[1] default "",
+    "OrganizationBPName3" : chunks[2] default "",
+    "OrganizationBPName4" : chunks[3] default "",
     "SearchTerm1" : if ((payload.systemName) == "VEEVA") 
             "CT" ++ payload.searchTerm1
         else 
@@ -80,10 +83,15 @@ fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filte
             }
         ]
     },
-    "to_BuPaIdentification": payload.buPaIdentification map (item) ->{
-        "BPIdentificationType": item.bpIdentificationType,
-        "BPIdentificationNumber" : item.bpIdentificationNumber
-    },
+    "to_BuPaIdentification": [
+        {
+            "BPIdentificationType": 
+                if (payload.systemName == "VEEVA") "YVEEVA"
+                else if (payload.systemName == "PAIRS")"YPAIRS"
+                else "",
+            "BPIdentificationNumber": (payload.businessPartner[2 to -1] as Number)
+        }
+    ],
     "ICSMToStudyItem" : payload.icsmToStudyItem map (item) -> {
         "ProtocolID" : item.protocolID,
         "SiteID" : item.siteID,
