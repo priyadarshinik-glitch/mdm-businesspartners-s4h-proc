@@ -1,46 +1,47 @@
 {
-        "systemName": "VEEVA or PAIRS",
-        "businessPartner": "CT999977",
-        "customer": "CT999977",
-        "businessPartnerGrouping": "YST1",
-        "organizationBPName1": "Roche Diagnostics test fas",
-        "searchTerm1": "CT999977",
-        "businessPartnerIDByExtSystem": "CT999977",
-        "businessPartnerAddress": [
+    "systemName": "VEEVA",
+    "businessPartner": "999977",
+    "customer": "999977",
+    "businessPartnerGrouping": "YST1",
+    "organizationBPName1": "Roche Diagnostics test fas my name is Sanika I am working in Roche",
+    "searchTerm1": "999977",
+    "businessPartnerIDByExtSystem": "999977",
+    "businessPartnerAddress": [
+        {
+            "country": "CH",
+            "streetName": "whitefield",
+            "postalCode": "1234",
+            "cityName": "Basel",
+            "region": "BL",
+            "phoneNumber": [
                 {
-                        "country": "CH",
-                        "streetName": "whitefield",
-                        "postalCode": "1234",
-                        "cityName": "Basel",
-                        "region": "BL",
-                        "phoneNumber": [
-                                {
-                                        "phoneNumber": "123456789"
-                                }
-                        ],
-                        "emailAddress": [
-                                {
-                                        "emailAddress": "test@test.com"
-                                }
-                        ]
+                    "phoneNumber": "123456789"
                 }
-        ],
-        "icsmToStudyItem": [
+            ],
+            "emailAddress": [
                 {
-                        "protocolID": "GO42661",
-                        "siteID": "US99",
-                        "siteStatus": "S2",
-                        "contactPerson1Title": "Title 11",
-                        "contactPerson1FirstName": "First Name 1",
-                        "contactPerson1LastName": "Last Name 1",
-                        "contactPerson2Title": "Title 2",
-                        "contactPerson2FirstName": "First Name 2",
-                        "contactPerson2LastName": "Last Name 2"
+                    "emailAddress": "test@test.com"
                 }
-        ]
+            ]
+        }
+    ],
+    "buPaIdentification": [
+        {
+            "bpIdentificationType": "xyz",
+            "bpIdentificationNumber": "999977"
+        }
+    ],
+    "icsmToStudyItem": [
+        {
+            "protocolID": "GO42661",
+            "siteID": "US99",
+            "siteStatus": "S2",
+            "contactPerson1Title": "Title 11",
+            "contactPerson1FirstName": "First Name 1",
+            "contactPerson1LastName": "Last Name 1",
+            "contactPerson2Title": "Title 2",
+            "contactPerson2FirstName": "First Name 2",
+            "contactPerson2LastName": "Last Name 2"
+        }
+    ]
 }
- 
- 
- 	
-
-

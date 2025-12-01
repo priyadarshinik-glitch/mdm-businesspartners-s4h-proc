@@ -2,7 +2,7 @@
 output application/json
 ---
 {
-        "businessPartner": (vars.businessPartner[2 to -1] as Number),
+        "businessPartner": vars.businessPartner,
         "statusCode": if (vars.desc == null) 
             attributes.statusCode
         else 
