@@ -4,9 +4,9 @@ output application/json
 {
         "businessPartner": vars.businessPartner,
         "statusCode": if (vars.desc == null) 
-            attributes.statusCode
+            attributes.statusCode as String
         else 
-            vars.stat,
+            vars.httpStatus as String,
         "statusMessage":
         if (vars.desc == null) 
             "Data is posted to the S4H system successfully"
