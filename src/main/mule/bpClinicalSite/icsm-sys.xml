@@ -44,12 +44,12 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 }]]]></http:headers>
 			</http:request>
 			<error-handler>
-				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="d3e1ca6a-f2c9-4c43-8c77-c02d43477149" >
+				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="d3e1ca6a-f2c9-4c43-8c77-c02d43477149" type="ANY">
 					<ee:transform doc:name="error" doc:id="e1c2a1d9-dc0f-4782-8203-d0ccdb6f13d9">
 						<ee:message />
 						<ee:variables>
-							<ee:set-variable variableName="stat"><![CDATA[error.muleMessage.attributes.statusCode default ""]]></ee:set-variable>
 							<ee:set-variable variableName="desc"><![CDATA[error.description default ""]]></ee:set-variable>
+							<ee:set-variable variableName="httpStatus" ><![CDATA[error.muleMessage.attributes.statusCode default ""]]></ee:set-variable>
 						</ee:variables>
 					</ee:transform>
 					<json-logger:logger doc:name="error-log" doc:id="c59a3dc1-eb5b-4e6d-9477-ace9832c71d8" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.error')]" tracePoint="EXCEPTION" priority="ERROR" />

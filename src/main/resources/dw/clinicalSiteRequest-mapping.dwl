@@ -9,7 +9,23 @@ fun chunk40(text) =
         map ($[0])                 
         map (trim($))            
 var chunks = chunk40(payload.organizationBPName1)
- 
+
+var streetText = payload.businessPartnerAddress[0].streetName 
+fun splitStreet(text) =
+    do {
+        var first = trim((text scan /(.{1,60})(?:\s+|$)/)[0][0] default "")
+        var remaining1 = trim(text replace first with "")
+        var second = trim((remaining1 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var remaining2 = trim(remaining1 replace second with "")
+        var third = trim((remaining2 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var remaining3 = trim(remaining2 replace third with "")
+        var fourth = trim((remaining3 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var remaining4 = trim(remaining3 replace fourth with "")
+        var fifth = remaining4 default "" 
+        ---
+        [first, second, third, fourth, fifth]
+    }
+var chunk = splitStreet(streetText)    
  
 ---
 {
@@ -44,7 +60,11 @@ var chunks = chunk40(payload.organizationBPName1)
         ],
         "to_BusinessPartnerAddress": payload.businessPartnerAddress map (address) -> {
             "Country": address.country,
-            "StreetName": address.streetName,
+            "StreetName": chunk[0] default "",
+            "StreetPrefixName": chunk[1] default "",
+            "AdditionalStreetPrefixName": chunk[2] default "",
+            "StreetSuffixName": chunk[3] default "",
+            "AdditionalStreetSuffixName": chunk[4] default "",
             "PostalCode": address.postalCode,
             "CityName": address.cityName,
             "Language": "EN",
@@ -74,7 +94,7 @@ var chunks = chunk40(payload.organizationBPName1)
             //"SupplyingPlant": ""
             },
                         {
-            "SalesOrganization": "520" ,
+            "SalesOrganization": "A520" ,
             "DistributionChannel": "10",
             "Division": "10",
             "CustomerGroup": "",
@@ -89,7 +109,7 @@ var chunks = chunk40(payload.organizationBPName1)
                 if (payload.systemName == "VEEVA") "YVEEVA"
                 else if (payload.systemName == "PAIRS")"YPAIRS"
                 else "",
-            "BPIdentificationNumber": (payload.businessPartner[2 to -1] as Number)
+            "BPIdentificationNumber": payload.businessPartner
         }
     ],
     "ICSMToStudyItem" : payload.icsmToStudyItem map (item) -> {

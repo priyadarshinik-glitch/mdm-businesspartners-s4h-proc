@@ -1,5 +1,5 @@
 {
-    "businessPartner": 999977,
-    "statusCode": null,
+    "businessPartner": "999977",
+    "statusCode": "201",
     "statusMessage": "Data is posted to the S4H system successfully"
 }
