@@ -31,13 +31,8 @@
 			path="${http.basePath}">
 			<http:response statusCode="#[vars.httpStatus default 200]">
 			</http:response>
-			<http:error-response statusCode="#[vars.httpStatus default 500]" reasonPhrase='#[error.errorType.identifier default ""]'>
-				<http:body><![CDATA[#[output text/plain --- vars.desc default payload]]]></http:body>
-				<http:headers ><![CDATA[#[output application/json
----
-{
-	"check" : error.description default payload
-}]]]></http:headers>
+			<http:error-response statusCode="#[vars.httpStatus default 500]">
+				<http:body><![CDATA[#[vars.desc]]]></http:body>
 			</http:error-response>
 		</http:listener>
 		<flow-ref doc:name="Prepare headers" doc:id="b088d9b3-a73c-4eb3-93c7-c9b85ebec452" name="capture-headers"/>

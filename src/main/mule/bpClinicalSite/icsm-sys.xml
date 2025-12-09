@@ -10,7 +10,6 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 	<sub-flow name="icsm-sysSub_Flow" doc:id="15af10cb-5c57-4494-98a5-080936f4370d" doc:description="This flow is used to request for Clinical site system API">
 		<json-logger:logger doc:name="before-transform" doc:id="a9ae6e5e-d5f0-458f-98aa-156b0033a369" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform')]" tracePoint="BEFORE_TRANSFORM"/>
 		<json-logger:logger doc:name="before-transform-debug" doc:id="c877bf45-05f2-4e10-96a3-c6cad3f20baa" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.before.transform') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="BEFORE_TRANSFORM" priority="DEBUG"/>
-		<set-variable value="#[payload.businessPartner]" doc:name="set-bp" doc:id="8e4d23c7-4f18-4cec-9029-5cf8aaaaa861" variableName="businessPartner" />
 		<ee:transform doc:name="request-payload-mapping" doc:id="0ec2f760-247b-4539-8f24-9fd430e96c27" >
 			<ee:message >
 				<ee:set-payload resource="dw/clinicalSiteRequest-mapping.dwl" />
@@ -44,24 +43,18 @@ http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/htt
 }]]]></http:headers>
 			</http:request>
 			<error-handler>
-				<on-error-continue enableNotifications="true" logException="true" doc:name="On Error Continue" doc:id="d3e1ca6a-f2c9-4c43-8c77-c02d43477149" type="ANY">
-					<ee:transform doc:name="error" doc:id="e1c2a1d9-dc0f-4782-8203-d0ccdb6f13d9">
+				<on-error-propagate enableNotifications="true" logException="true" doc:name="On Error Propagate" doc:id="66cb3f07-3bdb-461f-9bda-2c3a13519ebd" type="ANY">
+										<ee:transform doc:name="error" doc:id="e1c2a1d9-dc0f-4782-8203-d0ccdb6f13d9">
 						<ee:message />
 						<ee:variables>
-							<ee:set-variable variableName="desc"><![CDATA[error.description default ""]]></ee:set-variable>
-							<ee:set-variable variableName="httpStatus" ><![CDATA[error.muleMessage.attributes.statusCode default ""]]></ee:set-variable>
+							<ee:set-variable variableName="desc"><![CDATA[error.muleMessage.typedValue default ""]]></ee:set-variable>
+							<ee:set-variable variableName="httpStatus"><![CDATA[error.muleMessage.attributes.statusCode default ""]]></ee:set-variable>
 						</ee:variables>
 					</ee:transform>
 					<json-logger:logger doc:name="error-log" doc:id="c59a3dc1-eb5b-4e6d-9477-ace9832c71d8" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.error')]" tracePoint="EXCEPTION" priority="ERROR" />
-				</on-error-continue>
+				</on-error-propagate>
 			</error-handler>
 		</try>
-		<ee:transform doc:name="response-mapping" doc:id="736d48fe-a553-4e60-9953-24b8c2bcc3b1" >
-			<ee:message >
-				<ee:set-payload resource="dw/response-mapping.dwl" />
-			
-</ee:message>
-		</ee:transform>
 		<json-logger:logger doc:name="after-request" doc:id="e7b4d918-4cf9-4a46-a00b-8198696832b9" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.request')]" tracePoint="AFTER_REQUEST"/>
 		<json-logger:logger doc:name="after-request-debug" doc:id="6f49c4e5-fb53-4229-a7f9-d835d5c0ec92" config-ref="JsonLoggerConfig" message="#[Mule::p('logger.businessPartner.icsm.after.request') ++ write(payload,'application/json') default &quot;&quot;]" tracePoint="AFTER_REQUEST" priority="DEBUG"/>
 	</sub-flow>
