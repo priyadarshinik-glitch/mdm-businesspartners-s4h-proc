@@ -90,7 +90,7 @@ var chunk = splitStreet(streetText)
             "DistributionChannel": "10",
             "Division": "10",
             "CustomerGroup": "",
-            "Currency": "USD",
+            "Currency": "CHF",
             //"SupplyingPlant": ""
             },
                         {
@@ -116,11 +116,11 @@ var chunk = splitStreet(streetText)
         "ProtocolID" : item.protocolID,
         "SiteID" : item.siteID,
         "SiteStatus" : item.siteStatus,
-        "ContactPerson1Title" : item.contactPerson1Title,
-        "ContactPerson1FirstName" : item.contactPerson1FirstName,
-        "ContactPerson1LastName" : item.contactPerson1LastName,
-        "ContactPerson2Title" : item.contactPerson2Title,
-        "ContactPerson2FirstName" : item.contactPerson2FirstName,
-        "ContactPerson2LastName" : item.contactPerson2LastName
+        "ContactPerson1Title" : item.contactPerson1Title  default "",
+        "ContactPerson1FirstName" : item.contactPerson1FirstName  default "",
+        "ContactPerson1LastName" : item.contactPerson1LastName  default "",
+        "ContactPerson2Title" : item.contactPerson2Title  default "",
+        "ContactPerson2FirstName" : item.contactPerson2FirstName  default "",
+        "ContactPerson2LastName" : item.contactPerson2LastName  default ""
     }
 }
