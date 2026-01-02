@@ -31,7 +31,7 @@
 			path="${http.basePath}">
 			<http:response statusCode="#[vars.httpStatus default 200]">
 			</http:response>
-			<http:error-response statusCode="#[vars.httpStatus default 500]">
+			<http:error-response statusCode="#[vars.stat default 500]">
 				<http:body><![CDATA[#[vars.desc]]]></http:body>
 			</http:error-response>
 		</http:listener>
