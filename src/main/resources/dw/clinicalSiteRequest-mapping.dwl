@@ -89,7 +89,7 @@ var chunk = splitStreet(streetText)
             "SalesOrganization": "A321" ,
             "DistributionChannel": "10",
             "Division": "10",
-            "CustomerGroup": "",
+            "CustomerGroup": "BG",
             "Currency": "CHF",
             //"SupplyingPlant": ""
             },
@@ -97,7 +97,7 @@ var chunk = splitStreet(streetText)
             "SalesOrganization": "A520" ,
             "DistributionChannel": "10",
             "Division": "10",
-            "CustomerGroup": "",
+            "CustomerGroup": "BG",
             "Currency": "USD",
             //"SupplyingPlant": "520"
             }
