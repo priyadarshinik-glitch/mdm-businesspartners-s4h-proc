@@ -13,13 +13,13 @@ var chunks = chunk40(payload.organizationBPName1)
 var streetText = payload.businessPartnerAddress[0].streetName 
 fun splitStreet(text) =
     do {
-        var first = trim((text scan /(.{1,60})(?:\s+|$)/)[0][0] default "")
+        var first = trim((text scan /(.{1,34})(?:\s+|$)/)[0][0] default "")
         var remaining1 = trim(text replace first with "")
-        var second = trim((remaining1 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var second = trim((remaining1 scan /(.{1,34})(?:\s+|$)/)[0][0] default "")
         var remaining2 = trim(remaining1 replace second with "")
-        var third = trim((remaining2 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var third = trim((remaining2 scan /(.{1,34})(?:\s+|$)/)[0][0] default "")
         var remaining3 = trim(remaining2 replace third with "")
-        var fourth = trim((remaining3 scan /(.{1,40})(?:\s+|$)/)[0][0] default "")
+        var fourth = trim((remaining3 scan /(.{1,34})(?:\s+|$)/)[0][0] default "")
         var remaining4 = trim(remaining3 replace fourth with "")
         var fifth = remaining4 default "" 
         ---
@@ -103,7 +103,7 @@ var chunk = splitStreet(streetText)
             }
         ]
     },
-    "to_BuPaIdentification": [
+    ("to_BuPaIdentification": [
         {
             "BPIdentificationType": 
                 if (payload.systemName == "VEEVA") "YVEEVA"
@@ -111,7 +111,7 @@ var chunk = splitStreet(streetText)
                 else "",
             "BPIdentificationNumber": payload.businessPartner
         }
-    ],
+    ])if(payload.scenario == "Create"),
     "ICSMToStudyItem" : payload.icsmToStudyItem map (item) -> {
         "ProtocolID" : item.protocolID,
         "SiteID" : item.siteID,
