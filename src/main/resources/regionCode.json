@@ -60,7 +60,7 @@
     "regionName": "Wa",
     "countryName": "Australia",
     "country2DigitCode": "AU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "WA"
   },
   {
     "regionCode": "Wasit",
@@ -2412,391 +2412,391 @@
     "regionName": "Ak",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AK"
   },
   {
     "regionCode": "Al",
     "regionName": "Al",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AL"
   },
   {
     "regionCode": "Ar",
     "regionName": "Ar",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AR"
   },
   {
     "regionCode": "As",
     "regionName": "As",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AS"
   },
   {
     "regionCode": "Az",
     "regionName": "Az",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AZ"
   },
   {
     "regionCode": "Ca",
     "regionName": "Ca",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CA"
   },
   {
     "regionCode": "Co",
     "regionName": "Co",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CO"
   },
   {
     "regionCode": "Ct",
     "regionName": "Ct",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CT"
   },
   {
     "regionCode": "Dc",
     "regionName": "Dc",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "DC"
   },
   {
     "regionCode": "De",
     "regionName": "De",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "DE"
   },
   {
     "regionCode": "Fl",
     "regionName": "Fl",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "FL"
   },
   {
     "regionCode": "Ga",
     "regionName": "Ga",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "GA"
   },
   {
     "regionCode": "Gu",
     "regionName": "Gu",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "GU"
   },
   {
     "regionCode": "Hi",
     "regionName": "Hi",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "HI"
   },
   {
     "regionCode": "Ia",
     "regionName": "Ia",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "IA"
   },
   {
     "regionCode": "Id",
     "regionName": "Id",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "ID"
   },
   {
     "regionCode": "Il",
     "regionName": "Il",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "IL"
   },
   {
     "regionCode": "In",
     "regionName": "In",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "IN"
   },
   {
     "regionCode": "Ks",
     "regionName": "Ks",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KS"
   },
   {
     "regionCode": "Ky",
     "regionName": "Ky",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KY"
   },
   {
     "regionCode": "La",
     "regionName": "La",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "LA"
   },
   {
     "regionCode": "Ma",
     "regionName": "Ma",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MA"
   },
   {
     "regionCode": "Md",
     "regionName": "Md",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MD"
   },
   {
     "regionCode": "Me",
     "regionName": "Me",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "ME"
   },
   {
     "regionCode": "Mi",
     "regionName": "Mi",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MI"
   },
   {
     "regionCode": "Mn",
     "regionName": "Mn",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MN"
   },
   {
     "regionCode": "Mo",
     "regionName": "Mo",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MO"
   },
   {
     "regionCode": "Mp",
     "regionName": "Mp",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MP"
   },
   {
     "regionCode": "Ms",
     "regionName": "Ms",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MS"
   },
   {
     "regionCode": "Mt",
     "regionName": "Mt",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MT"
   },
   {
     "regionCode": "Nc",
     "regionName": "Nc",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NC"
   },
   {
     "regionCode": "Nd",
     "regionName": "Nd",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "ND"
   },
   {
     "regionCode": "Ne",
     "regionName": "Ne",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NE"
   },
   {
     "regionCode": "Nh",
     "regionName": "Nh",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NH"
   },
   {
     "regionCode": "Nj",
     "regionName": "Nj",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NJ"
   },
   {
     "regionCode": "Nm",
     "regionName": "Nm",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NM"
   },
   {
     "regionCode": "Nv",
     "regionName": "Nv",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NV"
   },
   {
     "regionCode": "Ny",
     "regionName": "Ny",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NY"
   },
   {
     "regionCode": "Oh",
     "regionName": "Oh",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "OH"
   },
   {
     "regionCode": "Ok",
     "regionName": "Ok",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "OK"
   },
   {
     "regionCode": "Or",
     "regionName": "Or",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "OR"
   },
   {
     "regionCode": "Pa",
     "regionName": "Pa",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PA"
   },
   {
     "regionCode": "Pr",
     "regionName": "Pr",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PR"
   },
   {
     "regionCode": "Ri",
     "regionName": "Ri",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "RI"
   },
   {
     "regionCode": "Sc",
     "regionName": "Sc",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SC"
   },
   {
     "regionCode": "Sd",
     "regionName": "Sd",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SD"
   },
   {
     "regionCode": "Tn",
     "regionName": "Tn",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TN"
   },
   {
     "regionCode": "Tx",
     "regionName": "Tx",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TX"
   },
   {
     "regionCode": "Ut",
     "regionName": "Ut",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "UT"
   },
   {
     "regionCode": "Va",
     "regionName": "Va",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "VA"
   },
   {
     "regionCode": "Vi",
     "regionName": "Vi",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "VI"
   },
   {
     "regionCode": "Vt",
     "regionName": "Vt",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "VT"
   },
   {
     "regionCode": "Wa",
     "regionName": "Wa",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "WA"
   },
   {
     "regionCode": "Wi",
     "regionName": "Wi",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "WI"
   },
   {
     "regionCode": "Wv",
     "regionName": "Wv",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "WV"
   },
   {
     "regionCode": "Wy",
     "regionName": "Wy",
     "countryName": "Usa",
     "country2DigitCode": "US",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "WY"
   }
 ]
