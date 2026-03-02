@@ -2,7 +2,7 @@
 output application/json
 var currentTime = now()
 fun vk (sm) = (readUrl("classpath://regionCode.json", "application/json")) filter ((entry) ->
-    entry.regionCode == sm 
+    lower(entry.regionCode default "") == lower(sm default "")
 )
 fun chunk40(text) =
     (text scan /(.{1,40})(?:\s+|$)/)
