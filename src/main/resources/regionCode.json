@@ -1768,644 +1768,644 @@
     "regionName": "Aguascalientes",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "AGS"
   },
   {
     "regionCode": "Bc",
     "regionName": "Baja California",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "BC"
   },
   {
     "regionCode": "Bcs",
     "regionName": "Baja California S",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "BCS"
   },
   {
     "regionCode": "Chi",
     "regionName": "Chihuahua",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CHI"
   },
   {
     "regionCode": "Chs",
     "regionName": "Chiapas",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CHS"
   },
   {
     "regionCode": "Cmp",
     "regionName": "Campeche",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CMP"
   },
   {
     "regionCode": "Cmx",
     "regionName": "Ciudad De Mexico",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "CMX"
   },
   {
     "regionCode": "Coa",
     "regionName": "Coahuila",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "COA"
   },
   {
     "regionCode": "Col",
     "regionName": "Colima",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "COL"
   },
   {
     "regionCode": "Df",
     "regionName": "Distrito Federal",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "DF"
   },
   {
     "regionCode": "Dgo",
     "regionName": "Durango",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "DGO"
   },
   {
     "regionCode": "Gro",
     "regionName": "Guerrero",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "GRO"
   },
   {
     "regionCode": "Gto",
     "regionName": "Guanajuato",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "GTO"
   },
   {
     "regionCode": "Hgo",
     "regionName": "Hidalgo",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "HGO"
   },
   {
     "regionCode": "Jal",
     "regionName": "Jalisco",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "JAL"
   },
   {
     "regionCode": "Mch",
     "regionName": "Michoacan",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MCH"
   },
   {
     "regionCode": "Mex",
     "regionName": "Estado De Mexico",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MEX"
   },
   {
     "regionCode": "Mor",
     "regionName": "Morelos",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MOR"
   },
   {
     "regionCode": "Nay",
     "regionName": "Nayarit",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NAY"
   },
   {
     "regionCode": "Nl",
     "regionName": "Nuevo Leon",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "NL"
   },
   {
     "regionCode": "Oax",
     "regionName": "Oaxaca",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "OAX"
   },
   {
     "regionCode": "Pue",
     "regionName": "Puebla",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PUE"
   },
   {
     "regionCode": "Qr",
     "regionName": "Quintana Roo",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "QR"
   },
   {
     "regionCode": "Qro",
     "regionName": "Queretaro",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "QRO"
   },
   {
     "regionCode": "Sin",
     "regionName": "Sinaloa",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SIN"
   },
   {
     "regionCode": "Slp",
     "regionName": "San Luis Potosi",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SLP"
   },
   {
     "regionCode": "Son",
     "regionName": "Sonora",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SON"
   },
   {
     "regionCode": "Tab",
     "regionName": "Tabasco",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TAB"
   },
   {
     "regionCode": "Tlx",
     "regionName": "Tlaxcala",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TLX"
   },
   {
     "regionCode": "Tms",
     "regionName": "Tamaulipas",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TMS"
   },
   {
     "regionCode": "Ver",
     "regionName": "Veracruz",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "VER"
   },
   {
     "regionCode": "Yuc",
     "regionName": "Yucatan",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "YUC"
   },
   {
     "regionCode": "Zac",
     "regionName": "Zacatecas",
     "countryName": "Mexico",
     "country2DigitCode": "MX",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "ZAC"
   },
   {
     "regionCode": "Federal Territory Of Labuan",
     "regionName": "Federal Territory Of Labuan",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "LAB"
   },
   {
     "regionCode": "Federal Territory Of Putrajaya",
     "regionName": "Federal Territory Of Putrajaya",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PJY"
   },
   {
     "regionCode": "Fed. Territory Of Kuala Lumpur",
     "regionName": "Fed. Territory Of Kuala Lumpur",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KUL"
   },
   {
     "regionCode": "Johor",
     "regionName": "Johor",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "JOH"
   },
   {
     "regionCode": "Kedah",
     "regionName": "Kedah",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KED"
   },
   {
     "regionCode": "Kelantan",
     "regionName": "Kelantan",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KEL"
   },
   {
     "regionCode": "Malacca",
     "regionName": "Malacca",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "MEL"
   },
   {
     "regionCode": "Negeri Sembilan",
     "regionName": "Negeri Sembilan",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SER"
   },
   {
     "regionCode": "Pahang",
     "regionName": "Pahang",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PAH"
   },
   {
     "regionCode": "Penang",
     "regionName": "Penang",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PAH"
   },
   {
     "regionCode": "Perak",
     "regionName": "Perak",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PER"
   },
   {
     "regionCode": "Perlis",
     "regionName": "Perlis",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PEL"
   },
   {
     "regionCode": "Sabah",
     "regionName": "Sabah",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SAB"
   },
   {
     "regionCode": "Sarawak",
     "regionName": "Sarawak",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SAR"
   },
   {
     "regionCode": "Selangor",
     "regionName": "Selangor",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SEL"
   },
   {
     "regionCode": "Terengganu",
     "regionName": "Terengganu",
     "countryName": "Malaysia",
     "country2DigitCode": "MY",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TRE"
   },
   {
     "regionCode": "Azad Jammu & Kashmir",
     "regionName": "Azad Jammu & Kashmir",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "JK"
   },
   {
     "regionCode": "Balochistan (Province)",
     "regionName": "Balochistan (Province)",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "BA"
   },
   {
     "regionCode": "Fed. Administered Tribal Areas",
     "regionName": "Fed. Administered Tribal Areas",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "TA"
   },
   {
     "regionCode": "Gilgit Baltistan (Aut. Territ)",
     "regionName": "Gilgit Baltistan (Aut. Territ)",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "GB"
   },
   {
     "regionCode": "Islamabad Capital Territory",
     "regionName": "Islamabad Capital Territory",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "IS"
   },
   {
     "regionCode": "Khyber Pakhtunkhwa (Province)",
     "regionName": "Khyber Pakhtunkhwa (Province)",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "KP"
   },
   {
     "regionCode": "Punjab (Province)",
     "regionName": "Punjab (Province)",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "PB"
   },
   {
     "regionCode": "Sindh (Province)",
     "regionName": "Sindh (Province)",
     "countryName": "Pakistan",
     "country2DigitCode": "PK",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "SD"
   },
   {
     "regionCode": "Baskortostan",
     "regionName": "Baskortostan",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "02"
   },
   {
     "regionCode": "Burjatija",
     "regionName": "Burjatija",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "03"
   },
   {
     "regionCode": "Dagestan",
     "regionName": "Dagestan",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "05"
   },
   {
     "regionCode": "Ingusetija",
     "regionName": "Ingusetija",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "06"
   },
   {
     "regionCode": "Jamalo Nenets",
     "regionName": "Jamalo Nenets",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "89"
   },
   {
     "regionCode": "Kabardino Balkarija",
     "regionName": "Kabardino Balkarija",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "07"
   },
   {
     "regionCode": "Kalmykija",
     "regionName": "Kalmykija",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "08"
   },
   {
     "regionCode": "Korjakija",
     "regionName": "Korjakija",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "82"
   },
   {
     "regionCode": "Moskovskaja Oblast",
     "regionName": "Moskovskaja Oblast",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "50"
   },
   {
     "regionCode": "Murmansk",
     "regionName": "Murmansk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "51"
   },
   {
     "regionCode": "Niznij Novgorod",
     "regionName": "Niznij Novgorod",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "52"
   },
   {
     "regionCode": "Novgorod",
     "regionName": "Novgorod",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "53"
   },
   {
     "regionCode": "Novosibirsk",
     "regionName": "Novosibirsk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "54"
   },
   {
     "regionCode": "Omsk",
     "regionName": "Omsk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "55"
   },
   {
     "regionCode": "Orenburg",
     "regionName": "Orenburg",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "56"
   },
   {
     "regionCode": "Orjol",
     "regionName": "Orjol",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "57"
   },
   {
     "regionCode": "Penza",
     "regionName": "Penza",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "58"
   },
   {
     "regionCode": "Perm",
     "regionName": "Perm",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "59"
   },
   {
     "regionCode": "Pskov",
     "regionName": "Pskov",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "60"
   },
   {
     "regionCode": "Rjazan",
     "regionName": "Rjazan",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "62"
   },
   {
     "regionCode": "Rostov",
     "regionName": "Rostov",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "61"
   },
   {
     "regionCode": "Sahalin",
     "regionName": "Sahalin",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "65"
   },
   {
     "regionCode": "Samara",
     "regionName": "Samara",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "63"
   },
   {
     "regionCode": "Sankt Petersburg",
     "regionName": "Sankt Petersburg",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "78"
   },
   {
     "regionCode": "Saratov",
     "regionName": "Saratov",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "64"
   },
   {
     "regionCode": "Smolensk",
     "regionName": "Smolensk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "67"
   },
   {
     "regionCode": "Sverdlovsk",
     "regionName": "Sverdlovsk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "66"
   },
   {
     "regionCode": "Tajmyr",
     "regionName": "Tajmyr",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "84"
   },
   {
     "regionCode": "Tambov",
     "regionName": "Tambov",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "68"
   },
   {
     "regionCode": "Tjumen",
     "regionName": "Tjumen",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "72"
   },
   {
     "regionCode": "Tomsk",
     "regionName": "Tomsk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "70"
   },
   {
     "regionCode": "Tula",
     "regionName": "Tula",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "71"
   },
   {
     "regionCode": "Tver",
     "regionName": "Tver",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "69"
   },
   {
     "regionCode": "Uljanovsk",
     "regionName": "Uljanovsk",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "73"
   },
   {
     "regionCode": "Ust Orda",
     "regionName": "Ust Orda",
     "countryName": "Russia",
     "country2DigitCode": "RU",
-    "S4HanaRegion": ""
+    "S4HanaRegion": "85"
   },
   {
     "regionCode": "Ak",
